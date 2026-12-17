@@ -1,6 +1,8 @@
 @import "@fontsource-variable/anybody/wdth.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/anuphan/wght.css";
+@import "@fontsource-variable/noto-serif-thai/wght.css";
 
 /* ---------- Tokens ---------- */
 
@@ -13,8 +15,10 @@
   --lime: #cff05a;
   --focus: #4b32c3;
 
-  --display: "Anybody Variable", "Arial Narrow", sans-serif;
-  --text: "Newsreader Variable", Georgia, serif;
+  /* Anybody and Newsreader have no Thai letters, so Thai text falls
+     through to Anuphan and Noto Serif Thai. */
+  --display: "Anybody Variable", "Anuphan Variable", "Arial Narrow", sans-serif;
+  --text: "Newsreader Variable", "Noto Serif Thai Variable", Georgia, serif;
 
   /* Type scale: a 1.25 ratio from an 18-20px body. */
   --step-0: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
@@ -47,7 +51,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
@@ -60,7 +63,6 @@ body {
   line-height: 1.6;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1,
@@ -114,14 +116,11 @@ img {
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+/* The site is static: nothing animates, including third-party
+   styles such as Mapbox's. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
 }

@@ -10,8 +10,10 @@
     "preview:prod": "vite build --base=/portfolio/ && vite preview --base=/portfolio/ --open /portfolio/"
   },
   "dependencies": {
+    "@fontsource-variable/anuphan": "^5.3.1",
     "@fontsource-variable/anybody": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/noto-serif-thai": "^5.3.1",
     "mapbox-gl": "^3.37.1",
     "vue": "^3.5.47",
     "vue-router": "^4.6.5"

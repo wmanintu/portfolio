@@ -1,5 +1,5 @@
 <template>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{{ t.skipLink }}</a>
   <SiteHeader />
   <router-view />
   <footer class="site-footer">
@@ -10,9 +10,13 @@
 <script setup>
 import SiteHeader from "./components/SiteHeader.vue";
 import { useTheme } from "./composables/useTheme.js";
+import { useLocale } from "./composables/useLocale.js";
 
 const { initTheme } = useTheme();
 initTheme();
+
+const { t, initLocale } = useLocale();
+initLocale();
 
 const year = new Date().getFullYear();
 </script>

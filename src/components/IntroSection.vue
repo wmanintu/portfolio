@@ -17,17 +17,15 @@
       </figure>
 
       <div class="about-text">
-        <p class="lede">
-          I'm a frontend developer in Marietta, Georgia. I build responsive web
-          apps with Vue.js, turning ideas into things people can click, and I
-          photograph the places I travel to.
-        </p>
+        <p class="lede">{{ t.intro.lede }}</p>
+        <p class="background">{{ t.intro.background }}</p>
         <p class="now">
-          It's <time :datetime="isoTime">{{ localTime }}</time> in Marietta
-          right now.
+          {{ t.intro.nowBefore }}
+          <time :datetime="isoTime">{{ localTime }}</time>
+          {{ t.intro.nowAfter }}
         </p>
         <p class="links">
-          <a href="mailto:manintu.wut@gmail.com">Email me</a>
+          <a href="mailto:manintu.wut@gmail.com">{{ t.intro.email }}</a>
           <a href="https://github.com/wmanintu" target="_blank" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path
@@ -43,20 +41,21 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, watch, onMounted, onBeforeUnmount } from "vue";
+import { useLocale } from "../composables/useLocale.js";
 
-const TIME_ZONE = "America/New_York";
+const TIME_ZONE = "Asia/Bangkok";
+const { locale, t } = useLocale();
 const showPhoto = ref(true);
 const localTime = ref("");
 const isoTime = ref("");
 
 const update = () => {
   const now = new Date();
-  localTime.value = now.toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone: TIME_ZONE,
-  });
+  localTime.value = now.toLocaleTimeString(
+    locale.value === "th" ? "th-TH" : "en-US",
+    { hour: "numeric", minute: "2-digit", timeZone: TIME_ZONE }
+  );
   isoTime.value = now.toISOString();
 };
 
@@ -66,6 +65,7 @@ onMounted(() => {
   timer = setInterval(update, 15000);
 });
 onBeforeUnmount(() => clearInterval(timer));
+watch(locale, update);
 </script>
 
 <style scoped>
@@ -73,8 +73,6 @@ onBeforeUnmount(() => clearInterval(timer));
   padding: clamp(2rem, 6vw, 5rem) var(--gutter) clamp(4rem, 9vw, 7rem);
 }
 
-/* The one moment of motion: the name stretches from narrow to wide,
-   a nod to the spaced-out "W U T" of the old logo. */
 .name {
   display: flex;
   flex-direction: column;
@@ -84,13 +82,6 @@ onBeforeUnmount(() => clearInterval(timer));
   font-variation-settings: "wdth" 150;
   line-height: 0.88;
   letter-spacing: -0.02em;
-  animation: stretch 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) both;
-}
-
-@keyframes stretch {
-  from {
-    font-variation-settings: "wdth" 50;
-  }
 }
 
 .about {
@@ -125,10 +116,20 @@ onBeforeUnmount(() => clearInterval(timer));
   line-height: 1.45;
 }
 
+.background {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
 .now {
   margin-top: 1.25rem;
   color: var(--muted);
   font-style: italic;
+}
+
+/* Thai has no italic form; a slanted fake is hard to read. */
+:lang(th) .now {
+  font-style: normal;
 }
 
 .now time {

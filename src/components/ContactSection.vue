@@ -1,11 +1,8 @@
 <template>
   <section id="contact" class="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" class="section-title">Contact</h2>
+    <h2 id="contact-title" class="section-title">{{ t.contact.title }}</h2>
 
-    <p class="invite">
-      Have a project in mind or just want to say hello? Email is the quickest
-      way to reach me.
-    </p>
+    <p class="invite">{{ t.contact.invite }}</p>
     <a class="email" href="mailto:manintu.wut@gmail.com">
       manintu.wut@gmail.com
     </a>
@@ -13,15 +10,15 @@
     <div v-if="hasMap" class="place">
       <div ref="mapEl" class="map" role="img" :aria-label="mapLabel"></div>
 
-      <div class="zoom" role="group" aria-label="Map zoom">
+      <div class="zoom" role="group" :aria-label="t.contact.zoomLabel">
         <button
           v-for="(level, index) in zoomLevels"
-          :key="level.label"
+          :key="level.key"
           type="button"
           :aria-pressed="index === activeZoom"
           @click="zoomTo(index)"
         >
-          {{ level.label }}
+          {{ t.contact.zoom[level.key] }}
         </button>
       </div>
     </div>
@@ -31,23 +28,27 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { useTheme } from "../composables/useTheme.js";
+import { useLocale } from "../composables/useLocale.js";
 
 const accessToken = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
 const hasMap = Boolean(accessToken);
-const home = [-84.550866, 33.997852]; // Marietta, Georgia
+const home = [100.5018, 13.7563]; // Bangkok, Thailand
 
+// Labels come from the translations: t.contact.zoom[key].
 const zoomLevels = [
-  { label: "Marietta", zoom: 10.5 },
-  { label: "United States", zoom: 3.2 },
-  { label: "World", zoom: 1.2 },
+  { key: "city", zoom: 10 },
+  { key: "country", zoom: 4.3 },
+  { key: "world", zoom: 1.2 },
 ];
 
 const { isDark } = useTheme();
+const { t } = useLocale();
 const mapEl = ref(null);
 const activeZoom = ref(0);
-const mapLabel = computed(
-  () =>
-    `Map showing Marietta, Georgia, zoomed to ${zoomLevels[activeZoom.value].label}`
+const mapLabel = computed(() =>
+  t.value.contact.mapLabel(
+    t.value.contact.zoom[zoomLevels[activeZoom.value].key]
+  )
 );
 
 const styleFor = (dark) =>
@@ -70,6 +71,7 @@ onMounted(async () => {
     center: home,
     zoom: zoomLevels[0].zoom,
     interactive: false,
+    fadeDuration: 0, // no fade-in for labels and symbols
     attributionControl: false,
     logoPosition: "bottom-right",
   });
@@ -84,14 +86,8 @@ onBeforeUnmount(() => map?.remove());
 
 const zoomTo = (index) => {
   activeZoom.value = index;
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  map?.flyTo({
-    center: home,
-    zoom: zoomLevels[index].zoom,
-    duration: reduceMotion ? 0 : 2200,
-  });
+  // Jump straight to the new zoom, without a flying animation.
+  map?.jumpTo({ center: home, zoom: zoomLevels[index].zoom });
 };
 
 watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
