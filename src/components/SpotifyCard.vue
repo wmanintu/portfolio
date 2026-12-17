@@ -40,7 +40,7 @@
           </div>
 
           <div class="spotify-loading" v-else>
-            <p>Loading...</p>
+            <p>{{ loadFailed ? "Not available right now" : "Loading..." }}</p>
           </div>
         </div>
       </div>
@@ -52,7 +52,7 @@
 import { ref, onMounted, computed } from "vue";
 
 const currentSong = ref(null);
-const accessToken = ref("");
+const loadFailed = ref(false);
 const copySuccess = ref(false);
 
 // Computed property for copy icon
@@ -110,64 +110,28 @@ const fallbackCopy = (text) => {
   document.body.removeChild(textArea);
 };
 
-const getAccessToken = async () => {
+// Song data comes from a Cloudflare Worker (see spotify-worker/), which keeps
+// the Spotify keys off this public site.
+const workerUrl = import.meta.env.VITE_SPOTIFY_WORKER_URL;
+
+const loadLastPlayed = async () => {
+  if (!workerUrl) {
+    loadFailed.value = true;
+    return;
+  }
   try {
-    let authOptions = {
-      method: "POST",
-      headers: {
-        Authorization:
-          "Basic " +
-          btoa(
-            import.meta.env.VITE_SPOTIFY_CLIENT_ID +
-              ":" +
-              import.meta.env.VITE_SPOTIFY_CLIENT_SECRET
-          ),
-      },
-      body: new URLSearchParams({
-        grant_type: "refresh_token",
-        refresh_token: import.meta.env.VITE_SPOTIFY_REFRESH_TOKEN,
-      }),
-    };
-    let response = await fetch(
-      "https://accounts.spotify.com/api/token",
-      authOptions
-    );
-    let result = await response.json();
-    accessToken.value = result.access_token;
-    await getCurrentSong();
+    const response = await fetch(workerUrl);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { song } = await response.json();
+    if (!song) throw new Error("No recently played song");
+    currentSong.value = song;
   } catch (error) {
-    console.log(error);
+    console.error("Error fetching last played song", error);
+    loadFailed.value = true;
   }
 };
 
-const getCurrentSong = async () => {
-  try {
-    const response = await fetch(
-      "https://api.spotify.com/v1/me/player/recently-played?limit=1",
-      {
-        headers: {
-          Authorization: "Bearer " + accessToken.value,
-        },
-      }
-    );
-
-    if (response.ok) {
-      const data = await response.json();
-      let { name, artists, album } = data.items[0].track;
-      currentSong.value = {
-        name: name,
-        artist: artists.map((artist) => artist.name).join(", "),
-        albumImage: album.images[0].url,
-      };
-    } else {
-      console.error("Error fetching current song data", error);
-    }
-  } catch (error) {
-    console.error("Error fetching current song data", error);
-  }
-};
-
-onMounted(getAccessToken);
+onMounted(loadLastPlayed);
 </script>
 
 <style lang="scss" scoped>

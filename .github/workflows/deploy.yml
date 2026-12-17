@@ -34,6 +34,10 @@ jobs:
           # Mapbox public token (starts with "pk."). Add it under
           # Settings > Secrets and variables > Actions.
           VITE_MAPBOX_ACCESS_TOKEN: ${{ secrets.VITE_MAPBOX_ACCESS_TOKEN }}
+          # Address of the Spotify Cloudflare Worker (see spotify-worker/).
+          # Not secret; add it under Settings > Secrets and variables >
+          # Actions > Variables.
+          VITE_SPOTIFY_WORKER_URL: ${{ vars.VITE_SPOTIFY_WORKER_URL }}
 
       # GitHub Pages has no server-side routing; serving index.html as the
       # 404 page lets deep links like /portfolio/project load the Vue app.
