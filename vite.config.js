@@ -2,8 +2,9 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 
 export default defineConfig({
-  // Served from https://wmanintu.github.io/portfolio/ on GitHub Pages
-  base: "/portfolio/",
+  // GitHub Pages serves the site from /portfolio/ (set in deploy.yml);
+  // other hosts (local dev, Netlify) serve it from the root.
+  base: process.env.BASE_PATH || "/",
   plugins: [vue()],
   resolve: {
     extensions: [".mjs", ".js", ".ts", ".jsx", ".tsx", ".json", ".vue"],

@@ -30,6 +30,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          BASE_PATH: /portfolio/
           # Mapbox public token (starts with "pk."). Add it under
           # Settings > Secrets and variables > Actions.
           VITE_MAPBOX_ACCESS_TOKEN: ${{ secrets.VITE_MAPBOX_ACCESS_TOKEN }}
