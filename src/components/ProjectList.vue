@@ -1,0 +1,182 @@
+<template>
+  <section id="projects" class="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="section-title">{{ t.projects.title }}</h2>
+
+    <ul class="project-list">
+      <li v-for="project in localized" :key="project.name" class="project">
+        <h3 class="project-name">
+          <a :href="project.site" target="_blank" rel="noopener">
+            {{ project.name }}
+          </a>
+        </h3>
+
+        <div class="project-body">
+          <p class="summary">{{ project.summary }}</p>
+          <p class="detail">{{ project.detail }}</p>
+
+          <p class="stack">
+            <span class="visually-hidden">{{ t.projects.builtWith }} </span>
+            {{ project.stack.join(", ") }}
+          </p>
+
+          <p class="project-links">
+            <a :href="project.site" target="_blank" rel="noopener">
+              {{ t.projects.visit
+              }}<span class="visually-hidden">: {{ project.name }}</span>
+            </a>
+            <a
+              v-if="project.source"
+              :href="project.source"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ t.projects.source
+              }}<span class="visually-hidden">
+                {{ t.projects.sourceFor }} {{ project.name }}</span
+              >
+            </a>
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</template>
+
+<script setup>
+import { computed } from "vue";
+import { useLocale } from "../composables/useLocale.js";
+
+const { locale, t } = useLocale();
+
+const projects = [
+  {
+    name: "PreOrder",
+    site: "https://preorder-8a6e9.web.app",
+    // No public repository, so no "Source code" link.
+    summary: {
+      en: "A real-time food pre-order board for friends and co-workers. Everyone sees what the others have ordered as it happens, so group orders don't end up with duplicates.",
+      th: "กระดานสั่งอาหารล่วงหน้าแบบเรียลไทม์สำหรับเพื่อนและเพื่อนร่วมงาน ทุกคนเห็นทันทีว่าคนอื่นสั่งอะไรไปแล้ว การสั่งรวมจึงไม่ซ้ำกัน",
+    },
+    detail: {
+      en: "Someone sets up a menu and shares a private invite link. Friends sign in, place their order and watch the list update live. Useful for lunch runs and any group food order.",
+      th: "สร้างเมนูแล้วแชร์ลิงก์เชิญแบบส่วนตัว เพื่อน ๆ เข้าสู่ระบบ สั่งอาหาร แล้วดูรายการอัปเดตสด ๆ เหมาะกับการสั่งข้าวเที่ยงและการสั่งอาหารรวมทุกแบบ",
+    },
+    stack: ["Vue", "Pinia", "Firebase Auth", "Cloud Firestore", "Bootstrap"],
+  },
+  {
+    name: "Photo Gallery",
+    site: "https://upbeat-fermi-00bd6b.netlify.app",
+    source: "https://github.com/wmanintu/photo-gallery",
+    summary: {
+      en: "My favorite photos from Thailand's markets, Taiwan's mountains, Korea's cities and the countryside of Georgia, USA.",
+      th: "ภาพโปรดจากตลาดในไทย ภูเขาในไต้หวัน เมืองในเกาหลี และชนบทของรัฐจอร์เจีย สหรัฐอเมริกา",
+    },
+    detail: {
+      en: "Shot on a Canon Rebel T3i, mostly with a 50mm f/1.8 for portraits and street scenes and a 70–200mm f/4 for landscapes.",
+      th: "ถ่ายด้วย Canon Rebel T3i ส่วนใหญ่ใช้เลนส์ 50mm f/1.8 สำหรับภาพบุคคลและภาพสตรีท และ 70–200mm f/4 สำหรับภาพวิว",
+    },
+    stack: ["React", "Imgur", "Bulma", "Netlify"],
+  },
+  {
+    name: "Music Space",
+    site: "https://tidal-horizon-233700.web.app",
+    source: "https://github.com/wmanintu/youtube-queue",
+    summary: {
+      en: "Shared music rooms for teams and friends. Anyone can add songs from YouTube to a room's queue, and the music plays in sync on every device that has the room open.",
+      th: "ห้องฟังเพลงร่วมกันสำหรับทีมและเพื่อน ๆ ใครก็เพิ่มเพลงจาก YouTube เข้าคิวของห้องได้ และเพลงจะเล่นพร้อมกันบนทุกอุปกรณ์ที่เปิดห้องนั้นอยู่",
+    },
+    detail: {
+      en: "A Discover page shows YouTube's music charts and trending songs by country and genre, and what each room played in the last 24 hours. It began as YouTube Queue, a React learning project.",
+      th: "หน้า Discover แสดงชาร์ตเพลงและเพลงมาแรงบน YouTube แยกตามประเทศและแนวเพลง พร้อมเพลงที่แต่ละห้องเปิดในรอบ 24 ชั่วโมง โปรเจกต์นี้เริ่มต้นจาก YouTube Queue โปรเจกต์ฝึกเขียน React",
+    },
+    stack: ["Vue", "Pinia", "Firebase", "YouTube API", "Bulma"],
+  },
+];
+
+const localized = computed(() =>
+  projects.map((p) => ({
+    ...p,
+    summary: p.summary[locale.value],
+    detail: p.detail[locale.value],
+  }))
+);
+</script>
+
+<style scoped>
+.projects {
+  padding: 0 var(--gutter) clamp(4rem, 9vw, 7rem);
+}
+
+.project-list {
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1rem clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.project:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-name {
+  font-family: var(--display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  font-variation-settings: "wdth" 140;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.project-name a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.project-name a:hover {
+  color: var(--link);
+}
+
+.project-body {
+  max-width: var(--measure);
+}
+
+.summary {
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.detail {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.stack {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variation-settings: "wdth" 110;
+}
+
+@media (max-width: 800px) {
+  .project {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

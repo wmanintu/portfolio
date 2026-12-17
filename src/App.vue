@@ -1,49 +1,44 @@
 <template>
-  <div class="app">
-    <Navbar />
-    <router-view v-slot="{ Component }">
-      <transition name="fade" mode="out-in">
-        <component :is="Component" />
-      </transition>
-    </router-view>
-    <Footer />
-  </div>
+  <a class="skip-link" href="#main">{{ t.skipLink }}</a>
+  <SiteHeader />
+  <router-view />
+  <footer class="site-footer">
+    <p>© {{ year }} Wut Manintu</p>
+  </footer>
 </template>
 
 <script setup>
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer.vue";
+import SiteHeader from "./components/SiteHeader.vue";
 import { useTheme } from "./composables/useTheme.js";
+import { useLocale } from "./composables/useLocale.js";
 
-// Initialize theme system
 const { initTheme } = useTheme();
 initTheme();
+
+const { t, initLocale } = useLocale();
+initLocale();
+
+const year = new Date().getFullYear();
 </script>
 
-<style lang="scss">
-.app {
-  // Font family is handled by individual components via CSS custom properties
-  font-size: 14px;
-  user-select: none;
+<style>
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -3rem;
+  z-index: 20;
+  padding: 0.5rem 0.75rem;
+  background: var(--lime);
+  color: #1e1a47;
 }
 
-.green-text {
-  color: #77bc6a;
-  font-size: 40px;
+.skip-link:focus {
+  top: 0.5rem;
 }
 
-.container {
-  margin-left: auto;
-  margin-right: auto;
-  width: 90%;
-}
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.5s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
+.site-footer {
+  padding: 2rem var(--gutter) 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 </style>

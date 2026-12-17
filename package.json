@@ -7,29 +7,27 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "npm run build && wrangler dev",
+    "preview:prod": "vite build --base=/portfolio/ && vite preview --base=/portfolio/ --open /portfolio/",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.7.2",
-    "@fortawesome/free-brands-svg-icons": "^6.7.2",
-    "@fortawesome/free-regular-svg-icons": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/vue-fontawesome": "^3.0.8",
-    "bulma": "^1.0.4",
-    "mapbox-gl": "^3.12.0",
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.1"
+    "@fontsource-variable/anuphan": "^5.3.1",
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/noto-serif-thai": "^5.3.1",
+    "mapbox-gl": "^3.37.1",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.1",
-    "@vitejs/plugin-vue": "^5.2.3",
-    "eslint": "^9.28.0",
-    "eslint-config-prettier": "^10.1.5",
-    "eslint-plugin-prettier": "^5.4.1",
-    "eslint-plugin-vue": "^10.1.0",
-    "prettier": "^3.5.3",
-    "sass": "^1.89.1",
-    "vite": "^6.3.5",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-vue": "^10.13.0",
+    "prettier": "^3.10.3",
+    "vite": "^6.4.6",
     "wrangler": "^4.175.0"
   }
 }
