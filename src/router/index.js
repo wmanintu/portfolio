@@ -3,7 +3,7 @@ import Home from "../views/Home.vue";
 import Project from "../views/Project.vue";
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: "/",
