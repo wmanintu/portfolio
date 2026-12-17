@@ -11,8 +11,8 @@ You need [Node.js](https://nodejs.org) 20 or newer.
 npm install
 ```
 
-Copy `.env.example` to `.env.local` and add your Mapbox token (the map card
-stays blank without it).
+Copy `.env.example` to `.env.local` and add your Mapbox token (the map in the
+contact section is hidden without it).
 
 **Work on the site** with live reload at http://localhost:5173:
 
@@ -44,4 +44,4 @@ One-time setup on GitHub:
 
 1. **Settings → Pages → Build and deployment → Source:** choose **GitHub Actions**.
 2. **Settings → Secrets and variables → Actions → New repository secret:**
-   `VITE_MAPBOX_ACCESS_TOKEN` = your Mapbox public token (for the map card).
+   `VITE_MAPBOX_ACCESS_TOKEN` = your Mapbox public token (for the map).
