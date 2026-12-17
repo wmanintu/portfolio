@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
@@ -20,6 +21,7 @@
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
     "@vitejs/plugin-vue": "^5.2.3",
     "eslint": "^9.28.0",
     "eslint-config-prettier": "^10.1.5",
@@ -27,6 +29,7 @@
     "eslint-plugin-vue": "^10.1.0",
     "prettier": "^3.5.3",
     "sass": "^1.89.1",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "wrangler": "^4.175.0"
   }
 }
