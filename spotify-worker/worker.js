@@ -15,6 +15,25 @@ const CACHE_SECONDS = 60;
 // Reused between requests handled by the same Worker instance.
 let cachedToken = null; // { value, expiresAt }
 
+// Spotify's own error text, e.g. "invalid_grant: Invalid refresh token".
+// It never contains the keys, so it is safe to return for troubleshooting.
+async function spotifyError(response) {
+  const text = await response.text();
+  try {
+    const data = JSON.parse(text);
+    if (data.error_description) return `${data.error}: ${data.error_description}`;
+    if (data.error?.message) return data.error.message;
+  } catch {
+    // Not JSON; fall through.
+  }
+  return text.slice(0, 200);
+}
+
+function missingSecrets(env) {
+  return ["SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"]
+    .filter((name) => !env[name]);
+}
+
 async function getAccessToken(env) {
   if (cachedToken && Date.now() < cachedToken.expiresAt) {
     return cachedToken.value;
@@ -33,7 +52,9 @@ async function getAccessToken(env) {
     }),
   });
   if (!response.ok) {
-    throw new Error(`Spotify token request failed: ${response.status}`);
+    throw new Error(
+      `Spotify token request failed: ${response.status} ${await spotifyError(response)}`
+    );
   }
   const data = await response.json();
   cachedToken = {
@@ -51,7 +72,9 @@ async function getLastPlayed(env) {
   });
   if (!response.ok) {
     if (response.status === 401) cachedToken = null;
-    throw new Error(`Spotify recently-played failed: ${response.status}`);
+    throw new Error(
+      `Spotify recently-played failed: ${response.status} ${await spotifyError(response)}`
+    );
   }
   const data = await response.json();
   const track = data.items?.[0]?.track;
@@ -103,6 +126,14 @@ export default {
     let cached = cache ? await cache.match(cacheKey) : null;
 
     if (!cached) {
+      const missing = missingSecrets(env);
+      if (missing.length) {
+        return json(
+          { error: "Worker secrets not set", detail: `Missing: ${missing.join(", ")}` },
+          500,
+          cors
+        );
+      }
       try {
         const song = await getLastPlayed(env);
         cached = json({ song }, 200, {
@@ -111,7 +142,11 @@ export default {
         if (cache) ctx.waitUntil(cache.put(cacheKey, cached.clone()));
       } catch (error) {
         console.error(error);
-        return json({ error: "Could not load from Spotify" }, 502, cors);
+        return json(
+          { error: "Could not load from Spotify", detail: error.message },
+          502,
+          cors
+        );
       }
     }
 
