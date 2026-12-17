@@ -36,6 +36,10 @@ const zoomRange = ref([11, 5, 2]);
 let currentZoomRange = ref({ index: 0, range: 11 });
 
 const initMapboxGLJS = () => {
+  if (!accessToken) {
+    console.warn("VITE_MAPBOX_ACCESS_TOKEN is not set; the map is hidden.");
+    return;
+  }
   mapboxgl.accessToken = accessToken;
   map = new mapboxgl.Map({
     container: "map", // container ID
@@ -74,6 +78,7 @@ onMounted(initMapboxGLJS);
 // Handle zoom out button inside Mapbox
 
 const handleZoomOut = () => {
+  if (!accessToken) return;
   map.resize();
   currentZoomRange.value.index++;
   map.zoomTo(zoomRange.value[currentZoomRange.value.index], {
@@ -86,6 +91,7 @@ const handleZoomOut = () => {
 // Handle zoom in button inside Mapbox
 
 const handleZoomIn = () => {
+  if (!accessToken) return;
   currentZoomRange.value.index--;
   map.zoomTo(zoomRange.value[currentZoomRange.value.index], {
     duration: 2000,
@@ -116,6 +122,7 @@ const getMapStyle = () => {
 };
 
 watch(isDark, async (flag) => {
+  if (!accessToken) return;
   return flag
     ? map.setStyle("mapbox://styles/mapbox/navigation-night-v1")
     : map.setStyle("mapbox://styles/mapbox/streets-v12");

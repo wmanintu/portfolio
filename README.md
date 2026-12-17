@@ -5,17 +5,40 @@ Personal portfolio built with Vue 3 + Vite, hosted free on GitHub Pages at
 
 ## Local development
 
+You need [Node.js](https://nodejs.org) 20 or newer.
+
 ```bash
 npm install
+```
+
+Copy `.env.example` to `.env.local` and fill in the values you have (the
+map and Spotify cards show a placeholder without them).
+
+**Work on the site** with live reload at http://localhost:5173:
+
+```bash
 npm run dev
 ```
 
-Create a `.env.local` (git-ignored) for optional keys:
+**Check exactly what will go live** before you push: this builds the
+production version and opens it at http://localhost:4173/portfolio/, the same
+path GitHub Pages uses:
 
+```bash
+npm run preview:prod
 ```
-VITE_MAPBOX_ACCESS_TOKEN=pk....
-VITE_SPOTIFY_WORKER_URL=https://portfolio-spotify.<your-subdomain>.workers.dev
-```
+
+Stop either one with `Ctrl+C`.
+
+To try the Spotify card locally, run the Worker too: copy
+`spotify-worker/.dev.vars.example` to `spotify-worker/.dev.vars`, fill in
+your Spotify keys, run `npx wrangler dev` inside `spotify-worker/`, and set
+`VITE_SPOTIFY_WORKER_URL=http://localhost:8787` in `.env.local`.
+
+### Security updates
+
+`npm audit` lists known vulnerabilities in the packages; `npm audit fix`
+applies safe updates. GitHub's Dependabot also flags them on the repository.
 
 ## Deploying
 

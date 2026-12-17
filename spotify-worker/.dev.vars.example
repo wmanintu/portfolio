@@ -1,0 +1,4 @@
+# Copy to .dev.vars (git-ignored) to run the Worker locally with `npx wrangler dev`.
+SPOTIFY_CLIENT_ID=
+SPOTIFY_CLIENT_SECRET=
+SPOTIFY_REFRESH_TOKEN=
