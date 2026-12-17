@@ -5,7 +5,7 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: "/", name: "home", component: Home },
-    // The old separate projects page now lives on the home page.
+    // The old separate projects page is now the "Personal projects" section.
     { path: "/project", redirect: { path: "/", hash: "#projects" } },
     { path: "/:pathMatch(.*)*", redirect: "/" },
   ],

@@ -1,6 +1,6 @@
 <template>
   <section id="projects" class="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="section-title">Projects</h2>
+    <h2 id="projects-title" class="section-title">Personal projects</h2>
 
     <ul class="project-list">
       <li v-for="project in projects" :key="project.name" class="project">

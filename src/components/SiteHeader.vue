@@ -1,7 +1,7 @@
 <template>
   <header class="site-header">
     <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
+      <a href="#projects">Personal projects</a>
       <a href="#contact">Contact</a>
     </nav>
     <button
@@ -58,6 +58,17 @@ nav a {
   font-weight: 500;
   font-variation-settings: "wdth" 110;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  nav {
+    gap: 1.1rem;
+  }
+  nav a {
+    font-size: 0.95rem;
+    font-variation-settings: "wdth" 100;
+  }
 }
 
 nav a:hover {
