@@ -1,7 +1,0 @@
-name = "portfolio-spotify"
-main = "worker.js"
-compatibility_date = "2026-12-01"
-
-[vars]
-# Sites allowed to read from this Worker (comma-separated, no trailing slash).
-ALLOWED_ORIGINS = "https://wmanintu.github.io,https://luminous-meringue-593887.netlify.app,http://localhost:5173,http://localhost:4173"

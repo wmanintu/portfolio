@@ -6,9 +6,8 @@
       </div>
       <div><LocationCard /></div>
       <div><DarkModeCard /></div>
-      <div><GitHubCard /></div>
-      <div><SpotifyCard /></div>
-      <div class="two-column"><TimeCard /></div>
+      <div class="two-column"><GitHubCard /></div>
+      <div class="two-column time-card"><TimeCard /></div>
     </div>
   </div>
 </template>
@@ -18,7 +17,6 @@ import DarkModeCard from "../components/DarkModeCard";
 import ProfileCard from "../components/ProfileCard";
 import GitHubCard from "../components/GitHubCard";
 import TimeCard from "../components/TimeCard";
-import SpotifyCard from "../components/SpotifyCard";
 import LocationCard from "../components/LocationCard";
 </script>
 
@@ -60,6 +58,9 @@ import LocationCard from "../components/LocationCard";
     grid-template-rows: repeat(3, minmax(180px, 1fr));
     width: 80%;
   }
+  .time-card {
+    grid-column: span 3;
+  }
 }
 
 /* <-- 1023px */
@@ -68,6 +69,9 @@ import LocationCard from "../components/LocationCard";
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, minmax(160px, 1fr));
     width: 80%;
+  }
+  .time-card {
+    grid-column: span 3;
   }
 }
 
@@ -78,13 +82,16 @@ import LocationCard from "../components/LocationCard";
     grid-template-rows: repeat(4, minmax(150px, 1fr));
     width: 90%;
   }
+  .time-card {
+    grid-column: span 2;
+  }
 }
 
 /* iPhone SE */
 @media screen and (max-width: 380px) {
   .wrapper {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(6, minmax(140px, 1fr));
+    grid-template-rows: repeat(5, minmax(140px, 1fr));
     min-height: auto;
   }
   .two-column {
