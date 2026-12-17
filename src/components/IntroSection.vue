@@ -6,14 +6,28 @@
     </h1>
 
     <div class="about">
-      <figure v-if="showPhoto" class="portrait">
-        <img
-          src="https://i.ibb.co/Cb6grB5/IMG-4494-3.jpg"
-          alt="Wut Manintu"
-          width="400"
-          height="500"
-          @error="showPhoto = false"
-        />
+      <figure class="portrait">
+        <!-- Served from the site: 192px wide for normal screens, 384px
+             for high-density ones, in the smallest format the browser
+             supports. -->
+        <picture>
+          <source
+            type="image/avif"
+            :srcset="`${portrait192Avif} 1x, ${portrait384Avif} 2x`"
+          />
+          <source
+            type="image/webp"
+            :srcset="`${portrait192Webp} 1x, ${portrait384Webp} 2x`"
+          />
+          <img
+            :src="portrait192Jpg"
+            :srcset="`${portrait192Jpg} 1x, ${portrait384Jpg} 2x`"
+            alt="Wut Manintu"
+            width="192"
+            height="240"
+            fetchpriority="high"
+          />
+        </picture>
       </figure>
 
       <div class="about-text">
@@ -43,10 +57,15 @@
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from "vue";
 import { useLocale } from "../composables/useLocale.js";
+import portrait192Avif from "../assets/portrait-192.avif";
+import portrait384Avif from "../assets/portrait-384.avif";
+import portrait192Webp from "../assets/portrait-192.webp";
+import portrait384Webp from "../assets/portrait-384.webp";
+import portrait192Jpg from "../assets/portrait-192.jpg";
+import portrait384Jpg from "../assets/portrait-384.jpg";
 
 const TIME_ZONE = "Asia/Bangkok";
 const { locale, t } = useLocale();
-const showPhoto = ref(true);
 const localTime = ref("");
 const isoTime = ref("");
 
