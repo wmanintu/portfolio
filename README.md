@@ -79,6 +79,16 @@ covers it.
 3. Save that address as the `VITE_SPOTIFY_WORKER_URL` repository variable
    (step 3 under Deploying), then re-run the deploy workflow.
 
+**Getting a Spotify refresh token.** If you don't have one, or the Worker
+reports `Refresh token revoked`, make a new one:
+
+1. In the [Spotify developer dashboard](https://developer.spotify.com/dashboard),
+   open your app → **Settings** → add the Redirect URI
+   `http://127.0.0.1:8888/callback` → **Save**.
+2. In `spotify-worker/`, run `node get-refresh-token.mjs`, enter your client ID
+   and secret, and click **Agree** in the browser window that opens.
+3. Save the printed token with `npx wrangler secret put SPOTIFY_REFRESH_TOKEN`.
+
 Only the sites listed in `ALLOWED_ORIGINS` in `spotify-worker/wrangler.toml`
 can read from the Worker; add any new domain there and run `npx wrangler
 deploy` again. The Worker caches the answer for 60 seconds, so the card can
