@@ -50,6 +50,24 @@ const { locale, t } = useLocale();
 
 const projects = [
   {
+    name: "Mee Mai",
+    // Thai is the site's main language; English lives under /en/.
+    site: {
+      en: "https://wmanintu.github.io/outfit-finder/en/",
+      th: "https://wmanintu.github.io/outfit-finder/",
+    },
+    source: "https://github.com/wmanintu/outfit-finder",
+    summary: {
+      en: "Clothes, shoes, bags and wallets you can buy right now in Thailand. “Mee mai?” (มีไหม, “do you have it?”) is what Thai shoppers ask staff; this site answers it before you go.",
+      th: "เสื้อผ้า รองเท้า กระเป๋า และกระเป๋าสตางค์ที่ซื้อได้ทันทีในประเทศไทย “มีไหม?” คือคำที่เราถามพนักงานในร้าน เว็บนี้ตอบให้ก่อนออกจากบ้าน",
+    },
+    detail: {
+      en: "Thousands of items from more than 20 brands, such as UNIQLO, MUJI, Levi's and COS, read each week from the brands' official Thai stores, with every source credited on the site. Filter by occasion, budget and your saved sizes, then buy from the brand's own store.",
+      th: "สินค้าหลายพันชิ้นจากกว่า 20 แบรนด์ เช่น UNIQLO, MUJI, Levi's และ COS อัปเดตทุกสัปดาห์จากร้านค้าออนไลน์ทางการของแต่ละแบรนด์ในไทย และระบุแหล่งข้อมูลไว้บนเว็บ กรองตามโอกาส งบประมาณ และไซซ์ที่บันทึกไว้ แล้วซื้อได้จากร้านของแบรนด์โดยตรง",
+    },
+    stack: ["JavaScript", "Node.js", "GitHub Actions", "GitHub Pages"],
+  },
+  {
     name: "PreOrder",
     site: "https://preorder-8a6e9.web.app",
     // No public repository, so no "Source code" link.
@@ -96,6 +114,8 @@ const projects = [
 const localized = computed(() =>
   projects.map((p) => ({
     ...p,
+    // A site is one address, or one per language.
+    site: typeof p.site === "string" ? p.site : p.site[locale.value],
     summary: p.summary[locale.value],
     detail: p.detail[locale.value],
   }))
