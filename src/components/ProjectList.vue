@@ -50,6 +50,32 @@ const { locale, t } = useLocale();
 
 const projects = [
   {
+    name: "KruaWai",
+    // Thai is the site's main language; English lives under /en/.
+    site: {
+      en: "https://kruawai-site.pages.dev/en/",
+      th: "https://kruawai-site.pages.dev/",
+    },
+    // The source repository is private, so no "Source code" link.
+    summary: {
+      en: "A Thai-first restaurant ordering and operations app for small restaurants: owners manage menus and branches, staff take orders at the table, guests order from a QR code, and the kitchen sees tickets instantly.",
+      th: "แอปสั่งอาหารและจัดการร้านสำหรับร้านอาหารไทยขนาดเล็ก เจ้าของร้านจัดการเมนูและสาขา พนักงานสั่งอาหารที่โต๊ะ ลูกค้าสั่งผ่าน QR และออเดอร์ไปถึงครัวทันที",
+    },
+    detail: {
+      en: "The app covers the full service flow: QR menus, staff table orders, a kitchen display, cash and PromptPay checkout, split payments, tips, reports and multi-branch staff permissions. I built the React and Astro front ends, the Hono API on Cloudflare Workers, and the D1, R2 and Durable Objects data layer.",
+      th: "ครอบคลุมขั้นตอนการทำงานตั้งแต่เมนู QR การสั่งที่โต๊ะ จอครัว การเก็บเงินสดและ PromptPay การแบ่งชำระ ทิป รายงาน ไปจนถึงสิทธิ์พนักงานหลายสาขา ผมสร้างทั้งส่วนหน้า React และ Astro, API ด้วย Hono บน Cloudflare Workers และชั้นข้อมูล D1, R2 และ Durable Objects",
+    },
+    stack: [
+      "React",
+      "TypeScript",
+      "Astro",
+      "Hono",
+      "Cloudflare Workers",
+      "D1",
+      "R2",
+    ],
+  },
+  {
     name: "Mee Mai",
     // Thai is the site's main language; English lives under /en/.
     site: {
