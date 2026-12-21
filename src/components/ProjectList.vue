@@ -50,6 +50,22 @@ const { locale, t } = useLocale();
 
 const projects = [
   {
+    name: "Inside a Sub",
+    // One URL: the page switches between Thai and English itself.
+    site: "https://wmanintu.github.io/portfolio/sub-sandwich/",
+    source:
+      "https://github.com/wmanintu/portfolio/tree/master/public/sub-sandwich",
+    summary: {
+      en: "An interactive 3D sub sandwich you can turn and take apart layer by layer, in four styles: a turkey and ham classic, an Italian deli sub, a veggie sub and a meatball marinara.",
+      th: "แซนด์วิชซับแบบ 3 มิติที่หมุนและแยกดูได้ทีละชั้น มีสี่สไตล์ ได้แก่ ไก่งวงและแฮมคลาสสิก แซนด์วิชอิตาเลียนแบบเดลี แซนด์วิชผักรวม และมีตบอลมารินารา",
+    },
+    detail: {
+      en: "Every layer is modelled in code and labelled beside the stack. Click, scroll or swipe to focus a layer and read what it adds, with estimated calories, protein, carbs, fat and sodium and a calories-by-layer chart. Light and dark themes, a phone layout, and Thai and English.",
+      th: "ทุกชั้นสร้างโมเดลด้วยโค้ดและมีป้ายชื่ออยู่ข้างแซนด์วิช คลิก เลื่อน หรือปัดเพื่อดูแต่ละชั้นใกล้ ๆ พร้อมคำอธิบายและค่าประมาณแคลอรี โปรตีน คาร์โบไฮเดรต ไขมัน และโซเดียม รวมถึงกราฟแคลอรีแต่ละชั้น มีโหมดสว่างและมืด รองรับมือถือ ทั้งภาษาไทยและอังกฤษ",
+    },
+    stack: ["JavaScript", "Three.js", "WebGL", "GitHub Pages"],
+  },
+  {
     name: "Thai TV 90s–2000s",
     // One URL: the site switches between Thai and English itself.
     site: "https://wmanintu.github.io/thai-tv/",
