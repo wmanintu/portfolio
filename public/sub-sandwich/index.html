@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sub sandwich, layer by layer</title>
+<meta name="claude:search" content="An interactive 3D sub sandwich you can turn and take apart, in four styles: a turkey and ham classic, an Italian deli sub with cured meats and oil and vinegar, a veggie sub with avocado, and a meatball marinara. Every layer has a label beside it; clicking one opens space around it and zooms in with a short description, in English or Thai, with light and dark themes and a phone layout. Each layer shows estimated calories, protein, carbs, fat and sodium, with a calories-by-layer chart for the whole sandwich. Like an exploded-view diagram of a deli sandwich.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Sarabun:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecd6b0,#1f1712);--ink:light-dark(#2a1a0e,#f6ead6);--soft:light-dark(#6e5239,#c7b399);--card:light-dark(#fbf1df,#2a201a);--rule:light-dark(#d7bd93,#3d2f25);--acc:light-dark(#c8371f,#f06a4f)}
+:root{--f:Rubik,Sarabun,system-ui,sans-serif;--fh:Rubik,Prompt,system-ui,sans-serif}
+:root:lang(th){--f:Sarabun,Rubik,system-ui,sans-serif;--fh:Prompt,Rubik,system-ui,sans-serif}
+h1,#ttl{font-family:var(--fh)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:100vh}
+#stage{position:relative;overflow:hidden;touch-action:pan-y}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab}
+#stage canvas.hot{cursor:pointer}
+#stage canvas:active{cursor:grabbing}
+header{position:absolute;left:24px;top:20px;right:190px;pointer-events:none;z-index:2}
+.tools{position:absolute;top:18px;right:18px;z-index:3;display:flex;gap:8px;align-items:center}
+.ico{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico:hover{background:var(--ink);color:var(--card)}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:800;margin:0;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:var(--soft);font-size:15px}
+svg#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink)}
+#labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;font:500 14px/1 var(--f);color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:7px 12px;white-space:nowrap;cursor:pointer;transition:opacity .3s,background .2s,color .2s,font-size .3s;will-change:transform}
+.lab:hover,.lab.hot{background:var(--ink);color:var(--card)}
+.lab.on{background:var(--acc);border-color:var(--acc);color:#fff;font-size:16px;font-weight:700}
+.lab.dim{opacity:.4}
+.lab:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nav{position:absolute;left:24px;bottom:50px;z-index:3;display:flex;gap:8px}.nav[hidden]{display:none}.ico:disabled{opacity:.35;cursor:default;background:var(--card);color:var(--ink)}
+#stage.focus{touch-action:none}
+#hint{position:absolute;left:24px;bottom:18px;color:var(--soft);font-size:14px;pointer-events:none}
+aside{background:var(--card);border-left:1px solid var(--rule);padding:28px 26px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+#kick{margin:0;color:var(--acc);font-weight:700;font-size:14px}
+#ttl{font-size:32px;line-height:1.05;font-weight:800;margin:4px 0 6px}
+#tag{margin:0 0 10px;color:var(--soft);font-weight:500}
+#txt{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button.b{font:500 15px/1 var(--f);min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.b:hover{background:var(--ink);color:var(--card)}
+button.b.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button.b[hidden]{display:none}
+h3{font-size:15px;margin:6px 0 0;font-weight:700;border-top:1px solid var(--rule);padding-top:18px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#list button{width:100%;text-align:start;font:400 15px/1.2 var(--f);color:var(--ink);background:none;border:0;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:12px}
+#list button i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+#list button:hover{background:var(--rule)}
+#list button.on{background:var(--acc);color:#fff;font-weight:700}
+#list button em{margin-inline-start:auto;font-style:normal;font-size:13px;color:var(--soft);font-weight:400}
+#list button.on em{color:#fff}
+.nut{margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+.nut h4{margin:0 0 4px;font-size:15px}
+.kc{font:700 36px/1.1 var(--fh);color:var(--acc)}.kc span{font:500 16px var(--f);color:var(--soft);margin-inline-start:6px}
+.por{margin:4px 0 12px;color:var(--soft);font-size:14px}
+.mac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mac div{background:var(--bg);border-radius:10px;padding:8px 9px;line-height:1.25}
+.mac b{display:block;font-size:17px}.mac small{color:var(--soft);font-size:13px}
+.bars{display:grid;gap:2px;margin-top:16px}
+.bars button{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font:400 13.5px/1.25 var(--f);color:var(--ink);background:none;border:0;border-radius:8px;padding:5px 6px;min-height:34px;text-align:start;cursor:pointer}
+.bars button:hover{background:var(--rule)}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--acc);min-width:3px}
+.bars span:last-child{text-align:end;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0;line-height:1.45}
+@media(max-width:420px){.mac{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#styh{border:0;padding-top:0;margin:0 0 8px}
+.sty{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sty button{font:500 15px/1.2 var(--f);min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
+.sty button:hover{background:var(--rule)}
+.sty button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.lang{display:flex;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:3px;gap:3px}
+.lang button{font:500 15px/1 var(--f);min-height:38px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+:lang(th) body{font-size:17px;line-height:1.75}
+:lang(th) h1,:lang(th) #ttl{line-height:1.35;font-weight:700;letter-spacing:0}
+:lang(th) header p{font-size:16px}
+:lang(th) #txt{font-size:18px}
+:lang(th) #ttl{font-size:27px}
+:lang(th) #kick,:lang(th) #tag{font-size:16px}
+:lang(th) .lab{font-size:15px;line-height:1.3;padding-block:4px;font-weight:600}
+:lang(th) .lab.on{font-size:17px}
+:lang(th) #list button,:lang(th) .sty button,:lang(th) button.b{font-size:16px;line-height:1.3}
+@media(max-width:900px){:lang(th) .lab{font-size:13.5px}:lang(th) .lab.on{font-size:15px}:lang(th) #ttl{font-size:26px}:lang(th) #txt{font-size:17px}}
+@media(max-width:900px){
+ html,body{height:auto}
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(380px,64svh) auto}
+ aside{border-left:0;border-top:1px solid var(--rule);padding:20px 16px 32px;overflow:visible;gap:16px}
+ #info{order:-1}
+ #ttl{font-size:27px}
+ header{left:16px;top:14px;right:150px}
+ h1{font-size:26px}
+ header p{font-size:13px;line-height:1.35}
+ .tools{top:12px;right:12px;gap:6px}
+ .lang button{min-height:36px;padding:0 10px;font-size:14px}
+ .ico{width:44px;height:44px}
+ #hint{left:16px;right:16px;bottom:8px;font-size:13px}
+ .nav{left:16px;bottom:34px}
+ .lab{font-size:12px;padding:5px 9px}
+ .lab.on{font-size:13px}
+ .sty{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .sty button{font-size:14px;padding:6px 4px}
+ #list button{min-height:44px;padding:8px 10px}
+}
+@media(max-width:380px){.sty{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.lab{transition:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+ <header>
+  <h1 id="h1">Inside a sub</h1>
+  <p id="sub">Turkey and ham classic · 12 layers, built from the bottom up</p>
+ </header>
+ <div class="tools">
+  <div class="lang" role="group" aria-label="Language / ภาษา"><button data-l="en" aria-pressed="true">EN</button><button data-l="th" aria-pressed="false">ไทย</button></div>
+  <button id="theme" class="ico" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="ticon" fill="currentColor" d=""/></svg></button>
+ </div>
+ <svg id="lines" aria-hidden="true"></svg>
+ <div id="labs"></div>
+ <div class="nav" id="nav" hidden>
+  <button class="ico" id="up" aria-label="Layer above"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="ico" id="dn" aria-label="Layer below"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </div>
+ <p id="hint">Drag to turn · click a layer to see it up close</p>
+</main>
+<aside id="panel">
+ <div><h3 id="styh">Sandwich style</h3><div id="styles" class="sty" role="group"></div></div>
+ <div id="info">
+  <p id="kick">The whole sandwich</p>
+  <h2 id="ttl">Turkey and ham classic</h2>
+  <p id="tag">Bread, two meats, cheese, six vegetables and a sauce</p>
+  <p id="txt">Stacked in the order a sandwich counter builds them, with each part placed where it does the most good. Drag the sandwich to turn it, then click any layer or label to pull it out for a closer look.</p>
+  <div class="row">
+   <button class="b" id="prev" hidden>Layer below</button>
+   <button class="b p" id="next">Start at the bottom</button>
+   <button class="b" id="back" hidden>Whole sandwich</button>
+  </div>
+  <div class="nut" id="nut"></div>
+ </div>
+ <div>
+  <h3 id="listh">Layers, top to bottom</h3>
+  <ol id="list"></ol>
+ </div>
+ <div class="row" style="margin-top:0"><button class="b" id="ex">Stack it up</button></div>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const T=THREE,$=i=>document.getElementById(i);
+const stage=$('stage'),labsEl=$('labs'),linesEl=$('lines');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- ingredients: dot colour, thickness, [name, tag, text] in English and Thai
+const ING={
+ bottom:{dot:'#c98540',h:.6,
+  en:['Bottom roll','The base: crust below, soft crumb on top','The sturdier half of a soft Italian-style roll, sliced lengthwise. It carries the weight of everything above, and its cut face is the open crumb that soaks up a little sauce and juice.'],
+  th:['ขนมปังชิ้นล่าง','ฐานของแซนด์วิช: เปลือกด้านล่าง เนื้อนุ่มด้านบน','ครึ่งล่างของขนมปังโรลสไตล์อิตาเลียนเนื้อนุ่ม ผ่าตามแนวยาว รองรับน้ำหนักของทุกอย่างที่อยู่ด้านบน หน้าตัดที่เป็นเนื้อขนมปังโปร่งจะซึมซับซอสและน้ำจากผักไว้เล็กน้อย']},
+ ham:{dot:'#e58f99',h:.14,
+  en:['Ham','Salty, slightly sweet, folded thin','Thin slices folded into loose waves rather than laid flat. Folding traps air, so the meat reads thicker and softer in each bite than the same weight stacked flat.'],
+  th:['แฮม','เค็มอมหวาน พับเป็นแผ่นบาง','แฮมแผ่นบางพับเป็นลอนหลวม ๆ แทนการวางแบน การพับช่วยเก็บอากาศไว้ ทำให้แต่ละคำรู้สึกหนาและนุ่มกว่าการวางซ้อนแบนในปริมาณเท่ากัน']},
+ turkey:{dot:'#e8c3a5',h:.14,
+  en:['Turkey','Lean and mild','Overlapping folded slices of roast turkey breast, staggered from side to side so every bite along the roll gets some. Its mild flavour lets the vegetables and sauce come through.'],
+  th:['ไก่งวง','ไขมันน้อย รสอ่อน','อกไก่งวงอบแผ่นบางพับซ้อนเหลื่อมกัน สลับซ้ายขวาเพื่อให้ทุกคำตลอดความยาวขนมปังได้ไก่งวง รสอ่อนของมันช่วยให้รสผักและซอสเด่นขึ้น']},
+ provolone:{dot:'#f0db97',h:.06,
+  en:['Provolone','Mild cheese that melts well','Triangles of provolone laid point to edge to cover the full length. It sits directly on the meat so that, if the sub is toasted, it melts down over it.'],
+  th:['ชีสโพรโวโลน','ชีสรสอ่อนที่ละลายได้ดี','ชีสโพรโวโลนตัดเป็นสามเหลี่ยม วางสลับปลายกับขอบให้คลุมตลอดความยาว วางบนเนื้อสัตว์โดยตรง เพื่อให้ละลายลงบนเนื้อเมื่อนำแซนด์วิชไปอบ']},
+ provBase:{dot:'#f0db97',h:.06,
+  en:['Provolone','Goes on the bread, before the meat','In this Italian style the provolone goes down first, straight onto the bread. It slows the oil and vinegar from soaking through and gives a mild, salty base for the cured meats.'],
+  th:['ชีสโพรโวโลน','วางบนขนมปังก่อนเนื้อสัตว์','ในสไตล์อิตาเลียนนี้ ชีสโพรโวโลนวางบนขนมปังชิ้นล่างเป็นอย่างแรก ช่วยชะลอไม่ให้น้ำมันและน้ำส้มสายชูซึมลงขนมปัง และเป็นฐานรสเค็มนุ่มให้เนื้อหมักด้านบน']},
+ capicola:{dot:'#c4564e',h:.14,
+  en:['Capicola','Cured pork shoulder, lightly spiced','Thin slices of dry-cured pork shoulder, rimmed with seasoning. It is richer and more marbled than ham, and brings a gentle peppery warmth.'],
+  th:['คาปิโคลา','เนื้อไหล่หมูหมัก รสเครื่องเทศอ่อน ๆ','เนื้อไหล่หมูหมักแห้งหั่นบาง ขอบคลุกเครื่องเทศ มีไขมันแทรกและรสเข้มกว่าแฮม ให้ความร้อนของพริกไทยเบา ๆ']},
+ salami:{dot:'#9e2b32',h:.12,
+  en:['Genoa salami','Garlicky, cured, rich','Wide, thin rounds of dry-cured salami, flecked with fat and seasoned with garlic and pepper. Folded in loosely, it carries most of the meaty flavour.'],
+  th:['ซาลามี่เจนัว','หมักแห้ง กลิ่นกระเทียม','ซาลามี่หมักแห้งหั่นแผ่นกลมบาง มีจุดไขมันแทรก ปรุงด้วยกระเทียมและพริกไทย พับวางหลวม ๆ และเป็นตัวหลักของรสเนื้อในแซนด์วิชนี้']},
+ pepperoni:{dot:'#c8402a',h:.08,
+  en:['Pepperoni','Small, smoky and a little spicy','Small coins of pepperoni, coloured with paprika. They add smoky heat and a deeper red to the stack.'],
+  th:['เปปเปอโรนี','ชิ้นเล็ก รมควัน เผ็ดเล็กน้อย','เปปเปอโรนีแผ่นกลมเล็ก สีแดงจากพริกปาปริกา เพิ่มกลิ่นรมควันและความเผ็ดร้อนให้แซนด์วิช']},
+ whiteOnion:{dot:'#efe6cf',h:.06,
+  en:['Onion','Sliced paper-thin','Thin rings of white onion, sliced so fine they bend. Sharp but crisp, they are a standard part of an Italian deli sub.'],
+  th:['หอมใหญ่','หั่นบางเฉียบ','หอมใหญ่ขาวหั่นวงบางจนโค้งงอได้ รสฉุนแต่กรอบ เป็นส่วนประกอบมาตรฐานของแซนด์วิชอิตาเลียนแบบเดลี']},
+ lettuce:{dot:'#8cc94a',h:.24,
+  en:['Lettuce','Shredded crunch and a moisture shield','Shredded iceberg adds crunch and forms a barrier that keeps tomato juice and sauce from reaching the bread too quickly.'],
+  th:['ผักกาดแก้ว','กรอบฝอย และช่วยกันความชื้น','ผักกาดแก้วหั่นฝอยเพิ่มความกรอบ และเป็นชั้นกั้นไม่ให้น้ำมะเขือเทศและซอสซึมถึงขนมปังเร็วเกินไป']},
+ tomato:{dot:'#d63322',h:.12,
+  en:['Tomato','Juicy and bright','Round slices with the seeds and jelly intact. Resting on the lettuce, their juice adds acidity to the whole sandwich without turning the roll soggy.'],
+  th:['มะเขือเทศ','ฉ่ำน้ำ สดชื่น','มะเขือเทศหั่นแว่นกลม ยังมีเมล็ดและเนื้อวุ้นครบ วางบนผักกาด น้ำของมันจึงเพิ่มความเปรี้ยวให้ทั้งแซนด์วิชโดยไม่ทำให้ขนมปังแฉะ']},
+ cucumber:{dot:'#6aa046',h:.07,
+  en:['Cucumber','Cool, watery snap','Thin coins with the dark rind left on. They add a clean, cool crunch that cuts through richer fillings.'],
+  th:['แตงกวา','กรอบ เย็น ฉ่ำน้ำ','แตงกวาหั่นแว่นบางทั้งเปลือกสีเข้ม ให้ความกรอบสดชื่นที่ช่วยตัดความเลี่ยนของไส้อื่น ๆ']},
+ peppers:{dot:'#3f9a2e',h:.11,
+  en:['Green peppers','Fresh, grassy rings','Sliced bell pepper rings bring a sweet, slightly bitter crunch. Their open rings let the smaller toppings settle into the gaps.'],
+  th:['พริกหวานเขียว','หั่นเป็นวง กลิ่นสดชื่น','พริกหวานหั่นเป็นวงให้ความกรอบหวานอมขมเล็กน้อย ช่องว่างในวงช่วยให้ท็อปปิ้งชิ้นเล็กแทรกลงไปได้']},
+ redOnion:{dot:'#a8467f',h:.07,
+  en:['Red onion','A sharp, purple bite','Thin rings of red onion: milder than white onion, but still one of the sharpest flavours in the stack. A little goes a long way, so it is spread thin.'],
+  th:['หอมใหญ่ม่วง','รสฉุน สีม่วง','หอมใหญ่ม่วงหั่นวงบาง รสอ่อนกว่าหอมใหญ่ขาว แต่ยังเป็นรสที่จัดที่สุดอย่างหนึ่งในแซนด์วิช ใส่เพียงเล็กน้อยก็พอ จึงโรยบาง ๆ']},
+ olives:{dot:'#3a2c33',h:.13,
+  en:['Black olives','Briny little rings','Sliced olives scattered across the vegetables add small, salty pops of flavour that spread through the sandwich.'],
+  th:['มะกอกดำ','วงเล็ก ๆ รสเค็ม','มะกอกหั่นแว่นโรยทั่วชั้นผัก เพิ่มรสเค็มเป็นจุดเล็ก ๆ กระจายไปทั่วแซนด์วิช']},
+ banana:{dot:'#e6cf4f',h:.08,
+  en:['Banana peppers','Tangy and mild','Pickled banana pepper rings add a bright, vinegary tang with only a little heat.'],
+  th:['พริกบานาน่า','เปรี้ยว เผ็ดน้อย','พริกบานาน่าดองหั่นวง เพิ่มรสเปรี้ยวสดชื่นแบบน้ำส้มสายชู เผ็ดเพียงเล็กน้อย']},
+ avocado:{dot:'#a9c45a',h:.13,
+  en:['Avocado','Creamy and rich','Ripe avocado slices take the place of meat, bringing richness and a soft, buttery texture to an all-vegetable sub.'],
+  th:['อะโวคาโด','เนื้อครีม รสมัน','อะโวคาโดสุกหั่นชิ้นใช้แทนเนื้อสัตว์ ให้ความมันและเนื้อสัมผัสนุ่มเหมือนเนย']},
+ sauce:{dot:'#f2e6c8',h:.1,
+  en:['Sauce','A creamy zigzag, added last','A mayo-style dressing piped in a zigzag over the vegetables. Putting it on last means it seeps down through the fillings instead of soaking straight into the bread.'],
+  th:['ซอส','ซอสครีมราดซิกแซก ใส่เป็นอย่างสุดท้าย','น้ำสลัดแบบมายองเนสบีบเป็นซิกแซกบนผัก การใส่เป็นอย่างสุดท้ายทำให้ซอสค่อย ๆ ซึมผ่านไส้ลงไป แทนที่จะซึมเข้าขนมปังโดยตรง']},
+ oilVin:{dot:'#c9a43a',h:.06,
+  en:['Oil, vinegar and oregano','The dressing that defines the style','Red wine vinegar and olive oil splashed over the top, then dusted with dried oregano, salt and pepper. It soaks into the lettuce and the top roll and ties the cured meats together.'],
+  th:['น้ำมัน น้ำส้มสายชู และออริกาโน','น้ำราดที่เป็นเอกลักษณ์ของสไตล์นี้','น้ำส้มสายชูไวน์แดงและน้ำมันมะกอกราดด้านบน แล้วโรยออริกาโนแห้ง เกลือ และพริกไทย ซึมเข้าผักกาดและขนมปังชิ้นบน ช่วยผสานรสเนื้อหมักทั้งหมดเข้าด้วยกัน']},
+ meatballs:{dot:'#6b3a26',h:.82,
+  en:['Meatballs','Simmered in tomato sauce','Beef meatballs simmered in marinara until tender, lined up along the length of the roll.'],
+  th:['มีตบอล','เคี่ยวในซอสมะเขือเทศ','มีตบอลเนื้อวัวเคี่ยวในซอสมารินาราจนนุ่ม เรียงเป็นแถวตลอดความยาวขนมปัง']},
+ marinara:{dot:'#b32418',h:.12,
+  en:['Marinara','Tomato, garlic and herbs','Extra tomato sauce spooned over the meatballs. It is the wettest layer, so this sub is usually toasted and eaten straight away.'],
+  th:['ซอสมารินารา','มะเขือเทศ กระเทียม และสมุนไพร','ซอสมะเขือเทศราดเพิ่มบนมีตบอล เป็นชั้นที่ชุ่มที่สุด แซนด์วิชแบบนี้จึงมักอบร้อนและกินทันที']},
+ mozzarella:{dot:'#f7efd9',h:.2,
+  en:['Melted mozzarella','Stretchy and mild','Mozzarella melted over the sauce, draping down the sides and holding the meatballs in place.'],
+  th:['มอสซาเรลลาละลาย','ยืด รสอ่อน','มอสซาเรลลาละลายคลุมซอส ไหลย้อยลงด้านข้าง และช่วยยึดมีตบอลไว้กับที่']},
+ parmesan:{dot:'#eadcae',h:.05,
+  en:['Parmesan','A salty, nutty finish','A sprinkle of grated parmesan over the melted cheese adds sharp, salty depth.'],
+  th:['พาร์มีซาน','เค็ม หอมกลิ่นถั่ว','พาร์มีซานขูดโรยบนชีสที่ละลาย เพิ่มรสเค็มเข้มข้นและหอมกลิ่นถั่ว']},
+ top:{dot:'#b8642a',h:1,
+  en:['Top roll','Golden dome with seeds and herbs','The domed top half of the roll, baked golden and scattered with seeds and herbs. It closes the sandwich and gives the first bite its crust.'],
+  th:['ขนมปังชิ้นบน','โดมสีทอง โรยเมล็ดและสมุนไพร','ครึ่งบนทรงโดมของขนมปังโรล อบจนเหลืองทองและโรยเมล็ดกับสมุนไพร ปิดแซนด์วิชและให้ความกรอบในคำแรก']}
+};
+
+// ---------- styles: layers bottom to top; en/th = [button, title, tag, overview]
+const STY={
+ classic:{layers:['bottom','ham','turkey','provolone','lettuce','tomato','cucumber','peppers','redOnion','olives','sauce','top'],
+  en:['Classic','Turkey and ham classic','Bread, two meats, cheese, six vegetables and a sauce','Stacked in the order a sandwich counter builds them, with each part placed where it does the most good. Drag the sandwich to turn it, then click any layer or label for a closer look.'],
+  th:['คลาสสิก','ไก่งวงและแฮมคลาสสิก','ขนมปัง เนื้อสัตว์สองชนิด ชีส ผักหกชนิด และซอส','เรียงตามลำดับที่ร้านแซนด์วิชประกอบจริง แต่ละส่วนวางในตำแหน่งที่ทำหน้าที่ได้ดีที่สุด ลากแซนด์วิชเพื่อหมุน แล้วคลิกชั้นหรือป้ายชื่อใดก็ได้เพื่อดูใกล้ ๆ']},
+ italian:{layers:['bottom','provBase','ham','capicola','salami','pepperoni','whiteOnion','lettuce','tomato','oilVin','top'],
+  en:['Italian','Italian deli sub','Four cured meats, provolone, oil and vinegar','The East Coast deli style: provolone on the bread, then ham, capicola, salami and pepperoni, topped with onion, lettuce and tomato and finished with oil, vinegar and oregano instead of a creamy sauce.'],
+  th:['อิตาเลียน','แซนด์วิชอิตาเลียนแบบเดลี','เนื้อหมักสี่ชนิด ชีสโพรโวโลน น้ำมันและน้ำส้มสายชู','สไตล์ร้านเดลีฝั่งตะวันออกของอเมริกา: ชีสโพรโวโลนวางบนขนมปัง ตามด้วยแฮม คาปิโคลา ซาลามี่ และเปปเปอโรนี โปะด้วยหอมใหญ่ ผักกาด และมะเขือเทศ ปิดท้ายด้วยน้ำมัน น้ำส้มสายชู และออริกาโน แทนซอสครีม']},
+ veggie:{layers:['bottom','avocado','lettuce','tomato','cucumber','peppers','redOnion','olives','banana','sauce','top'],
+  en:['Veggie','Garden veggie sub','Avocado and seven vegetables, no meat','Avocado stands in for the meat, under a full stack of crisp vegetables and pickled peppers with a creamy sauce on top.'],
+  th:['ผักล้วน','แซนด์วิชผักรวม','อะโวคาโดและผักเจ็ดชนิด ไม่มีเนื้อสัตว์','อะโวคาโดทำหน้าที่แทนเนื้อสัตว์ ใต้ชั้นผักกรอบหลากชนิดและพริกดอง ราดซอสครีมด้านบน']},
+ meatball:{layers:['bottom','meatballs','marinara','mozzarella','parmesan','top'],
+  en:['Meatball','Meatball marinara','Meatballs, tomato sauce and two cheeses','A hot sub: meatballs and marinara under melted mozzarella and parmesan. Fewer layers than the others, but the heaviest and messiest of the four.'],
+  th:['มีตบอล','มีตบอลมารินารา','มีตบอล ซอสมะเขือเทศ และชีสสองชนิด','แซนด์วิชร้อน: มีตบอลและซอสมารินาราใต้มอสซาเรลลาละลายและพาร์มีซาน มีจำนวนชั้นน้อยกว่าแบบอื่น แต่หนักและเลอะที่สุดในสี่แบบ']}
+};
+
+const UI={
+ en:{h1:'Inside a sub',sub:n=>`${n} layers, built from the bottom up`,hint:'Drag to turn · click a layer to see it up close',touch:'Swipe sideways to turn · tap a layer',fhint:'Scroll up or down to move between layers',ftouch:'Swipe up or down to move between layers',dark:'Switch to dark mode',light:'Switch to light mode',kick:'The whole sandwich',start:'Start at the bottom',prev:'Layer below',next:'Layer above',back:'Whole sandwich',list:'Layers, top to bottom',stack:'Stack it up',spread:'Spread the layers',style:'Sandwich style',of:(n,t)=>`Layer ${n} of ${t}, counting from the bottom`},
+ th:{h1:'เปิดไส้แซนด์วิช',sub:n=>`${n} ชั้น เรียงจากล่างขึ้นบน`,hint:'ลากเพื่อหมุน · คลิกชั้นเพื่อดูใกล้ ๆ',touch:'ปัดซ้ายขวาเพื่อหมุน · แตะชั้นเพื่อดูใกล้ ๆ',fhint:'เลื่อนขึ้นลงเพื่อเปลี่ยนชั้น',ftouch:'ปัดขึ้นลงเพื่อเปลี่ยนชั้น',dark:'เปลี่ยนเป็นโหมดมืด',light:'เปลี่ยนเป็นโหมดสว่าง',kick:'แซนด์วิชทั้งชิ้น',start:'เริ่มจากชั้นล่างสุด',prev:'ชั้นล่าง',next:'ชั้นบน',back:'ดูทั้งชิ้น',list:'ชั้นต่าง ๆ จากบนลงล่าง',stack:'ประกบเข้าด้วยกัน',spread:'แยกชั้นออก',style:'สไตล์แซนด์วิช',of:(n,t)=>`ชั้นที่ ${n} จาก ${t} นับจากล่าง`}
+};
+// estimated nutrition per layer for a 6-inch sub: [grams, kcal, protein g, carbs g, fat g, sodium mg]
+// typical portions, from general food-composition values; not any restaurant's official figures
+const NUT={
+ bottom:[38,100,3.5,19,1.2,190],top:[40,105,3.7,19,1.6,190],
+ ham:[42,45,7,1,1.5,450],turkey:[42,45,8,1,.7,400],
+ provolone:[14,50,3.6,.3,3.8,125],provBase:[14,50,3.6,.3,3.8,125],
+ capicola:[28,70,7,.5,4.5,480],salami:[28,110,6,.5,9,520],pepperoni:[14,70,3,.2,6.2,245],
+ whiteOnion:[15,6,.2,1.4,0,1],redOnion:[15,6,.2,1.4,0,1],lettuce:[20,3,.2,.6,0,2],
+ tomato:[40,7,.4,1.6,.1,2],cucumber:[20,3,.1,.7,0,0],peppers:[15,3,.1,.7,0,0],
+ olives:[10,12,.1,.6,1.1,75],banana:[15,4,.1,.8,0,190],avocado:[35,56,.7,3,5.1,2],
+ sauce:[14,90,.1,.5,10,90],oilVin:[10,41,0,.1,4.5,120],
+ meatballs:[110,260,14,9,18,560],marinara:[60,30,1,5,1,280],mozzarella:[28,85,6,1,6,180],parmesan:[5,21,1.9,.2,1.4,75]
+};
+const NT={
+ en:{kcal:'kcal',p:'Protein',c:'Carbs',f:'Fat',na:'Sodium',g:'g',mg:'mg',about:g=>`About ${g} g`,share:p=>`${p}% of this sandwich's calories`,whole:'Whole sandwich, 6-inch',bars:'Calories by layer',
+  note:'Estimates for typical portions in a 6-inch sub, from general food-composition data. Real values vary with recipe, brand and portion size.'},
+ th:{kcal:'กิโลแคลอรี',p:'โปรตีน',c:'คาร์โบไฮเดรต',f:'ไขมัน',na:'โซเดียม',g:'ก.',mg:'มก.',about:g=>`ประมาณ ${g} กรัม`,share:p=>`${p}% ของแคลอรีทั้งชิ้น`,whole:'ทั้งชิ้น ขนาด 6 นิ้ว',bars:'แคลอรีแต่ละชั้น',
+  note:'ค่าประมาณจากปริมาณทั่วไปในแซนด์วิชขนาด 6 นิ้ว อ้างอิงข้อมูลโภชนาการอาหารทั่วไป ค่าจริงแตกต่างไปตามสูตร ยี่ห้อ และปริมาณ'}
+};
+const fmt=x=>x>=10||Number.isInteger(x)?String(Math.round(x)):x.toFixed(1);
+const GAP=.5,OPEN=.8;
+
+// ---------- renderer & scene
+const R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+stage.insertBefore(R.domElement,linesEl);
+const cv=R.domElement;
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(34,1,.1,200);
+scene.add(new T.HemisphereLight(0xfff4e2,0x7a5534,.72));
+const sun=new T.DirectionalLight(0xffffff,.82);
+sun.position.set(5,14,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:50});sun.shadow.bias=-.0006;
+scene.add(sun);
+const rim=new T.DirectionalLight(0xffe0bd,.32);rim.position.set(-7,4,-5);scene.add(rim);
+const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.2}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const sand=new T.Group();scene.add(sand);
+
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const HX=4.2,HZ=1.3;
+const wx=x=>Math.sign(x)*Math.abs(x)**.45*HX, wz=z=>Math.sign(z)*Math.abs(z)**.8*HZ;
+function warp(g){const p=g.attributes.position;for(let k=0;k<p.count;k++){p.setX(k,wx(p.getX(k)));p.setZ(k,wz(p.getZ(k)))}}
+function disk(r){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*r;return[Math.cos(a)*d,Math.sin(a)*d]}
+function tex(draw){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');draw(x);const t=new T.CanvasTexture(c);t.anisotropy=4;return t}
+const circ=(x,cx,cy,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()};
+const std=(color,o={})=>new T.MeshStandardMaterial(Object.assign({color,roughness:.7,metalness:0},o));
+const specks=(bg,ring,dots,n,rmax)=>tex(x=>{x.fillStyle=ring;x.fillRect(0,0,256,256);circ(x,128,128,120,bg);for(let i=0;i<n;i++){const[u,v]=disk(105);x.fillStyle=dots[i%dots.length];x.beginPath();x.ellipse(128+u,128+v,1+rnd()*rmax,1+rnd()*rmax*.7,rnd()*3,0,7);x.fill()}});
+
+// shared textures (made once)
+const crumb=tex(x=>{x.fillStyle='#f1dba8';x.fillRect(0,0,256,256);for(let i=0;i<1800;i++){x.fillStyle=rnd()<.5?'#dfc187':'#fcefcf';x.beginPath();x.ellipse(rnd()*256,rnd()*256,.6+rnd()*2.4,.5+rnd()*1.6,rnd()*3,0,7);x.fill()}});
+const tomTex=tex(x=>{x.fillStyle='#c4231a';x.fillRect(0,0,256,256);circ(x,128,128,114,'#dc432e');
+ for(let k=0;k<4;k++){const a=k*Math.PI/2+.4,cx=128+Math.cos(a)*60,cy=128+Math.sin(a)*60;x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle='#f29468';x.beginPath();x.ellipse(0,0,36,26,0,0,7);x.fill();
+  for(let s=0;s<6;s++){x.fillStyle='#f7da86';x.beginPath();x.ellipse(-20+s*8,(s%2?7:-7),4,2.6,.5,0,7);x.fill()}x.restore()}
+ x.strokeStyle='#e65b3f';x.lineWidth=7;for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4+.4;x.beginPath();x.moveTo(128,128);x.lineTo(128+Math.cos(a)*112,128+Math.sin(a)*112);x.stroke()}
+ circ(x,128,128,24,'#e8644a')});
+const cukeTex=tex(x=>{x.fillStyle='#24501f';x.fillRect(0,0,256,256);circ(x,128,128,116,'#9cc65e');circ(x,128,128,106,'#e0efbc');
+ for(let k=0;k<10;k++){const a=k/10*Math.PI*2;x.save();x.translate(128+Math.cos(a)*44,128+Math.sin(a)*44);x.rotate(a);x.fillStyle='#f6f8dc';x.beginPath();x.ellipse(0,0,9,5,0,0,7);x.fill();x.restore()}
+ circ(x,128,128,30,'#d2e6a0')});
+const salTex=specks('#a8303a','#7d2228',['#f3d6cf','#e9c2bb','#5c1a1f'],150,5);
+const pepTex=specks('#c2402a','#9c2e1c',['#e8a07a','#8a2414'],40,4);
+const capTex=tex(x=>{x.fillStyle='#8f3a2c';x.fillRect(0,0,256,256);circ(x,128,128,118,'#c95a52');for(let i=0;i<14;i++){x.strokeStyle='#f1d3c8';x.lineWidth=2+rnd()*5;x.beginPath();const[u,v]=disk(80);x.moveTo(128+u,128+v);x.bezierCurveTo(128+u+rnd()*60-30,128+v+rnd()*60-30,128+rnd()*200-100,128+rnd()*200-100,128+rnd()*200-100,128+rnd()*200-100);x.stroke()}});
+//avo
+const _avo=tex(x=>{const g=x.createLinearGradient(0,0,256,0);g.addColorStop(0,'#3d5e1e');g.addColorStop(.12,'#9fc153');g.addColorStop(.6,'#d7e48a');g.addColorStop(1,'#e8eca0');x.fillStyle=g;x.fillRect(0,0,256,256)});
+
+// ---------- builders: each adds meshes to layer j, with content from y=0 up to roughly h
+let layers=[],picks=[],LY=[],N=0,TOTAL=0;
+function add(j,mesh){mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.j=j;layers[j].g.add(mesh);picks.push(mesh);return mesh}
+const mat=(j,m)=>{layers[j].mats.push(m);return m};
+
+function roll(j,top){
+ const h=LY[j].h,g=new T.SphereGeometry(1,96,28,0,Math.PI*2,top?0:Math.PI/2,Math.PI/2);
+ const p=g.attributes.position,cols=[],a=new T.Color(top?'#e7ad5e':'#dc9a50'),b=new T.Color(top?'#a4521d':'#93491b'),c=new T.Color();
+ for(let k=0;k<p.count;k++){const y=p.getY(k);c.copy(a).lerp(b,Math.min(1,Math.abs(y)**.7));cols.push(c.r,c.g,c.b);p.setY(k,y*h)}
+ warp(g);g.setAttribute('color',new T.Float32BufferAttribute(cols,3));g.computeVertexNormals();
+ const crust=add(j,new T.Mesh(g,mat(j,std(0xffffff,{vertexColors:true,roughness:.78}))));
+ const cap=new T.CircleGeometry(.992,96);cap.rotateX(top?Math.PI/2:-Math.PI/2);warp(cap);
+ const cm=add(j,new T.Mesh(cap,mat(j,std(0xffffff,{map:crumb,roughness:.95}))));
+ if(!top){crust.position.y=cm.position.y=h}
+ else{
+  const sg=new T.SphereGeometry(.05,8,6);sg.scale(1.6,.5,1);
+  const sm=mat(j,std('#f5e3b6',{roughness:.6})),hm=mat(j,std('#5f6d2c'));
+  for(let i=0;i<110;i++){const[u,v]=disk(.9),y=Math.sqrt(Math.max(0,1-u*u-v*v))*h;const s=add(j,new T.Mesh(sg,i%3?sm:hm));
+   s.position.set(wx(u),y,wz(v));s.rotation.set(0,rnd()*6,0);if(i%3==0)s.scale.setScalar(.7)}
+ }
+}
+function ruffle(g,a,f){const p=g.attributes.position;for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k);p.setY(k,p.getY(k)+Math.sin(x*f+z*2.1)*a+Math.cos(z*f*.8)*a*.5)}g.computeVertexNormals();return g}
+function meat(j,color,map,r=.92,n=7){
+ const g=ruffle(new T.CylinderGeometry(r,r,.045,48,1),.05,3.4);
+ const side=mat(j,std(color,{roughness:.55})),face=map?mat(j,std(0xffffff,{map,roughness:.5})):side,m=map?[side,face,face]:side;
+ for(let k=0;k<n;k++){const s=add(j,new T.Mesh(g,m));s.position.set(-3.3+k*6.6/(n-1),.06+k*.004,k%2?.28:-.28);s.rotation.set((rnd()-.5)*.08,rnd()*6,(rnd()-.5)*.08)}
+}
+function pepperoni(j){
+ const g=new T.CylinderGeometry(.4,.4,.04,32),side=mat(j,std('#9c2e1c',{roughness:.4})),face=mat(j,std(0xffffff,{map:pepTex,roughness:.35}));
+ for(let k=0;k<18;k++){const s=add(j,new T.Mesh(g,[side,face,face]));const row=k%2;s.position.set(-3.5+Math.floor(k/2)*.88+row*.44,.03+row*.012,row?.45:-.45);s.rotation.set((rnd()-.5)*.15,rnd()*6,(rnd()-.5)*.15)}
+}
+function cheese(j){
+ const sh=new T.Shape();sh.moveTo(0,1.05);sh.lineTo(-.95,-.6);sh.lineTo(.95,-.6);sh.closePath();
+ const g=new T.ExtrudeGeometry(sh,{depth:.045,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=mat(j,std('#f0db97',{roughness:.45}));
+ for(let k=0;k<6;k++){const s=add(j,new T.Mesh(g,m));s.position.set(-3.35+k*1.34,.005+k*.002,k%2?-.18:.18);s.rotation.y=(k%2?Math.PI:0)+(rnd()-.5)*.3}
+}
+function lettuce(j){
+ const g=new T.PlaneGeometry(.62,.16,6,1);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,Math.sin(p.getX(k)*9)*.03);g.computeVertexNormals();
+ const ms=['#86c544','#a6d65e','#6fae36'].map(c=>mat(j,std(c,{side:T.DoubleSide,roughness:.5})));
+ for(let i=0;i<190;i++){const[u,v]=disk(1.02),s=add(j,new T.Mesh(g,ms[i%3]));s.position.set(wx(u)*.97,.03+rnd()*.17,wz(v)*1.05);s.rotation.set((rnd()-.5)*.7,rnd()*6,(rnd()-.5)*.7)}
+}
+function slices(j,r,th,side,map,pos,sx=1){
+ const g=new T.CylinderGeometry(r,r,th,44);g.scale(sx,1,1);
+ const face=mat(j,std(0xffffff,{map,roughness:.35})),m=[mat(j,std(side,{roughness:.45})),face,face];
+ pos.forEach(([x,z,ry],k)=>{const s=add(j,new T.Mesh(g,m));s.position.set(x,th/2+k%2*.006,z);s.rotation.set((rnd()-.5)*.06,ry??rnd()*6,(rnd()-.5)*.06)});
+}
+function rings(j,R0,tube,color,pos,sx=1){
+ const g=new T.TorusGeometry(R0,tube,10,48);g.rotateX(Math.PI/2);g.scale(sx,1,1);
+ const p=g.attributes.position;for(let k=0;k<p.count;k++){const a=Math.atan2(p.getZ(k),p.getX(k)),f=1+Math.sin(a*3)*.06;p.setX(k,p.getX(k)*f);p.setZ(k,p.getZ(k)*f)}g.computeVertexNormals();
+ const m=mat(j,std(color,{roughness:.35}));
+ pos.forEach(([x,z,ry],k)=>{const s=add(j,new T.Mesh(g,m));s.position.set(x,tube+k%2*.01,z);s.rotation.set((rnd()-.5)*.1,ry??rnd()*6,(rnd()-.5)*.1)});
+}
+function onions(j,outer,inner,R0,R1,tube){
+ const pos=[-3.1,-1.6,0,1.6,3.1].map((x,k)=>[x,k%2?-.3:.3,0]);
+ rings(j,R0,tube,outer,pos);rings(j,R1,tube*.9,inner,pos.map(([x,z])=>[x,z+.04,0]));
+}
+function zig(j,color,r){
+ const pts=[];for(let i=0;i<=16;i++){const x=-3.9+i*7.8/16;pts.push(new T.Vector3(x,.06+Math.sin(i*1.7)*.02,(i%2?1:-1)*.85))}
+ add(j,new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,false,'catmullrom',.3),400,r,10),mat(j,std(color,{roughness:.3}))));
+}
+function drops(j){
+ const g=new T.SphereGeometry(.2,16,8);g.scale(1.4,.12,1);
+ const oil=mat(j,std('#d8b443',{roughness:.12,transparent:true,opacity:.85})),vin=mat(j,std('#8e2b33',{roughness:.12,transparent:true,opacity:.8}));
+ for(let i=0;i<34;i++){const[u,v]=disk(.88),s=add(j,new T.Mesh(g,i%3?oil:vin));s.position.set(wx(u),.025,wz(v));s.rotation.y=rnd()*6;s.scale.setScalar(.6+rnd()*.9)}
+ const f=new T.BoxGeometry(.06,.012,.035),fm=mat(j,std('#55652a'));
+ for(let i=0;i<160;i++){const[u,v]=disk(.95),s=add(j,new T.Mesh(f,fm));s.position.set(wx(u),.04,wz(v));s.rotation.set(rnd(),rnd()*6,rnd())}
+}
+function avocado(j){
+ const sh=new T.Shape();sh.moveTo(.5,0);sh.absellipse(0,0,.5,1.05,0,Math.PI,false);sh.closePath();
+ const g=new T.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:true,bevelThickness:.015,bevelSize:.02,bevelSegments:2,curveSegments:24});g.rotateX(-Math.PI/2);
+ const m=[mat(j,std('#cfdf86',{roughness:.4})),mat(j,std('#476b22',{roughness:.6}))];
+ for(let k=0;k<9;k++){const s=add(j,new T.Mesh(g,m));s.position.set(-3.4+k*.85,.015,k%2?-.45:.45);s.rotation.y=(k%2?Math.PI:0)+(rnd()-.5)*.3;s.scale.set(.9,1,.85)}
+}
+function meatballs(j){
+ const g=new T.IcosahedronGeometry(.4,3),p=g.attributes.position,v3=new T.Vector3();
+ for(let k=0;k<p.count;k++){v3.fromBufferAttribute(p,k);const n=1+.06*Math.sin(v3.x*17)*Math.sin(v3.y*13+v3.z*11);v3.multiplyScalar(n);p.setXYZ(k,v3.x,v3.y,v3.z)}g.computeVertexNormals();
+ const m=mat(j,std('#6e3a24',{roughness:.85})),m2=mat(j,std('#7d4329',{roughness:.85}));
+ for(let k=0;k<9;k++){const s=add(j,new T.Mesh(g,k%2?m:m2));s.position.set(-3.5+k*.875,.4,k%2?.22:-.22);s.rotation.set(rnd()*6,rnd()*6,0)}
+}
+function marinara(j){
+ const g=new T.SphereGeometry(.38,20,10);g.scale(1.3,.22,1);
+ const ms=['#b32418','#a51f15','#c0331f'].map(c=>mat(j,std(c,{roughness:.3})));
+ for(let i=0;i<42;i++){const[u,v]=disk(.85),s=add(j,new T.Mesh(g,ms[i%3]));s.position.set(wx(u),.05+rnd()*.03,wz(v)*.9);s.rotation.y=rnd()*6;s.scale.setScalar(.6+rnd()*.6)}
+ const hb=new T.BoxGeometry(.07,.012,.05),hm=mat(j,std('#3f5a24'));
+ for(let i=0;i<40;i++){const[u,v]=disk(.8),s=add(j,new T.Mesh(hb,hm));s.position.set(wx(u),.1,wz(v)*.9);s.rotation.y=rnd()*6}
+}
+function mozzarella(j){
+ const g=new T.PlaneGeometry(2,2,90,30);g.rotateX(-Math.PI/2);const p=g.attributes.position;
+ for(let k=0;k<p.count;k++){let x=p.getX(k),z=p.getZ(k);const r=Math.hypot(x,z);if(r>1){x/=r;z/=r}
+  const rr=Math.min(1,Math.hypot(x,z));p.setX(k,x*1.02);p.setZ(k,z*1.08);p.setY(k,.16-rr**6*.16+Math.sin(x*23)*Math.cos(z*9)*.015)}
+ warp(g);g.computeVertexNormals();
+ add(j,new T.Mesh(g,mat(j,std('#f8f0da',{roughness:.35,side:T.DoubleSide}))));
+}
+function parmesan(j){
+ const g=new T.BoxGeometry(.05,.02,.03),m=mat(j,std('#efe2b5',{roughness:.6}));
+ for(let i=0;i<260;i++){const[u,v]=disk(.9),s=add(j,new T.Mesh(g,m));s.position.set(wx(u),.02,wz(v));s.rotation.set(rnd(),rnd()*6,rnd())}
+}
+const BUILD={
+ bottom:j=>roll(j,false),top:j=>roll(j,true),
+ ham:j=>meat(j,'#e58f99'),turkey:j=>meat(j,'#e8c3a5'),
+ capicola:j=>meat(j,'#a8463e',capTex,.85),salami:j=>meat(j,'#7d2228',salTex,.95,7),
+ pepperoni,provolone:cheese,provBase:cheese,lettuce,
+ tomato:j=>slices(j,.64,.12,'#c4231a',tomTex,[-3.2,-1.92,-.64,.64,1.92,3.2].map((x,k)=>[x,k%2?.2:-.2])),
+ cucumber:j=>slices(j,.42,.07,'#2a5a22',cukeTex,[-3.4,-2.45,-1.5,-.5,.5,1.5,2.45,3.4].map((x,k)=>[x,k%2?.5:-.5]).concat([-2.9,-1,1,2.9].map((x,k)=>[x,k%2?-.45:.45]))),
+ peppers:j=>rings(j,.4,.055,'#3f9a2e',[-3.3,-2.2,-1.1,0,1.1,2.2,3.3].map((x,k)=>[x,k%2?.35:-.35]),1.3),
+ redOnion:j=>onions(j,'#a8467f','#c779a9',.5,.34,.034),
+ whiteOnion:j=>onions(j,'#eee4cc','#f7f1e2',.52,.36,.03),
+ olives:j=>{const pos=[];for(let i=0;i<26;i++){const[u,v]=disk(.86);pos.push([wx(u)*.95,wz(v)*.9])}rings(j,.13,.062,'#2d2228',pos)},
+ banana:j=>{const pos=[];for(let i=0;i<20;i++){const[u,v]=disk(.85);pos.push([wx(u)*.95,wz(v)*.85])}rings(j,.24,.04,'#e6cf4f',pos,1.15)},
+ avocado,sauce:j=>zig(j,'#f4ead0',.058),oilVin:drops,meatballs,marinara,mozzarella,parmesan
+};
+
+function disposeAll(){
+ sand.traverse(o=>{if(o.isMesh)o.geometry.dispose()});
+ layers.forEach(l=>l.mats.forEach(m=>m.dispose()));
+ while(sand.children.length)sand.remove(sand.children[0]);
+}
+function build(key){
+ disposeAll();seed=11;picks=[];
+ LY=STY[key].layers.map(id=>Object.assign({id},ING[id]));N=LY.length;
+ let b=0;LY.forEach(l=>{l.base=b;b+=l.h});TOTAL=b;
+ layers=LY.map((l,j)=>{const g=new T.Group();sand.add(g);const y=l.base+j*GAP*(st.ex?1:0);
+  return{g,mats:[],spin:0,cur:{y:reduce?y:y+2.5+j*.25,op:reduce?1:0,ry:0}}});
+ LY.forEach((l,j)=>BUILD[l.id](j));
+ layers.forEach(l=>{l.base=l.mats.map(m=>m.opacity)});
+}
+
+// ---------- UI
+let saved={};try{saved=JSON.parse(localStorage.getItem('sub-prefs')||'{}')}catch(e){}
+const st=Object.assign({sel:-1,ex:true,lang:'en',sty:'classic'},saved,window.claude?.hot?.data||{});
+if(!STY[st.sty])st.sty='classic';if(!UI[st.lang])st.lang='en';st.sel=-1;
+window.claude?.hot?.snapshot?.(()=>({ex:st.ex,lang:st.lang,sty:st.sty,theme:st.theme}));
+const remember=()=>{try{localStorage.setItem('sub-prefs',JSON.stringify({lang:st.lang,sty:st.sty,ex:st.ex,theme:st.theme}))}catch(e){}};
+const coarse=matchMedia('(pointer: coarse)').matches,root=document.documentElement,sysDark=matchMedia('(prefers-color-scheme: dark)');
+const SUN='M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1.2 3h-2.4L12 2zm0 20-1.2-3h2.4L12 22zM2 12l3-1.2v2.4L2 12zm20 0-3 1.2v-2.4l3 1.2zM4.9 4.9l3 1.3-1.7 1.7-1.3-3zm14.2 14.2-3-1.3 1.7-1.7 1.3 3zM4.9 19.1l1.3-3 1.7 1.7-3 1.3zM19.1 4.9l-1.3 3-1.7-1.7 3-1.3z';
+const MOON='M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z';
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sysDark.matches;
+function paintTheme(){const d=isDark();$('ticon').setAttribute('d',d?SUN:MOON);$('theme').setAttribute('aria-label',UI[st.lang][d?'light':'dark']);$('theme').title=UI[st.lang][d?'light':'dark']}
+if(st.theme==='light'||st.theme==='dark')root.dataset.theme=st.theme;
+$('theme').onclick=()=>{st.theme=isDark()?'light':'dark';root.dataset.theme=st.theme;remember();paintTheme()};
+sysDark.addEventListener?.('change',paintTheme);
+new MutationObserver(paintTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+const langBtns=[...document.querySelectorAll('.lang button')];
+$('styles').innerHTML=Object.keys(STY).map(k=>`<button data-s="${k}" aria-pressed="false"></button>`).join('');
+const styBtns=[...$('styles').children];
+let labs=[],items=[];
+
+function buildUI(){
+ labsEl.innerHTML=LY.map((l,j)=>`<button class="lab" data-j="${j}"></button>`).join('');
+ labs=[...labsEl.children];
+ $('list').innerHTML=LY.map((l,j)=>`<li><button data-j="${j}"><i style="background:${l.dot}"></i><span></span><em></em></button></li>`).reverse().join('');
+ items=[...$('list').querySelectorAll('button')];
+ labs.concat(items).forEach(b=>b.onclick=()=>focus(+b.dataset.j===st.sel?-1:+b.dataset.j));
+}
+function show(){
+ const s=st.sel,u=UI[st.lang],li=st.lang,sty=STY[st.sty][li];
+ document.documentElement.lang=li;
+ langBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===li));
+ styBtns.forEach(b=>{b.textContent=STY[b.dataset.s][li][0];b.setAttribute('aria-pressed',b.dataset.s===st.sty)});
+ labs.forEach((b,j)=>{b.textContent=LY[j][li][0];b.classList.toggle('on',j===s);b.classList.toggle('dim',s>=0&&j!==s)});
+ items.forEach(b=>{const j=+b.dataset.j;b.querySelector('span').textContent=LY[j][li][0];b.querySelector('em').textContent=NUT[LY[j].id][1]+' '+NT[li].kcal;b.classList.toggle('on',j===s)});
+ $('h1').textContent=u.h1;$('sub').textContent=`${sty[1]} · ${u.sub(N)}`;$('hint').textContent=s<0?(coarse?u.touch:u.hint):(coarse?u.ftouch:u.fhint);stage.classList.toggle('focus',s>=0);$('nav').hidden=s<0;$('up').disabled=s===N-1;$('dn').disabled=s===0;$('up').setAttribute('aria-label',u.next);$('dn').setAttribute('aria-label',u.prev);paintTheme();$('listh').textContent=u.list;$('styh').textContent=u.style;
+ $('prev').textContent=u.prev;$('back').textContent=u.back;
+ $('prev').hidden=$('back').hidden=s<0;
+ $('ex').hidden=s>=0;
+ $('ex').textContent=st.ex?u.stack:u.spread;
+ if(s<0){
+  $('kick').textContent=u.kick;$('ttl').textContent=sty[1];$('tag').textContent=sty[2];$('txt').textContent=sty[3];
+  $('next').textContent=u.start;$('next').disabled=false;
+ }else{
+  const [n,t,x]=LY[s][li];
+  $('kick').textContent=u.of(s+1,N);$('ttl').textContent=n;$('tag').textContent=t;$('txt').textContent=x;
+  $('prev').disabled=s===0;$('next').disabled=s===N-1;$('next').textContent=u.next;
+ }
+ nutrition(s,li);
+}
+function nutrition(s,li){
+ const t=NT[li],tot=[0,0,0,0,0,0];LY.forEach(l=>NUT[l.id].forEach((v,i)=>tot[i]+=v));
+ const n=s<0?tot:NUT[LY[s].id];
+ const mac=`<div class="mac"><div><b>${fmt(n[2])} ${t.g}</b><small>${t.p}</small></div><div><b>${fmt(n[3])} ${t.g}</b><small>${t.c}</small></div><div><b>${fmt(n[4])} ${t.g}</b><small>${t.f}</small></div><div><b>${Math.round(n[5])} ${t.mg}</b><small>${t.na}</small></div></div>`;
+ let h=`<div class="kc">${Math.round(n[1])}<span>${t.kcal}</span></div>`;
+ if(s<0){
+  const max=Math.max(...LY.map(l=>NUT[l.id][1]));
+  const rows=LY.map((l,j)=>({j,k:NUT[l.id][1],name:l[li][0]})).sort((a,b)=>b.k-a.k);
+  h+=`<p class="por">${t.whole} · ${t.about(Math.round(n[0]))}</p>${mac}<h4 style="margin-top:16px">${t.bars}</h4><div class="bars">${rows.map(r=>`<button data-j="${r.j}"><span>${r.name}</span><i style="width:${(r.k/max*100).toFixed(1)}%"></i><span>${r.k}</span></button>`).join('')}</div>`;
+ }else{
+  h+=`<p class="por">${t.about(n[0])} · ${t.share(Math.round(n[1]/tot[1]*100))}</p>${mac}`;
+ }
+ $('nut').innerHTML=h+`<p class="note">${t.note}</p>`;
+ $('nut').querySelectorAll('.bars button').forEach(b=>b.onclick=()=>focus(+b.dataset.j));
+}
+function focus(j){
+ if(st.sel>=0&&layers[st.sel])layers[st.sel].spin=0;
+ st.sel=j;if(j>=0)layers[j].spin=0;show();
+}
+function setStyle(k){st.sty=k;st.sel=-1;remember();build(k);buildUI();show()}
+langBtns.forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;remember();show()});
+styBtns.forEach(b=>b.onclick=()=>{if(b.dataset.s!==st.sty)setStyle(b.dataset.s)});
+$('next').onclick=()=>focus(st.sel<0?0:Math.min(N-1,st.sel+1));
+$('prev').onclick=()=>focus(Math.max(0,st.sel-1));
+$('back').onclick=()=>focus(-1);
+$('ex').onclick=()=>{st.ex=!st.ex;remember();show()};
+addEventListener('keydown',e=>{
+ if(e.target.closest&&e.target.closest('input,textarea'))return;
+ if(e.key==='Escape')focus(-1);
+ else if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();focus(st.sel<0?0:Math.min(N-1,st.sel+1))}
+ else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();focus(st.sel<0?N-1:Math.max(0,st.sel-1))}
+});
+setStyle(st.sty);
+
+// ---------- pointer: drag to turn, click to pick
+const ray=new T.Raycaster(),ndc=new T.Vector2();
+let drag=null,yaw=-.32,auto=true,hover=-1;
+function pick(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+ const hit=ray.intersectObjects(picks,false).find(h=>st.sel<0||h.object.userData.j===st.sel||layers[h.object.userData.j].cur.op>.5);return hit?hit.object.userData.j:-1}
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y0:e.clientY,m:0,id:e.pointerId}});
+// move focus one layer: +1 is up the stack, -1 is down
+function step(d){if(st.sel<0)return;const j=Math.max(0,Math.min(N-1,st.sel+d));if(j!==st.sel)focus(j)}
+$('up').onclick=()=>step(1);$('dn').onclick=()=>step(-1);
+// scroll wheel or trackpad while focused: scrolling down goes down the stack
+let wAcc=0,wLock=0;
+stage.addEventListener('wheel',e=>{
+ if(st.sel<0)return;e.preventDefault();
+ const now=performance.now();if(now<wLock)return;
+ wAcc+=e.deltaMode===1?e.deltaY*30:e.deltaY;
+ if(Math.abs(wAcc)>=50){step(wAcc>0?-1:1);wAcc=0;wLock=now+320}
+},{passive:false});
+cv.addEventListener('pointermove',e=>{
+ if(drag&&st.sel>=0&&e.pointerType!=='mouse'){const dy=e.clientY-drag.y0;
+  // a mostly vertical swipe while focused changes layer: swipe up goes down the stack, like scrolling
+  if(Math.abs(dy)>42&&Math.abs(dy)>Math.abs(e.clientX-drag.x)*1.3){step(dy<0?-1:1);drag.y0=e.clientY;drag.m=99;return}}
+ if(drag){const dx=e.clientX-drag.x;drag.x=e.clientX;drag.m+=Math.abs(dx);if(drag.m>4){auto=false;if(!cv.hasPointerCapture(drag.id))cv.setPointerCapture(drag.id)}
+  if(st.sel<0)yaw+=dx*.008;else layers[st.sel].spin+=dx*.01}
+ else if(e.pointerType==='mouse'){const j=pick(e);if(j!==hover){hover=j;labs.forEach((b,k)=>b.classList.toggle('hot',k===j));cv.classList.toggle('hot',j>=0)}}
+});
+cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6){const j=pick(e);if(j>=0)focus(j===st.sel?-1:j);else if(st.sel>=0)focus(-1)}drag=null});
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('pointerleave',()=>{if(hover>=0){hover=-1;labs.forEach(b=>b.classList.remove('hot'));cv.classList.remove('hot')}});
+
+// ---------- layout & animation
+let W=1,H=1,labW=120;
+function size(){W=stage.clientWidth;H=stage.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+
+const camPos=new T.Vector3(0,6,22),camTgt=new T.Vector3(0,2,0),wantPos=new T.Vector3(),wantTgt=new T.Vector3(),dir=new T.Vector3();
+let sandX=-1.3,sandRy=yaw,last=performance.now(),t0=last;
+const v=new T.Vector3();
+const lerp=(a,b,k)=>a+(b-a)*k;
+
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ const k=reduce?1:1-Math.exp(-dt*5.5),s=st.sel,asp=W/H,narrow=W<560;
+ for(let j=0;j<N;j++){
+  const l=LY[j],c=layers[j].cur,spread=s>=0?1:st.ex?1:0;
+  // the focused layer stays in its own slot; the layers above it move up to give it room
+  const ty=l.base+j*GAP*spread+(s>=0&&j>=s?OPEN:0)+(s>=0&&j>s?OPEN:0);
+  const top=s<0||j===s?1:.16,try_=j===s?layers[j].spin:0;
+  c.y=lerp(c.y,ty,k);c.op=lerp(c.op,top,k);c.ry=lerp(c.ry,try_,k);
+  const g=layers[j].g;g.position.set(0,c.y,0);g.rotation.y=c.ry;
+  layers[j].mats.forEach((m,i)=>{const o=c.op*layers[j].base[i],tr=o<.98;m.opacity=o;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.depthWrite=!tr||c.op>.98});
+ }
+ const sway=auto&&!reduce&&s<0?Math.sin((now-t0)/1000*.45)*.18:0;
+ // turn the roll more toward the viewer on narrow screens so it is shorter on screen
+ const ryT=s<0?yaw+sway+(narrow?-.6:0):(narrow?-.55:0);
+ sandRy=lerp(sandRy,ryT,k);sand.rotation.y=sandRy;
+ // fit the camera so the roll fills the space left of the label column
+ const lab=labW+(narrow?34:56),free=Math.max(80,W-lab),tf=2*Math.tan(cam.fov*Math.PI/360);
+ const projW=8.8*Math.abs(Math.cos(ryT))+2.9*Math.abs(Math.sin(ryT));
+ const dW=projW*W/(free*tf*asp)*1.06;
+ let d;
+ if(s<0){
+  const h=st.ex?TOTAL+(N-1)*GAP:TOTAL;
+  d=Math.max(st.ex?Math.max(10,h*1.6):11,dW);
+  wantTgt.set(0,h*.5+(st.ex?.2:.6),0);dir.set(0,st.ex?.3:.42,1).normalize();
+ }else{
+  const l=LY[s];
+  wantTgt.set(0,l.base+s*GAP+OPEN+l.h*.5,0);dir.set(0,.5,1).normalize();
+  d=Math.max(7.5,dW);
+ }
+ sandX=lerp(sandX,-(lab/2/W)*tf*d*asp,k);sand.position.x=sandX;
+ wantPos.copy(wantTgt).addScaledVector(dir,d);
+ camPos.lerp(wantPos,k);camTgt.lerp(wantTgt,k);cam.position.copy(camPos);cam.lookAt(camTgt);
+ R.render(scene,cam);
+ placeLabels(narrow);
+ requestAnimationFrame(frame);
+}
+function placeLabels(narrow){
+ if(!labs.length)return;
+ const pts=LY.map((l,j)=>{const g=layers[j].g;v.set(3.75,l.h*.5,0);g.localToWorld(v);v.project(cam);return{j,x:(v.x+1)/2*W,y:(1-v.y)/2*H,w:labs[j].offsetWidth,h:labs[j].offsetHeight}});
+ const s=st.sel;
+ let col=Math.max(...pts.map(p=>p.x))+(narrow?18:40);
+ const maxW=Math.max(...pts.map(p=>p.w));labW=maxW;col=Math.min(col,W-maxW-10);
+ const order=[...pts].sort((a,b)=>b.j-a.j);
+ let y=-1e9;const gap=narrow?4:6;
+ order.forEach(p=>{p.ly=Math.max(p.y,y+p.h+gap);y=p.ly});
+ const over=y-(H-(narrow?50:36));if(over>0)order.forEach(p=>p.ly-=over);
+ let svg='';
+ pts.forEach(p=>{const b=labs[p.j];b.style.transform=`translate(${col}px,${p.ly-p.h/2}px)`;
+  const o=(s<0||p.j===s?.85:.25)*Math.min(1,layers[p.j].cur.op*1.5+.1);
+  svg+=`<path d="M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${(col-10).toFixed(1)} ${p.ly.toFixed(1)}H${col}" fill="none" stroke="currentColor" stroke-width="1.3" opacity="${o.toFixed(2)}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="currentColor" opacity="${o.toFixed(2)}"/>`});
+ linesEl.innerHTML=svg;
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
