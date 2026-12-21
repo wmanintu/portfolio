@@ -50,6 +50,28 @@ const { locale, t } = useLocale();
 
 const projects = [
   {
+    name: "Thai TV 90s–2000s",
+    // One URL: the site switches between Thai and English itself.
+    site: "https://wmanintu.github.io/thai-tv/",
+    source: "https://github.com/wmanintu/thai-tv",
+    summary: {
+      en: "A retro Thai TV you can channel-surf: about 3,000 music videos, commercials, soap openings, cartoons, trailers, news, game shows, sports and station idents from 1990 to 2009, with static between channels.",
+      th: "ทีวีไทยย้อนยุคที่กดเปลี่ยนช่องได้จริง มีเอ็มวี โฆษณา ไตเติ้ลละคร การ์ตูน ตัวอย่างหนัง ข่าว เกมโชว์ กีฬา และไตเติ้ลช่อง ราว 3,000 คลิปจากปี 2533 ถึง 2552 พร้อมเสียงซ่าระหว่างเปลี่ยนช่อง",
+    },
+    detail: {
+      en: "An unbranded 90s CRT with scan lines, with filters by era and year, full screen, swipe controls on phones, light and dark themes, and Thai and English. Every clip plays from its original uploader on YouTube. A monthly GitHub Actions job removes clips that can no longer play, and each quarter adds new ones through the YouTube Data API.",
+      th: "จอ CRT ยุค 90 ไม่มีโลโก้ พร้อมเส้นสแกน เลือกยุคและปีได้ ดูเต็มจอ ปัดเปลี่ยนช่องบนมือถือ มีโหมดสว่างและมืด ทั้งภาษาไทยและอังกฤษ ทุกคลิปเล่นจาก YouTube ของผู้อัปโหลดเดิม ระบบบน GitHub Actions ตรวจทุกเดือนและนำคลิปที่เล่นไม่ได้ออก และเพิ่มคลิปใหม่ทุกไตรมาสผ่าน YouTube Data API",
+    },
+    stack: [
+      "JavaScript",
+      "YouTube IFrame API",
+      "YouTube Data API",
+      "Node.js",
+      "GitHub Actions",
+      "GitHub Pages",
+    ],
+  },
+  {
     name: "KruaWai",
     // Thai is the site's main language; English lives under /en/.
     site: {
