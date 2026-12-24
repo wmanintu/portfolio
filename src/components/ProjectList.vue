@@ -12,18 +12,12 @@
 
         <div class="project-body">
           <p class="summary">{{ project.summary }}</p>
+          <p class="detail">{{ project.detail }}</p>
+
           <p class="stack">
-            <span class="stack-label">{{ t.projects.builtWith }}</span>
+            <span class="visually-hidden">{{ t.projects.builtWith }} </span>
             {{ project.stack.join(", ") }}
           </p>
-
-          <details class="more">
-            <summary>
-              {{ t.projects.more
-              }}<span class="visually-hidden">: {{ project.name }}</span>
-            </summary>
-            <p>{{ project.detail }}</p>
-          </details>
 
           <p class="project-links">
             <a :href="project.site" target="_blank" rel="noopener">
@@ -220,29 +214,34 @@ const localized = computed(() =>
 
 <style scoped>
 .projects {
-  padding: 0 var(--gutter) var(--section);
+  padding: 0 var(--gutter) clamp(4rem, 9vw, 7rem);
 }
 
 .project-list {
-  display: grid;
-  gap: clamp(3.5rem, 7vw, 5.5rem);
-  margin: clamp(2.5rem, 6vw, 5rem) 0 0;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .project {
   display: grid;
-  grid-template-columns: var(--columns);
-  gap: 0.75rem var(--column-gap);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1rem clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.project:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
 .project-name {
   font-family: var(--display);
-  font-size: var(--step-2);
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: var(--step-3);
+  font-weight: 700;
+  font-variation-settings: "wdth" 140;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .project-name a {
@@ -251,57 +250,43 @@ const localized = computed(() =>
 }
 
 .project-name a:hover {
-  color: var(--accent);
-  text-decoration: underline;
+  color: var(--link);
 }
 
 .project-body {
-  max-width: 38rem;
-  /* Sits the first line on the project name's baseline. */
-  padding-top: 0.45rem;
+  max-width: var(--measure);
+}
+
+.summary {
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.detail {
+  margin-top: 0.75rem;
+  color: var(--muted);
 }
 
 .stack {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   color: var(--muted);
-  font-size: var(--step--1);
-}
-
-.more {
-  margin-top: 0.75rem;
-  font-size: var(--step--1);
-}
-
-.more summary {
-  width: fit-content;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.more summary:hover {
-  color: var(--accent);
-}
-
-.more p {
-  margin-top: 0.5rem;
-  color: var(--muted);
+  font-style: italic;
 }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.75rem;
-  margin-top: 1rem;
-  font-size: var(--step--1);
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variation-settings: "wdth" 110;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 800px) {
   .project {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-body {
-    padding-top: 0;
+    grid-template-columns: 1fr;
   }
 }
 </style>

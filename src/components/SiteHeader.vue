@@ -59,88 +59,116 @@ const { locale, t, setLocale } = useLocale();
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.25rem var(--gutter);
-  background: var(--paper);
-  font-size: var(--step--1);
+  padding: 0.75rem var(--gutter);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 nav {
   display: flex;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 nav a {
   color: var(--ink);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variation-settings: "wdth" 110;
   text-decoration: none;
   white-space: nowrap;
 }
 
 nav a:hover {
-  color: var(--accent);
   text-decoration: underline;
-}
-
-.controls,
-.language {
-  display: flex;
-  align-items: center;
 }
 
 .controls {
-  gap: 0.25rem;
-  margin-right: -0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-.controls button {
-  min-width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
+.language {
+  display: flex;
+  height: 2.75rem;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+.language button {
+  min-width: 2.6rem;
+  padding: 0 0.6rem;
   border: 0;
+  border-radius: 999px;
   background: transparent;
-  color: var(--muted);
-  font-size: var(--step--1);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 110;
   cursor: pointer;
 }
 
-.controls button:hover {
-  color: var(--accent);
+.language button:hover {
+  text-decoration: underline;
 }
 
 .language button[aria-pressed="true"] {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
 }
 
 .theme-toggle {
   display: grid;
   place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
 }
 
 .theme-toggle svg {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.25rem;
+  height: 1.25rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.3;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 480px) {
   .site-header {
     gap: 0.5rem;
   }
 
   nav {
-    gap: 1.25rem;
+    gap: 0.85rem;
+  }
+
+  nav a {
+    font-size: 0.9rem;
+    font-variation-settings: "wdth" 88;
   }
 
   .controls {
-    gap: 0;
+    gap: 0.4rem;
+  }
+
+  .language button {
+    min-width: 2.2rem;
+    padding: 0 0.4rem;
   }
 }
 </style>
