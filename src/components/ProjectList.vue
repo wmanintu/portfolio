@@ -51,20 +51,22 @@ const { locale, t } = useLocale();
 const projects = [
   {
     name: "ERP",
-    // The demo is in English only. It sleeps when nobody visits, so the first
+    // The demo sleeps when nobody visits, so the first
     // page can take up to a minute.
     site: "https://erp-demo-8xag.onrender.com/",
     // The source repository is private, so no "Source code" link.
     summary: {
-      en: "A business management app for small companies: sales, purchasing, stock in several warehouses, invoices and reports in one place. The live demo opens as any of nine made-up staff members with one click.",
-      th: "แอปบริหารธุรกิจสำหรับบริษัทขนาดเล็ก รวมงานขาย งานซื้อ สต็อกหลายคลัง ใบแจ้งหนี้ และรายงานไว้ในที่เดียว ลองใช้เดโมได้ทันที เลือกเป็นพนักงานสมมติคนใดก็ได้จากเก้าคนด้วยคลิกเดียว",
+      en: "A business management app for small companies: sales, purchasing, stock in several warehouses, invoices and reports in one place. The live demo opens as any of its made-up staff members with one click.",
+      th: "แอปบริหารธุรกิจสำหรับบริษัทขนาดเล็ก รวมงานขาย งานซื้อ สต็อกหลายคลัง ใบแจ้งหนี้ และรายงานไว้ในที่เดียว ลองใช้เดโมได้ทันที เลือกเป็นพนักงานสมมติคนใดก็ได้ด้วยคลิกเดียว",
     },
     detail: {
-      en: "Staff scan goods in and out with a barcode scanner or a phone camera, managers approve the steps that matter, and each role sees only what it needs. It also handles expiry dates, loans and repairs, pop-up booths, and large imports from older systems. The demo data is made up and starts again every Monday. The demo is in English, and the first visit can take up to a minute.",
-      th: "พนักงานสแกนสินค้าเข้าออกด้วยเครื่องอ่านบาร์โค้ดหรือกล้องมือถือ ผู้จัดการอนุมัติขั้นตอนสำคัญ และแต่ละบทบาทเห็นเฉพาะสิ่งที่ต้องใช้ รองรับวันหมดอายุ การยืมและซ่อมสินค้า การออกบูธ และการนำเข้าข้อมูลจำนวนมากจากระบบเดิม ข้อมูลในเดโมเป็นข้อมูลสมมติและเริ่มใหม่ทุกวันจันทร์ เดโมเป็นภาษาอังกฤษ และการเข้าครั้งแรกอาจใช้เวลาถึงหนึ่งนาที",
+      en: "Staff scan goods in and out with a barcode scanner or a phone camera, managers approve the steps that matter, and each role sees only what it needs. It also handles expiry dates, loans and repairs, pop-up booths, and large imports from older systems. The demo data is made up and starts again every Monday. The app and the demo are in English and Thai, and the screens are built with Vue and TypeScript. The first visit can take up to a minute.",
+      th: "พนักงานสแกนสินค้าเข้าออกด้วยเครื่องอ่านบาร์โค้ดหรือกล้องมือถือ ผู้จัดการอนุมัติขั้นตอนสำคัญ และแต่ละบทบาทเห็นเฉพาะสิ่งที่ต้องใช้ รองรับวันหมดอายุ การยืมและซ่อมสินค้า การออกบูธ และการนำเข้าข้อมูลจำนวนมากจากระบบเดิม ข้อมูลในเดโมเป็นข้อมูลสมมติและเริ่มใหม่ทุกวันจันทร์ แอปและเดโมใช้ได้ทั้งภาษาไทยและภาษาอังกฤษ หน้าจอสร้างด้วย Vue และ TypeScript การเข้าครั้งแรกอาจใช้เวลาถึงหนึ่งนาที",
     },
     stack: [
-      "JavaScript",
+      "Vue",
+      "TypeScript",
+      "Vite",
       "Node.js",
       "Hono",
       "PostgreSQL",
