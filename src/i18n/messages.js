@@ -3,9 +3,9 @@
 
 export const messages = {
   en: {
-    title: "Wut Manintu, frontend developer",
+    title: "Wut Manintu, web application developer",
     description:
-      "Wut Manintu is a frontend developer in Bangkok, Thailand, building responsive web applications with Vue.js and React.",
+      "Wut Manintu is a web application developer in Bangkok, Thailand, working with Vue.js and React.",
     skipLink: "Skip to content",
     nav: {
       label: "Sections",
@@ -20,11 +20,12 @@ export const messages = {
       label: "Language",
     },
     intro: {
-      role: "Frontend developer",
+      role: "Web application developer",
       lede: "I build responsive web applications with Vue.js and React, from the interface to the services behind it. I now work with AI agents and workflow automation.",
       background:
         "I lived in the United States for about 15 years and now live and work in Thailand.",
       email: "Email me",
+      resume: "Download resume (PDF)",
       facts: {
         location: "Location",
         locationValue: "Bangkok, Thailand",
@@ -37,6 +38,7 @@ export const messages = {
     projects: {
       title: "Personal projects",
       builtWith: "Built with",
+      more: "More details",
       visit: "Visit site",
       source: "Source code",
       sourceFor: "for",
@@ -52,9 +54,9 @@ export const messages = {
   },
 
   th: {
-    title: "Wut Manintu นักพัฒนา Frontend",
+    title: "Wut Manintu นักพัฒนาเว็บแอปพลิเคชัน",
     description:
-      "Wut Manintu นักพัฒนา Frontend ที่กรุงเทพฯ พัฒนาเว็บแอปพลิเคชันที่ใช้งานได้ทุกขนาดหน้าจอด้วย Vue.js และ React",
+      "Wut Manintu นักพัฒนาเว็บแอปพลิเคชันที่กรุงเทพฯ ทำงานด้วย Vue.js และ React",
     skipLink: "ข้ามไปยังเนื้อหา",
     nav: {
       label: "หัวข้อ",
@@ -69,11 +71,12 @@ export const messages = {
       label: "ภาษา",
     },
     intro: {
-      role: "นักพัฒนา Frontend",
+      role: "นักพัฒนาเว็บแอปพลิเคชัน",
       lede: "พัฒนาเว็บแอปพลิเคชันที่ใช้งานได้ทุกขนาดหน้าจอด้วย Vue.js และ React ตั้งแต่ส่วนติดต่อผู้ใช้ไปจนถึงระบบเบื้องหลัง ปัจจุบันทำงานด้าน AI Agent และการทำเวิร์กโฟลว์อัตโนมัติ",
       background:
         "เคยใช้ชีวิตอยู่ที่สหรัฐอเมริกาประมาณ 15 ปี และตอนนี้อาศัยและทำงานอยู่ที่ประเทศไทย",
       email: "ส่งอีเมล",
+      resume: "ดาวน์โหลดเรซูเม่ (PDF)",
       facts: {
         location: "ที่ตั้ง",
         locationValue: "กรุงเทพฯ ประเทศไทย",
@@ -86,6 +89,7 @@ export const messages = {
     projects: {
       title: "ผลงานส่วนตัว",
       builtWith: "สร้างด้วย",
+      more: "รายละเอียดเพิ่มเติม",
       visit: "เข้าชมเว็บไซต์",
       source: "ซอร์สโค้ด",
       sourceFor: "ของ",

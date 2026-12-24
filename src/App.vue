@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
 <style>
 .skip-link {
   position: absolute;
-  left: 1.25rem;
+  left: 1.5rem;
   top: -4rem;
   z-index: 20;
   padding: 0.5rem 0.75rem;
@@ -37,10 +37,12 @@ const year = new Date().getFullYear();
 }
 
 .site-footer {
-  padding: 1.5rem var(--gutter);
-  border-top: 1px solid var(--rule);
-  background: var(--band);
-  color: var(--muted);
+  /* Overlaps the section above, so no sliver shows between them. */
+  position: relative;
+  margin-top: -1px;
+  padding: 0 var(--gutter) 2.5rem;
+  background: var(--deep);
+  color: var(--on-deep-muted);
   font-size: var(--step--1);
 }
 </style>

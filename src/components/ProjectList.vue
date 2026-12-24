@@ -12,12 +12,18 @@
 
         <div class="project-body">
           <p class="summary">{{ project.summary }}</p>
-          <p class="detail">{{ project.detail }}</p>
-
           <p class="stack">
             <span class="stack-label">{{ t.projects.builtWith }}</span>
             {{ project.stack.join(", ") }}
           </p>
+
+          <details class="more">
+            <summary>
+              {{ t.projects.more
+              }}<span class="visually-hidden">: {{ project.name }}</span>
+            </summary>
+            <p>{{ project.detail }}</p>
+          </details>
 
           <p class="project-links">
             <a :href="project.site" target="_blank" rel="noopener">
@@ -214,31 +220,29 @@ const localized = computed(() =>
 
 <style scoped>
 .projects {
-  padding: var(--section) var(--gutter);
+  padding: 0 var(--gutter) var(--section);
 }
 
 .project-list {
-  margin: 1.75rem 0 0;
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 5.5rem);
+  margin: clamp(2.5rem, 6vw, 5rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 0.75rem clamp(1.5rem, 5vw, 4rem);
-  padding: 2rem 0;
-  border-top: 1px solid var(--rule);
-}
-
-.project:last-child {
-  padding-bottom: 0;
+  grid-template-columns: var(--columns);
+  gap: 0.75rem var(--column-gap);
 }
 
 .project-name {
-  font-size: var(--step-1);
-  font-weight: 600;
-  line-height: 1.35;
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .project-name a {
@@ -252,37 +256,52 @@ const localized = computed(() =>
 }
 
 .project-body {
-  max-width: 44rem;
+  max-width: 38rem;
+  /* Sits the first line on the project name's baseline. */
+  padding-top: 0.45rem;
 }
 
-.detail {
-  margin-top: 0.6rem;
+.stack {
+  margin-top: 0.75rem;
   color: var(--muted);
   font-size: var(--step--1);
 }
 
-.stack {
-  margin-top: 1rem;
+.more {
+  margin-top: 0.75rem;
   font-size: var(--step--1);
 }
 
-.stack-label {
-  margin-right: 0.4rem;
+.more summary {
+  width: fit-content;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.more summary:hover {
+  color: var(--accent);
+}
+
+.more p {
+  margin-top: 0.5rem;
   color: var(--muted);
 }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1.75rem;
   margin-top: 1rem;
   font-size: var(--step--1);
-  font-weight: 500;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 760px) {
   .project {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-body {
+    padding-top: 0;
   }
 }
 </style>

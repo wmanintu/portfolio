@@ -1,5 +1,7 @@
 <template>
   <section class="intro" aria-labelledby="name">
+    <h1 id="name" class="name">Wut Manintu</h1>
+
     <figure class="portrait">
       <!-- Served from the site: 192px wide for normal screens, 384px
            for high-density ones, in the smallest format the browser
@@ -25,13 +27,15 @@
     </figure>
 
     <div class="about">
-      <h1 id="name" class="name">Wut Manintu</h1>
       <p class="role">{{ t.intro.role }}</p>
       <p class="lede">{{ t.intro.lede }}</p>
       <p class="background">{{ t.intro.background }}</p>
       <p class="links">
         <a class="button primary" href="mailto:manintu.wut@gmail.com">
           {{ t.intro.email }}
+        </a>
+        <a class="button" :href="resumeUrl" download="Wut-Manintu-Resume.pdf">
+          {{ t.intro.resume }}
         </a>
         <a
           class="button"
@@ -82,6 +86,9 @@ import portrait384Webp from "../assets/portrait-384.webp";
 import portrait192Jpg from "../assets/portrait-192.jpg";
 import portrait384Jpg from "../assets/portrait-384.jpg";
 
+// In public/, so its address stays the same between builds.
+const resumeUrl = `${import.meta.env.BASE_URL}wut-manintu-resume.pdf`;
+
 const TIME_ZONE = "Asia/Bangkok";
 const { locale, t } = useLocale();
 const localTime = ref("");
@@ -108,14 +115,24 @@ watch(locale, update);
 <style scoped>
 .intro {
   display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  gap: 2.5rem clamp(2rem, 5vw, 4rem);
-  padding: var(--section) var(--gutter);
-  border-bottom: 1px solid var(--rule);
-  background: var(--band);
+  grid-template-columns: var(--columns);
+  gap: clamp(2rem, 4.5vw, 3.5rem) var(--column-gap);
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) var(--section);
+}
+
+.name {
+  grid-column: 1 / -1;
+  /* Optical alignment: the W has space on its left. */
+  margin-left: -0.03em;
+  font-family: var(--display);
+  font-size: var(--step-4);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .portrait {
+  max-width: 20rem;
   margin: 0;
 }
 
@@ -126,25 +143,22 @@ watch(locale, update);
   object-fit: cover;
 }
 
-.name {
-  font-size: var(--step-3);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+.about {
+  align-self: end;
 }
 
 .role {
-  margin-top: 0.4rem;
-  color: var(--accent);
-  font-size: var(--step-1);
-  font-weight: 500;
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 300;
+  line-height: 1.3;
 }
 
 .lede {
   max-width: var(--measure);
   margin-top: 1.25rem;
   font-size: var(--step-1);
-  line-height: 1.5;
+  line-height: 1.65;
 }
 
 .background {
@@ -156,46 +170,40 @@ watch(locale, update);
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.25rem;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  border: 1px solid var(--accent);
-  border-radius: 3px;
-  font-size: var(--step--1);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.button:hover {
-  text-decoration: underline;
+  gap: 0.45rem;
 }
 
 .button.primary {
+  min-height: 3rem;
+  padding: 0.5rem 1.9rem;
   background: var(--accent);
   color: var(--on-accent);
+  text-decoration: none;
+}
+
+.button.primary:hover {
+  text-decoration: underline;
 }
 
 .button svg {
-  width: 1.1em;
-  height: 1.1em;
+  width: 1.05em;
+  height: 1.05em;
   fill: currentColor;
 }
 
 .facts {
-  grid-column: 1 / -1;
+  grid-column: 2;
   display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
 }
 
 .facts dt {
@@ -203,28 +211,22 @@ watch(locale, update);
   font-size: var(--step--1);
 }
 
-.facts dd {
-  font-weight: 500;
-}
-
 .facts time {
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 800px) {
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
   }
 
   .portrait {
-    width: 8rem;
+    max-width: 15rem;
+  }
+
+  .facts {
+    grid-column: 1;
+    margin-top: 0.5rem;
   }
 }
 </style>

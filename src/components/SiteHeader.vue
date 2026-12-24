@@ -57,21 +57,20 @@ const { locale, t, setLocale } = useLocale();
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 0.75rem 2.5rem;
-  padding: 0.75rem var(--gutter);
-  border-bottom: 1px solid var(--rule);
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem var(--gutter);
   background: var(--paper);
   font-size: var(--step--1);
 }
 
 nav {
   display: flex;
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 nav a {
   color: var(--ink);
-  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -81,74 +80,67 @@ nav a:hover {
   text-decoration: underline;
 }
 
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
-}
-
+.controls,
 .language {
   display: flex;
-  height: 2.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
+  align-items: center;
 }
 
-.language button {
+.controls {
+  gap: 0.25rem;
+  margin-right: -0.7rem;
+}
+
+.controls button {
   min-width: 2.5rem;
-  padding: 0 0.5rem;
+  height: 2.5rem;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--step--1);
   cursor: pointer;
 }
 
-.language button:hover {
-  color: var(--ink);
+.controls button:hover {
+  color: var(--accent);
 }
 
 .language button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
 }
 
 .theme-toggle {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.theme-toggle:hover {
-  border-color: var(--ink);
 }
 
 .theme-toggle svg {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.2rem;
+  height: 1.2rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 @media (max-width: 640px) {
   .site-header {
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
   nav {
-    gap: 1rem;
+    gap: 1.25rem;
+  }
+
+  .controls {
+    gap: 0;
   }
 }
 </style>

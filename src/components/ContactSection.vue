@@ -98,73 +98,79 @@ watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
 <style scoped>
 .contact {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 2rem clamp(1.5rem, 5vw, 4rem);
-  padding: var(--section) var(--gutter);
-  border-top: 1px solid var(--rule);
-  background: var(--band);
+  grid-template-columns: var(--columns);
+  gap: 3rem var(--column-gap);
+  padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter);
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.contact :focus-visible {
+  outline-color: var(--on-deep);
 }
 
 .invite {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
+  color: var(--on-deep-muted);
 }
 
 .email {
   display: inline-block;
-  margin-top: 0.75rem;
-  font-weight: 500;
+  margin-top: 1.25rem;
+  color: var(--on-deep);
+  font-size: var(--step-1);
   overflow-wrap: anywhere;
 }
 
 .map {
-  height: 22rem;
-  background: var(--rule);
+  height: 24rem;
+  background: var(--paper);
+  color: #18211e;
 }
 
 .zoom {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: 1.75rem;
+  margin-top: 0.5rem;
 }
 
 .zoom button {
   min-height: 2.5rem;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--paper);
-  color: var(--ink);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-deep-muted);
   font-size: var(--step--1);
   cursor: pointer;
 }
 
 .zoom button:hover {
-  border-color: var(--ink);
+  color: var(--on-deep);
 }
 
 .zoom button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  color: var(--on-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
 
 /* The marker element is created by Mapbox, outside this component. */
 :deep(.home-pin) {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border: 3px solid var(--on-accent);
   border-radius: 50%;
   background: var(--accent);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 760px) {
   .contact {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .map {
-    height: 18rem;
+    height: 17rem;
   }
 }
 </style>

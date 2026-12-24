@@ -1,46 +1,48 @@
-@import "@fontsource-variable/ibm-plex-sans/wght.css";
-@import "@fontsource/ibm-plex-sans-thai/400.css";
-@import "@fontsource/ibm-plex-sans-thai/500.css";
-@import "@fontsource/ibm-plex-sans-thai/600.css";
+@import "@fontsource/trirong/300.css";
+@import "@fontsource/trirong/400.css";
+@import "@fontsource-variable/anuphan/wght.css";
 
 /* ---------- Tokens ---------- */
 
 :root {
   --paper: #ffffff;
-  --band: #f2f5f7;
-  --ink: #14202e;
-  --muted: #52606d;
-  --rule: #d3dae0;
-  --accent: #0b4a6f;
+  --ink: #18211e;
+  --muted: #58655f;
+  --accent: #1c4a3b;
   --on-accent: #ffffff;
+  --deep: #14352b;
+  --on-deep: #f1f6f3;
+  --on-deep-muted: #b3c6bd;
 
-  /* One family for both languages: IBM Plex Sans has no Thai letters,
-     so Thai text falls through to its Thai companion. */
-  --text: "IBM Plex Sans Variable", "IBM Plex Sans Thai", "Helvetica Neue",
-    Arial, sans-serif;
+  /* Both families are drawn with Thai and Latin letters together. */
+  --display: "Trirong", Georgia, serif;
+  --text: "Anuphan Variable", "Helvetica Neue", Arial, sans-serif;
 
   --step--1: 0.9375rem;
   --step-0: 1.0625rem;
-  --step-1: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
-  --step-2: clamp(1.5rem, 1.4rem + 0.5vw, 1.875rem);
-  --step-3: clamp(2.25rem, 1.9rem + 1.8vw, 3.25rem);
+  --step-1: clamp(1.1875rem, 1.13rem + 0.25vw, 1.3125rem);
+  --step-2: clamp(1.625rem, 1.5rem + 0.6vw, 2.125rem);
+  --step-3: clamp(2.25rem, 1.9rem + 1.6vw, 3.5rem);
+  --step-4: clamp(3.25rem, 1.6rem + 7.2vw, 8rem);
 
-  /* Full-width sections, with their content held to a 72rem column. */
-  --gutter: max(1.25rem, 50% - 36rem);
-  --section: clamp(3rem, 6vw, 5rem);
-  --measure: 40rem;
+  /* Full-width sections, with their content held to a 70rem column.
+     Every section shares the same two columns. */
+  --gutter: max(1.5rem, 50% - 35rem);
+  --columns: minmax(0, 5fr) minmax(0, 7fr);
+  --column-gap: clamp(2rem, 6vw, 5rem);
+  --section: clamp(5rem, 11vw, 9rem);
+  --measure: 36rem;
 
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --paper: #10171f;
-  --band: #17212b;
-  --ink: #e8edf2;
-  --muted: #a3b0bd;
-  --rule: #2e3b47;
-  --accent: #8cc4e6;
-  --on-accent: #0d1620;
+  --paper: #101614;
+  --ink: #e8efeb;
+  --muted: #a6b4ad;
+  --accent: #a3d1bd;
+  --on-accent: #10201a;
+  --deep: #162c25;
   color-scheme: dark;
 }
 
@@ -62,7 +64,7 @@ body {
   color: var(--ink);
   font-family: var(--text);
   font-size: var(--step-0);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -82,7 +84,7 @@ button {
 a {
   color: var(--accent);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.3em;
 }
 
 a:hover {
@@ -90,8 +92,8 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 ::selection {
@@ -105,9 +107,11 @@ img {
 }
 
 .section-title {
-  font-size: var(--step-2);
-  font-weight: 600;
-  line-height: 1.25;
+  font-family: var(--display);
+  font-size: var(--step-3);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .visually-hidden {
