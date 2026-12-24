@@ -15,7 +15,7 @@
           <p class="detail">{{ project.detail }}</p>
 
           <p class="stack">
-            <span class="visually-hidden">{{ t.projects.builtWith }} </span>
+            <span class="stack-label">{{ t.projects.builtWith }}</span>
             {{ project.stack.join(", ") }}
           </p>
 
@@ -214,34 +214,31 @@ const localized = computed(() =>
 
 <style scoped>
 .projects {
-  padding: 0 var(--gutter) clamp(4rem, 9vw, 7rem);
+  padding: var(--section) var(--gutter);
 }
 
 .project-list {
-  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1rem clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.75rem clamp(1.5rem, 5vw, 4rem);
+  padding: 2rem 0;
   border-top: 1px solid var(--rule);
 }
 
 .project:last-child {
-  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0;
 }
 
 .project-name {
-  font-family: var(--display);
-  font-size: var(--step-3);
-  font-weight: 700;
-  font-variation-settings: "wdth" 140;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .project-name a {
@@ -250,43 +247,42 @@ const localized = computed(() =>
 }
 
 .project-name a:hover {
-  color: var(--link);
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .project-body {
-  max-width: var(--measure);
-}
-
-.summary {
-  font-size: var(--step-1);
-  line-height: 1.4;
+  max-width: 44rem;
 }
 
 .detail {
-  margin-top: 0.75rem;
+  margin-top: 0.6rem;
   color: var(--muted);
+  font-size: var(--step--1);
 }
 
 .stack {
   margin-top: 1rem;
+  font-size: var(--step--1);
+}
+
+.stack-label {
+  margin-right: 0.4rem;
   color: var(--muted);
-  font-style: italic;
 }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
-  margin-top: 1.25rem;
-  font-family: var(--display);
-  font-size: 1rem;
+  margin-top: 1rem;
+  font-size: var(--step--1);
   font-weight: 500;
-  font-variation-settings: "wdth" 110;
 }
 
 @media (max-width: 800px) {
   .project {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

@@ -1,11 +1,13 @@
 <template>
   <section id="contact" class="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" class="section-title">{{ t.contact.title }}</h2>
+    <div>
+      <h2 id="contact-title" class="section-title">{{ t.contact.title }}</h2>
 
-    <p class="invite">{{ t.contact.invite }}</p>
-    <a class="email" href="mailto:manintu.wut@gmail.com">
-      manintu.wut@gmail.com
-    </a>
+      <p class="invite">{{ t.contact.invite }}</p>
+      <a class="email" href="mailto:manintu.wut@gmail.com">
+        manintu.wut@gmail.com
+      </a>
+    </div>
 
     <div v-if="hasMap" class="place">
       <div ref="mapEl" class="map" role="img" :aria-label="mapLabel"></div>
@@ -95,43 +97,27 @@ watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
 
 <style scoped>
 .contact {
-  padding: 0 var(--gutter) clamp(3rem, 6vw, 5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 2rem clamp(1.5rem, 5vw, 4rem);
+  padding: var(--section) var(--gutter);
+  border-top: 1px solid var(--rule);
+  background: var(--band);
 }
 
 .invite {
-  max-width: var(--measure);
-  margin-top: 1.25rem;
-  font-size: var(--step-1);
-  line-height: 1.45;
+  margin-top: 1rem;
 }
 
 .email {
   display: inline-block;
-  margin-top: 1rem;
-  font-family: var(--display);
-  font-size: var(--step-3);
-  font-weight: 700;
-  font-variation-settings: "wdth" 120;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  margin-top: 0.75rem;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 600px) {
-  .email {
-    font-size: clamp(1.25rem, 6.4vw, 2rem);
-    font-variation-settings: "wdth" 100;
-  }
-}
-
-.place {
-  position: relative;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-
 .map {
-  height: clamp(18rem, 42vw, 30rem);
-  border-radius: 2px;
+  height: 22rem;
   background: var(--rule);
 }
 
@@ -143,15 +129,13 @@ watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
 }
 
 .zoom button {
-  padding: 0.45rem 0.9rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: transparent;
+  border-radius: 3px;
+  background: var(--paper);
   color: var(--ink);
-  font-family: var(--display);
-  font-size: 0.95rem;
-  font-weight: 500;
-  font-variation-settings: "wdth" 105;
+  font-size: var(--step--1);
   cursor: pointer;
 }
 
@@ -160,18 +144,27 @@ watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
 }
 
 .zoom button[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* The marker element is created by Mapbox, outside this component. */
 :deep(.home-pin) {
   width: 18px;
   height: 18px;
-  border: 3px solid #1e1a47;
+  border: 3px solid var(--on-accent);
   border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--lime) 35%, transparent);
+  background: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map {
+    height: 18rem;
+  }
 }
 </style>

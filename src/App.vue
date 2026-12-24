@@ -24,12 +24,12 @@ const year = new Date().getFullYear();
 <style>
 .skip-link {
   position: absolute;
-  left: var(--gutter);
-  top: -3rem;
+  left: 1.25rem;
+  top: -4rem;
   z-index: 20;
   padding: 0.5rem 0.75rem;
-  background: var(--lime);
-  color: #1e1a47;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .skip-link:focus {
@@ -37,8 +37,10 @@ const year = new Date().getFullYear();
 }
 
 .site-footer {
-  padding: 2rem var(--gutter) 2.5rem;
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--rule);
+  background: var(--band);
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--step--1);
 }
 </style>

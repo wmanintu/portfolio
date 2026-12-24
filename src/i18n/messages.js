@@ -5,7 +5,7 @@ export const messages = {
   en: {
     title: "Wut Manintu, frontend developer",
     description:
-      "Wut Manintu is a frontend developer in Bangkok, Thailand, building responsive web apps with Vue.js.",
+      "Wut Manintu is a frontend developer in Bangkok, Thailand, building responsive web applications with Vue.js and React.",
     skipLink: "Skip to content",
     nav: {
       label: "Sections",
@@ -20,12 +20,19 @@ export const messages = {
       label: "Language",
     },
     intro: {
-      lede: "I'm a frontend developer based in Bangkok, Thailand. I build responsive web apps with Vue.js, turning ideas into things people can click, and I photograph the places I travel to.",
+      role: "Frontend developer",
+      lede: "I build responsive web applications with Vue.js and React, from the interface to the services behind it. I now work with AI agents and workflow automation.",
       background:
-        "I lived in the United States for about 15 years and now live and work in Thailand. I work in both English and Thai.",
-      nowBefore: "It's",
-      nowAfter: "in Bangkok right now.",
+        "I lived in the United States for about 15 years and now live and work in Thailand.",
       email: "Email me",
+      facts: {
+        location: "Location",
+        locationValue: "Bangkok, Thailand",
+        time: "Local time",
+        languages: "Languages",
+        languagesValue: "English, Thai",
+        tools: "Works with",
+      },
     },
     projects: {
       title: "Personal projects",
@@ -37,7 +44,7 @@ export const messages = {
     contact: {
       title: "Contact",
       invite:
-        "Have a project in mind or just want to say hello? Email is the quickest way to reach me.",
+        "For work enquiries or questions about a project, email is the quickest way to reach me.",
       zoomLabel: "Map zoom",
       mapLabel: (place) => `Map showing Bangkok, Thailand, zoomed to ${place}`,
       zoom: { city: "Bangkok", country: "Thailand", world: "World" },
@@ -47,7 +54,7 @@ export const messages = {
   th: {
     title: "Wut Manintu นักพัฒนา Frontend",
     description:
-      "Wut Manintu นักพัฒนา Frontend ที่กรุงเทพฯ สร้างเว็บแอปที่ใช้งานได้ทุกขนาดหน้าจอด้วย Vue.js",
+      "Wut Manintu นักพัฒนา Frontend ที่กรุงเทพฯ พัฒนาเว็บแอปพลิเคชันที่ใช้งานได้ทุกขนาดหน้าจอด้วย Vue.js และ React",
     skipLink: "ข้ามไปยังเนื้อหา",
     nav: {
       label: "หัวข้อ",
@@ -62,12 +69,19 @@ export const messages = {
       label: "ภาษา",
     },
     intro: {
-      lede: "นักพัฒนา Frontend ประจำกรุงเทพฯ สร้างเว็บแอปที่ใช้งานได้ทุกขนาดหน้าจอด้วย Vue.js เปลี่ยนไอเดียให้เป็นสิ่งที่คนกดใช้งานได้จริง และชอบถ่ายภาพสถานที่ที่ได้ไปเที่ยว",
+      role: "นักพัฒนา Frontend",
+      lede: "พัฒนาเว็บแอปพลิเคชันที่ใช้งานได้ทุกขนาดหน้าจอด้วย Vue.js และ React ตั้งแต่ส่วนติดต่อผู้ใช้ไปจนถึงระบบเบื้องหลัง ปัจจุบันทำงานด้าน AI Agent และการทำเวิร์กโฟลว์อัตโนมัติ",
       background:
-        "เคยใช้ชีวิตอยู่ที่สหรัฐอเมริกาประมาณ 15 ปี ปัจจุบันอาศัยและทำงานอยู่ที่ประเทศไทย ทำงานได้ทั้งภาษาไทยและภาษาอังกฤษ",
-      nowBefore: "ตอนนี้ที่กรุงเทพฯ เวลา",
-      nowAfter: "",
+        "เคยใช้ชีวิตอยู่ที่สหรัฐอเมริกาประมาณ 15 ปี และตอนนี้อาศัยและทำงานอยู่ที่ประเทศไทย",
       email: "ส่งอีเมล",
+      facts: {
+        location: "ที่ตั้ง",
+        locationValue: "กรุงเทพฯ ประเทศไทย",
+        time: "เวลาท้องถิ่น",
+        languages: "ภาษา",
+        languagesValue: "ไทย, อังกฤษ",
+        tools: "เทคโนโลยีที่ใช้",
+      },
     },
     projects: {
       title: "ผลงานส่วนตัว",
@@ -78,7 +92,7 @@ export const messages = {
     },
     contact: {
       title: "ติดต่อ",
-      invite: "มีโปรเจกต์ในใจ หรืออยากทักทายกัน? อีเมลคือช่องทางที่ติดต่อได้เร็วที่สุด",
+      invite: "ติดต่อเรื่องงานหรือสอบถามเกี่ยวกับผลงาน อีเมลเป็นช่องทางที่ติดต่อได้เร็วที่สุด",
       zoomLabel: "ระดับการซูมแผนที่",
       mapLabel: (place) => `แผนที่กรุงเทพฯ ประเทศไทย ซูมไปที่${place}`,
       zoom: { city: "กรุงเทพฯ", country: "ประเทศไทย", world: "โลก" },

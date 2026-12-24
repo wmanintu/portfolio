@@ -57,11 +57,11 @@ const { locale, t, setLocale } = useLocale();
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem 2.5rem;
   padding: 0.75rem var(--gutter);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: var(--step--1);
 }
 
 nav {
@@ -71,74 +71,58 @@ nav {
 
 nav a {
   color: var(--ink);
-  font-family: var(--display);
-  font-size: 1rem;
   font-weight: 500;
-  font-variation-settings: "wdth" 110;
   text-decoration: none;
   white-space: nowrap;
 }
 
-@media (max-width: 400px) {
-  nav {
-    gap: 1.1rem;
-  }
-  nav a {
-    font-size: 0.95rem;
-    font-variation-settings: "wdth" 100;
-  }
-}
-
 nav a:hover {
+  color: var(--accent);
   text-decoration: underline;
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  margin-left: auto;
 }
 
 .language {
   display: flex;
-  height: 2.75rem;
-  padding: 3px;
+  height: 2.5rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 3px;
 }
 
 .language button {
-  min-width: 2.6rem;
-  padding: 0 0.6rem;
+  min-width: 2.5rem;
+  padding: 0 0.5rem;
   border: 0;
-  border-radius: 999px;
   background: transparent;
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  font-variation-settings: "wdth" 110;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .language button:hover {
-  text-decoration: underline;
+  color: var(--ink);
 }
 
 .language button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .theme-toggle {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: 1px solid var(--rule);
-  border-radius: 50%;
+  border-radius: 3px;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -149,12 +133,22 @@ nav a:hover {
 }
 
 .theme-toggle svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    gap: 0.75rem;
+  }
+
+  nav {
+    gap: 1rem;
+  }
 }
 </style>
