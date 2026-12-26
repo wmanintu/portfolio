@@ -40,6 +40,7 @@ export const messages = {
       title: "Blog",
       summary: "Notes on how I build things.",
       all: "All blog posts",
+      contact: "Want to talk about this, or about work?",
     },
     contact: {
       title: "Contact",
@@ -89,6 +90,7 @@ export const messages = {
       title: "บล็อก",
       summary: "บันทึกเรื่องวิธีที่ผมสร้างสิ่งต่าง ๆ",
       all: "บทความทั้งหมด",
+      contact: "อยากคุยเรื่องนี้ หรือเรื่องงาน?",
     },
     contact: {
       title: "ติดต่อ",

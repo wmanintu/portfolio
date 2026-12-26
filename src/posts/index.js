@@ -6,6 +6,21 @@
 
 export const posts = [
   {
+    slug: "developer-role-with-ai",
+    date: "2026-12-26",
+    en: {
+      title: "How AI changed my job as a developer",
+      summary:
+        "Less typing, more deciding: what moved, what stayed mine, and what I think matters now.",
+    },
+    th: {
+      // \u2060 keeps the word นักพัฒนา on one line.
+      title: "AI เปลี่ยนงานนัก\u2060พัฒนาของผมอย่างไร",
+      summary:
+        "พิมพ์น้อยลง ตัดสินใจมากขึ้น: งานส่วนไหนย้ายไป ส่วนไหนยังเป็นของผม และอะไรที่ผมคิดว่าสำคัญในตอนนี้",
+    },
+  },
+  {
     slug: "erp-maintenance-mode",
     date: "2026-12-26",
     en: {

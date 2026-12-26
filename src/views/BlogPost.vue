@@ -51,9 +51,16 @@
         </template>
       </section>
 
-      <p class="all-posts">
-        <RouterLink :to="{ name: 'blog' }">{{ t.blog.all }}</RouterLink>
-      </p>
+      <footer class="after">
+        <p>{{ t.blog.contact }}</p>
+        <p class="after-links">
+          <a href="mailto:manintu.wut@gmail.com">{{ t.intro.email }}</a>
+          <a :href="resumeUrl" download="Wut-Manintu-Resume.pdf">{{
+            t.intro.resume
+          }}</a>
+          <RouterLink :to="{ name: 'blog' }">{{ t.blog.all }}</RouterLink>
+        </p>
+      </footer>
     </article>
   </main>
 </template>
@@ -76,6 +83,8 @@ const props = defineProps({ slug: { type: String, required: true } });
 
 // Each post is loaded only when somebody opens it.
 const files = import.meta.glob("../posts/content/*.js", { import: "default" });
+
+const resumeUrl = `${import.meta.env.BASE_URL}wut-manintu-resume.pdf`;
 
 const { locale, t } = useLocale();
 const post = computed(() => findPost(props.slug));
@@ -136,6 +145,10 @@ section > ul,
 section > dl,
 section > .section-title {
   max-width: var(--measure);
+}
+
+.section-title {
+  text-wrap: balance;
 }
 
 section > figure {
@@ -254,16 +267,29 @@ dd {
   max-width: var(--measure);
 }
 
-.big-link,
-.all-posts {
+.big-link {
   font-family: var(--display);
   font-size: var(--step-1);
   font-weight: 700;
   font-variation-settings: "wdth" 115;
 }
 
-.all-posts {
+.after {
+  max-width: var(--measure);
   margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.after-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variation-settings: "wdth" 110;
 }
 
 @media (max-width: 480px) {
