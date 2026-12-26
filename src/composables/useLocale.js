@@ -1,5 +1,6 @@
 import { ref, computed } from "vue";
 import { messages } from "../i18n/messages.js";
+import { fontsReady } from "../fonts.js";
 
 export const LOCALES = [
   { code: "en", label: "EN", name: "English" },
@@ -40,10 +41,16 @@ const initLocale = () => {
   applyLocale();
 };
 
-const setLocale = (code) => {
+// The last choice, in case somebody chooses again while the fonts load.
+let chosen = null;
+
+const setLocale = async (code) => {
   if (!isSupported(code)) return;
-  locale.value = code;
+  chosen = code;
   localStorage.setItem("locale", code);
+  await fontsReady(code);
+  if (chosen !== code) return;
+  locale.value = code;
   applyLocale();
 };
 

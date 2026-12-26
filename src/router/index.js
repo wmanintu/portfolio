@@ -3,6 +3,7 @@ import Home from "../views/Home.vue";
 import { useLocale } from "../composables/useLocale.js";
 import { blogPage } from "../i18n/messages.js";
 import { findPost } from "../posts/index.js";
+import { loadPost } from "../posts/load.js";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -33,6 +34,10 @@ const router = createRouter({
 router.beforeEach((to) =>
   to.name === "post" && !findPost(to.params.slug) ? { name: "blog" } : true,
 );
+
+router.beforeResolve(async (to) => {
+  if (to.name === "post") await loadPost(to.params.slug);
+});
 
 // The title and description of the page, in each language.
 const { setPage } = useLocale();

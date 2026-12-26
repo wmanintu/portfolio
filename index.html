@@ -9,6 +9,32 @@
 	<link rel="icon" type="image/svg+xml"
 		href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314235c'/><path d='M5 9h3.4l2.3 10 2.6-10h3.4l2.6 10 2.3-10H25l-4 15h-3.4L15 14.6 12.4 24H9z' fill='%238be0c0'/></svg>" />
 
+	<script>
+		// Before anything is drawn: the theme, so a dark page does not start light,
+		// and the fonts of this language, so they arrive with the page. The build
+		// fills in the addresses of the fonts (vite.config.js). The same choices
+		// are made in useTheme.js and useLocale.js.
+		(function () {
+			var root = document.documentElement, fonts = { en: [], th: [] }, theme, lang;
+			try {
+				theme = localStorage.getItem("theme");
+				lang = localStorage.getItem("locale");
+			} catch (e) { }
+			root.dataset.theme = theme ? (theme === "dark" ? "dark" : "light") : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+			if (!fonts[lang]) lang = /^th/i.test(navigator.language) ? "th" : "en";
+			root.lang = lang;
+			fonts[lang].forEach(function (href) {
+				var link = document.createElement("link");
+				link.rel = "preload";
+				link.as = "font";
+				link.type = "font/woff2";
+				link.crossOrigin = "";
+				link.href = href;
+				document.head.appendChild(link);
+			});
+		})();
+	</script>
+
 	<title>Wut Manintu, web application developer</title>
 	<meta name="description" content="Wut Manintu is a web application developer in Bangkok, Thailand, working with Vue.js and React." />
 

@@ -15,8 +15,7 @@ import { useLocale } from "./composables/useLocale.js";
 const { initTheme } = useTheme();
 initTheme();
 
-const { t, initLocale } = useLocale();
-initLocale();
+const { t } = useLocale();
 
 const year = new Date().getFullYear();
 </script>

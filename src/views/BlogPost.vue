@@ -74,32 +74,19 @@
 //   { image, width, height, alt, caption }
 //   { link: "https://…", text }           one large link
 //   { stations: [{ name, by, text }], who }   steps along a line
-import { computed, shallowRef, watch } from "vue";
+import { computed } from "vue";
 import PostFigure from "../components/PostFigure.vue";
 import { useLocale } from "../composables/useLocale.js";
 import { findPost, formatDate } from "../posts/index.js";
+import { loadedPost } from "../posts/load.js";
 
 const props = defineProps({ slug: { type: String, required: true } });
-
-// Each post is loaded only when somebody opens it.
-const files = import.meta.glob("../posts/content/*.js", { import: "default" });
 
 const resumeUrl = `${import.meta.env.BASE_URL}wut-manintu-resume.pdf`;
 
 const { locale, t } = useLocale();
 const post = computed(() => findPost(props.slug));
-const words = shallowRef(null);
-const content = computed(() => words.value?.[locale.value]);
-
-watch(
-  () => props.slug,
-  async (slug) => {
-    words.value = null;
-    const loaded = await files[`../posts/content/${slug}.js`]();
-    if (slug === props.slug) words.value = loaded;
-  },
-  { immediate: true },
-);
+const content = computed(() => loadedPost(props.slug)?.[locale.value]);
 </script>
 
 <style scoped>
