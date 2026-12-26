@@ -1,7 +1,7 @@
 <template>
   <section class="intro" aria-labelledby="name">
     <h1 id="name" class="name">
-      <span>Wut</span>
+      <span>Wut <span class="nickname">(Ohm)</span></span>
       <span>Manintu</span>
     </h1>
 
@@ -82,6 +82,13 @@ const { t } = useLocale();
   font-variation-settings: "wdth" 150;
   line-height: 0.88;
   letter-spacing: -0.02em;
+}
+
+.nickname {
+  color: var(--muted);
+  font-size: 0.45em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .about {
