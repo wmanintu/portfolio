@@ -85,6 +85,9 @@ const { t } = useLocale();
 }
 
 .nickname {
+  /* Lifted, so the brackets stay clear of the line below. */
+  position: relative;
+  top: -0.22em;
   color: var(--muted);
   font-size: 0.45em;
   font-weight: 600;
