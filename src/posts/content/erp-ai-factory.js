@@ -126,7 +126,7 @@ export default {
       {
         title: "The biggest job so far",
         blocks: [
-          "On 23 and 24 December the whole app moved to Vue and TypeScript, in ten steps. The app had to work after every step. Before the old pages were removed, a recording was made of what up to ten people with different rights saw on them, and the new screens were compared with that.",
+          "In two days the whole app moved to Vue and TypeScript, in ten steps. The app had to work after every step. Before the old pages were removed, a recording was made of what up to ten people with different rights saw on them, and the new screens were compared with that.",
           "The planning alone found a real bug. If the connection dropped and someone pressed Save again, the work was done twice: adding 5 to stock added 10, and a refund of 10 became 20. Now each of those forms carries a key, and the server saves it once however often it arrives.",
           "The fresh review of that same step found seven more faults, although the tests were passing.",
           "The tests were tested too. In one step, the code was broken on purpose in 35 places. Seven of those breaks went unnoticed at first, so each got a test.",
@@ -268,7 +268,7 @@ export default {
       {
         title: "งานใหญ่ที่สุดที่ผ่านมา",
         blocks: [
-          "วันที่ 23 และ 24 ธันวาคม ทั้งแอปย้ายมาใช้ Vue และ TypeScript โดยแบ่งเป็นสิบขั้น และแอปต้องใช้งานได้หลังจบทุกขั้น ก่อนลบหน้าเก่า มีการบันทึกไว้ว่าผู้ใช้สูงสุดสิบคนที่มีสิทธิ์ต่างกันเห็นอะไรบ้าง แล้วนำหน้าจอใหม่มาเทียบ",
+          "ทั้งแอปย้ายมาใช้ Vue และ TypeScript ภายในสองวัน โดยแบ่งเป็นสิบขั้น และแอปต้องใช้งานได้หลังจบทุกขั้น ก่อนลบหน้าเก่า มีการบันทึกไว้ว่าผู้ใช้สูงสุดสิบคนที่มีสิทธิ์ต่างกันเห็นอะไรบ้าง แล้วนำหน้าจอใหม่มาเทียบ",
           "แค่ขั้นวางแผนก็พบบั๊กจริงแล้ว ถ้าการเชื่อมต่อหลุดแล้วมีคนกดบันทึกซ้ำ งานจะถูกทำสองครั้ง เพิ่มสต็อก 5 กลายเป็น 10 และคืนเงิน 10 กลายเป็น 20 ตอนนี้ฟอร์มเหล่านั้นมีคีย์ประจำตัว เซิร์ฟเวอร์จึงบันทึกครั้งเดียวไม่ว่าจะส่งมากี่ครั้ง",
           "การรีวิวด้วยมุมมองใหม่ในขั้นเดียวกันพบข้อบกพร่องเพิ่มอีกเจ็ดข้อ ทั้งที่เทสต์ผ่านอยู่แล้ว",
           "ตัวเทสต์เองก็ถูกทดสอบด้วย ในขั้นหนึ่งมีการจงใจทำให้โค้ดพัง 35 จุด ตอนแรกมีเจ็ดจุดที่เทสต์จับไม่ได้ จึงเพิ่มเทสต์ให้ทุกจุด",
