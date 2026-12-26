@@ -6,8 +6,23 @@
 
 export const posts = [
   {
-    slug: "developer-role-with-ai",
+    slug: "erp-ai-helper-gemini",
     date: "2026-12-26",
+    en: {
+      title: "How I use Gemini for the AI helper in my ERP",
+      summary:
+        "A chat helper that answers only from the manual: what it gets, what it cannot do, and how I check it.",
+    },
+    th: {
+      // \u2060 keeps the word ผู้ช่วย on one line.
+      title: "ผมใช้ Gemini ทำผู้\u2060ช่วย AI ใน ERP อย่างไร",
+      summary:
+        "แชตผู้ช่วยที่ตอบจากคู่มือเท่านั้น: มันได้รับอะไร ทำอะไรไม่ได้ และผมตรวจคำตอบอย่างไร",
+    },
+  },
+  {
+    slug: "developer-role-with-ai",
+    date: "2026-12-19",
     en: {
       title: "How AI changed my job as a developer",
       summary:
@@ -22,7 +37,7 @@ export const posts = [
   },
   {
     slug: "erp-maintenance-mode",
-    date: "2026-12-26",
+    date: "2026-12-12",
     en: {
       title: "How maintenance mode works in my ERP",
       summary:
@@ -35,7 +50,7 @@ export const posts = [
   },
   {
     slug: "erp-ai-factory",
-    date: "2026-12-26",
+    date: "2026-12-05",
     en: {
       title: "How I build an ERP with an AI factory",
       summary:
