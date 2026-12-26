@@ -39,6 +39,10 @@ jobs:
       # 404 page lets deep links like /portfolio/project load the Vue app.
       - run: cp dist/index.html dist/404.html
 
+      # A blog post gets its own copy, so its address answers with 200 and not
+      # 404 when it is shared or searched.
+      - run: mkdir -p dist/blog && cp dist/index.html dist/blog/erp-ai-factory.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -1,8 +1,9 @@
 <template>
   <header class="site-header">
     <nav :aria-label="t.nav.label">
-      <a href="#projects">{{ t.nav.projects }}</a>
-      <a href="#contact">{{ t.nav.contact }}</a>
+      <a :href="`${home}#projects`">{{ t.nav.projects }}</a>
+      <RouterLink :to="{ name: 'erp-post' }">{{ t.nav.blog }}</RouterLink>
+      <a :href="`${home}#contact`">{{ t.nav.contact }}</a>
     </nav>
     <div class="controls">
       <div class="language" role="group" :aria-label="t.language.label">
@@ -45,6 +46,10 @@
 <script setup>
 import { useTheme } from "../composables/useTheme.js";
 import { useLocale, LOCALES } from "../composables/useLocale.js";
+
+// Plain links with the full address of the home page: on the home page they
+// jump to the section, and from a blog post they open the home page there.
+const home = import.meta.env.BASE_URL;
 
 const { isDark, toggleTheme } = useTheme();
 const { locale, t, setLocale } = useLocale();
@@ -169,6 +174,17 @@ nav a:hover {
   .language button {
     min-width: 2.2rem;
     padding: 0 0.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  nav {
+    gap: 0.7rem;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    font-variation-settings: "wdth" 75;
   }
 }
 </style>

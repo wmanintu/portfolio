@@ -9,10 +9,14 @@ export const LOCALES = [
 // Shared across components, like the theme.
 const locale = ref("en");
 
+// A page with its own title and description in messages.js under `pages`.
+let page;
+
 const isSupported = (code) => LOCALES.some((l) => l.code === code);
 
 const applyLocale = () => {
-  const m = messages[locale.value];
+  const all = messages[locale.value];
+  const m = all.pages[page] ?? all;
   document.documentElement.lang = locale.value;
   document.title = m.title;
   document
@@ -40,7 +44,12 @@ const setLocale = (code) => {
   applyLocale();
 };
 
+const setPage = (name) => {
+  page = name;
+  applyLocale();
+};
+
 // t.value.intro.lede, etc.: the message tree for the current language.
 const t = computed(() => messages[locale.value]);
 
-export const useLocale = () => ({ locale, t, setLocale, initLocale });
+export const useLocale = () => ({ locale, t, setLocale, setPage, initLocale });

@@ -24,6 +24,10 @@
               {{ t.projects.visit
               }}<span class="visually-hidden">: {{ project.name }}</span>
             </a>
+            <RouterLink v-if="project.article" :to="{ name: project.article }">
+              {{ t.projects.article
+              }}<span class="visually-hidden">: {{ project.name }}</span>
+            </RouterLink>
             <a
               v-if="project.source"
               :href="project.source"
@@ -54,6 +58,7 @@ const projects = [
     // The demo sleeps when nobody visits, so the first
     // page can take up to a minute.
     site: "https://erp-demo-8xag.onrender.com/",
+    article: "erp-post",
     // The source repository is private, so no "Source code" link.
     summary: {
       en: "A business management app for small companies: sales, purchasing, stock in several warehouses, invoices and reports in one place. The live demo opens as any of its made-up staff members with one click.",

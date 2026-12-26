@@ -6,10 +6,18 @@ export const messages = {
     title: "Wut Manintu, web application developer",
     description:
       "Wut Manintu is a web application developer in Bangkok, Thailand, working with Vue.js and React.",
+    pages: {
+      erpPost: {
+        title: "How I build an ERP with an AI factory | Wut Manintu",
+        description:
+          "The process behind my ERP app: what the AI does, what machines check, and what only I decide.",
+      },
+    },
     skipLink: "Skip to content",
     nav: {
       label: "Sections",
       projects: "Personal projects",
+      blog: "Blog",
       contact: "Contact",
     },
     theme: {
@@ -31,6 +39,7 @@ export const messages = {
       title: "Personal projects",
       builtWith: "Built with",
       visit: "Visit site",
+      article: "How I built it",
       source: "Source code",
       sourceFor: "for",
     },
@@ -48,10 +57,18 @@ export const messages = {
     title: "Wut Manintu นักพัฒนาเว็บแอปพลิเคชัน",
     description:
       "Wut Manintu นักพัฒนาเว็บแอปพลิเคชันที่กรุงเทพฯ ทำงานด้วย Vue.js และ React",
+    pages: {
+      erpPost: {
+        title: "ผมสร้าง ERP ด้วยโรงงาน AI อย่างไร | Wut Manintu",
+        description:
+          "กระบวนการเบื้องหลังแอป ERP ของผม ว่า AI ทำอะไร ระบบอัตโนมัติตรวจอะไร และเรื่องใดที่ผมตัดสินใจเอง",
+      },
+    },
     skipLink: "ข้ามไปยังเนื้อหา",
     nav: {
       label: "หัวข้อ",
       projects: "ผลงานส่วนตัว",
+      blog: "บล็อก",
       contact: "ติดต่อ",
     },
     theme: {
@@ -73,6 +90,7 @@ export const messages = {
       title: "ผลงานส่วนตัว",
       builtWith: "สร้างด้วย",
       visit: "เข้าชมเว็บไซต์",
+      article: "ผมสร้างอย่างไร",
       source: "ซอร์สโค้ด",
       sourceFor: "ของ",
     },
