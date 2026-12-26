@@ -1,8 +1,8 @@
 <template>
   <section class="intro" aria-labelledby="name">
     <h1 id="name" class="name">
-      <span>Wut <span class="nickname">(Ohm)</span></span>
-      <span>Manintu</span>
+      <span>Wut</span>
+      <span>Manintu <span class="nickname">(Ohm)</span></span>
     </h1>
 
     <div class="about">
@@ -77,7 +77,7 @@ const { t } = useLocale();
   display: flex;
   flex-direction: column;
   font-family: var(--display);
-  font-size: clamp(3.5rem, 13.5vw, 13rem);
+  font-size: clamp(3.5rem, 10.7vw, 13rem);
   font-weight: 800;
   font-variation-settings: "wdth" 150;
   line-height: 0.88;
@@ -85,13 +85,12 @@ const { t } = useLocale();
 }
 
 .nickname {
-  /* Lifted, so the brackets stay clear of the line below. */
-  position: relative;
-  top: -0.22em;
+  margin-left: -0.35em;
   color: var(--muted);
-  font-size: 0.45em;
+  font-size: 0.34em;
   font-weight: 600;
   letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .about {
@@ -166,7 +165,7 @@ const { t } = useLocale();
 
 @media (max-width: 600px) {
   .name {
-    font-size: clamp(3rem, 16vw, 6rem);
+    font-size: clamp(2.5rem, 13.3vw, 6rem);
     font-variation-settings: "wdth" 115;
   }
 }

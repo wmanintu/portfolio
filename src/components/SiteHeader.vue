@@ -187,4 +187,14 @@ nav a:hover {
     font-variation-settings: "wdth" 75;
   }
 }
+
+@media (max-width: 340px) {
+  nav {
+    gap: 0.5rem;
+  }
+
+  nav a {
+    font-size: 0.8rem;
+  }
+}
 </style>
