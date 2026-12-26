@@ -1,8 +1,11 @@
 <template>
   <section class="intro" aria-labelledby="name">
     <h1 id="name" class="name">
-      <span>Wut <span class="nickname">(Ohm)</span></span>
-      <span>Manintu</span>
+      <span>
+        {{ t.name.first }}
+        <span class="nickname">({{ t.name.nickname }})</span>
+      </span>
+      <span>{{ t.name.last }}</span>
     </h1>
 
     <div class="about">
@@ -22,7 +25,7 @@
           <img
             :src="portrait192Jpg"
             :srcset="`${portrait192Jpg} 1x, ${portrait384Jpg} 2x`"
-            alt="Wut Manintu"
+            :alt="`${t.name.first} ${t.name.last}`"
             width="192"
             height="240"
             fetchpriority="high"
@@ -92,6 +95,16 @@ const { t } = useLocale();
   font-size: 0.45em;
   font-weight: 600;
   letter-spacing: 0;
+}
+
+/* Thai has vowels above and below the letters, so the lines need room. */
+:lang(th) .name {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+:lang(th) .nickname {
+  top: 0;
 }
 
 .about {

@@ -3,6 +3,7 @@
 
 export const messages = {
   en: {
+    name: { first: "Wut", nickname: "Ohm", last: "Manintu" },
     title: "Wut Manintu, web application developer",
     description:
       "Wut Manintu is a web application developer in Bangkok, Thailand, working with Vue.js and React.",
@@ -53,9 +54,10 @@ export const messages = {
   },
 
   th: {
-    title: "Wut Manintu นักพัฒนาเว็บแอปพลิเคชัน",
+    name: { first: "วุฒิ", nickname: "โอม", last: "มณินทุ" },
+    title: "วุฒิ มณินทุ นักพัฒนาเว็บแอปพลิเคชัน",
     description:
-      "Wut Manintu นักพัฒนาเว็บแอปพลิเคชันที่กรุงเทพฯ ทำงานด้วย Vue.js และ React",
+      "วุฒิ มณินทุ (Wut Manintu) นักพัฒนาเว็บแอปพลิเคชันที่กรุงเทพฯ ทำงานด้วย Vue.js และ React",
     skipLink: "ข้ามไปยังเนื้อหา",
     nav: {
       label: "หัวข้อ",

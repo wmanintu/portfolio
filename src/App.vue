@@ -3,7 +3,7 @@
   <SiteHeader />
   <router-view />
   <footer class="site-footer">
-    <p>© {{ year }} Wut Manintu</p>
+    <p>© {{ year }} {{ t.name.first }} {{ t.name.last }}</p>
   </footer>
 </template>
 

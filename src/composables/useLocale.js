@@ -17,7 +17,8 @@ const isSupported = (code) => LOCALES.some((l) => l.code === code);
 const applyLocale = () => {
   const home = messages[locale.value];
   const own = page?.[locale.value];
-  const title = own ? `${own.title} | Wut Manintu` : home.title;
+  const { first, last } = home.name;
+  const title = own ? `${own.title} | ${first} ${last}` : home.title;
   const description = own ? own.summary : home.description;
   document.documentElement.lang = locale.value;
   document.title = title;
