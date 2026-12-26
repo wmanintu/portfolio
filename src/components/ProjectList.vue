@@ -24,7 +24,10 @@
               {{ t.projects.visit
               }}<span class="visually-hidden">: {{ project.name }}</span>
             </a>
-            <RouterLink v-if="project.article" :to="{ name: project.article }">
+            <RouterLink
+              v-if="project.article"
+              :to="{ name: 'post', params: { slug: project.article } }"
+            >
               {{ t.projects.article
               }}<span class="visually-hidden">: {{ project.name }}</span>
             </RouterLink>
@@ -58,7 +61,7 @@ const projects = [
     // The demo sleeps when nobody visits, so the first
     // page can take up to a minute.
     site: "https://erp-demo-8xag.onrender.com/",
-    article: "erp-post",
+    article: "erp-ai-factory",
     // The source repository is private, so no "Source code" link.
     summary: {
       en: "A business management app for small companies: sales, purchasing, stock in several warehouses, invoices and reports in one place. The live demo opens as any of its made-up staff members with one click.",
@@ -213,7 +216,7 @@ const localized = computed(() =>
     site: typeof p.site === "string" ? p.site : p.site[locale.value],
     summary: p.summary[locale.value],
     detail: p.detail[locale.value],
-  }))
+  })),
 );
 </script>
 

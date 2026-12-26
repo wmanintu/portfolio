@@ -2,7 +2,7 @@
   <header class="site-header">
     <nav :aria-label="t.nav.label">
       <a :href="`${home}#projects`">{{ t.nav.projects }}</a>
-      <RouterLink :to="{ name: 'erp-post' }">{{ t.nav.blog }}</RouterLink>
+      <RouterLink :to="{ name: 'blog' }">{{ t.nav.blog }}</RouterLink>
       <a :href="`${home}#contact`">{{ t.nav.contact }}</a>
     </nav>
     <div class="controls">

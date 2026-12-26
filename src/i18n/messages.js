@@ -6,13 +6,6 @@ export const messages = {
     title: "Wut Manintu, web application developer",
     description:
       "Wut Manintu is a web application developer in Bangkok, Thailand, working with Vue.js and React.",
-    pages: {
-      erpPost: {
-        title: "How I build an ERP with an AI factory | Wut Manintu",
-        description:
-          "The process behind my ERP app: what the AI does, what machines check, and what only I decide.",
-      },
-    },
     skipLink: "Skip to content",
     nav: {
       label: "Sections",
@@ -43,6 +36,11 @@ export const messages = {
       source: "Source code",
       sourceFor: "for",
     },
+    blog: {
+      title: "Blog",
+      summary: "Notes on how I build things.",
+      all: "All blog posts",
+    },
     contact: {
       title: "Contact",
       invite:
@@ -57,13 +55,6 @@ export const messages = {
     title: "Wut Manintu นักพัฒนาเว็บแอปพลิเคชัน",
     description:
       "Wut Manintu นักพัฒนาเว็บแอปพลิเคชันที่กรุงเทพฯ ทำงานด้วย Vue.js และ React",
-    pages: {
-      erpPost: {
-        title: "ผมสร้าง ERP ด้วยโรงงาน AI อย่างไร | Wut Manintu",
-        description:
-          "กระบวนการเบื้องหลังแอป ERP ของผม ว่า AI ทำอะไร ระบบอัตโนมัติตรวจอะไร และเรื่องใดที่ผมตัดสินใจเอง",
-      },
-    },
     skipLink: "ข้ามไปยังเนื้อหา",
     nav: {
       label: "หัวข้อ",
@@ -94,6 +85,11 @@ export const messages = {
       source: "ซอร์สโค้ด",
       sourceFor: "ของ",
     },
+    blog: {
+      title: "บล็อก",
+      summary: "บันทึกเรื่องวิธีที่ผมสร้างสิ่งต่าง ๆ",
+      all: "บทความทั้งหมด",
+    },
     contact: {
       title: "ติดต่อ",
       invite: "ติดต่อเรื่องงานหรือสอบถามเกี่ยวกับผลงาน อีเมลเป็นช่องทางที่ติดต่อได้เร็วที่สุด",
@@ -103,3 +99,6 @@ export const messages = {
     },
   },
 };
+
+// The title and description of the list of blog posts, in each language.
+export const blogPage = { en: messages.en.blog, th: messages.th.blog };

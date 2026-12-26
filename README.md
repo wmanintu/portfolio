@@ -45,3 +45,12 @@ One-time setup on GitHub:
 1. **Settings → Pages → Build and deployment → Source:** choose **GitHub Actions**.
 2. **Settings → Secrets and variables → Actions → New repository secret:**
    `VITE_MAPBOX_ACCESS_TOKEN` = your Mapbox public token (for the map).
+
+## Writing a blog post
+
+1. Add the post at the top of the list in `src/posts/index.js`, with its
+   address (`slug`), date, title and summary in English and Thai.
+2. Write its text in `src/posts/content/<slug>.js`, in both languages. The
+   blocks a post can use are listed in `src/views/BlogPost.vue`.
+
+The list at `/blog`, the page and its link preview are made from these.

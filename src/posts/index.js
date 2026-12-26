@@ -1,0 +1,43 @@
+// Every blog post, newest first. To add one:
+//   1. Add it here. `slug` is its address: /blog/<slug>.
+//   2. Write src/posts/content/<slug>.js, in both languages.
+// The list, the address, the page title and the link preview follow by
+// themselves. Keep this file free of imports: vite.config.js reads it too.
+
+export const posts = [
+  {
+    slug: "erp-maintenance-mode",
+    date: "2026-12-26",
+    en: {
+      title: "How maintenance mode works in my ERP",
+      summary:
+        "Closing a business app for an update, without anybody losing what they were doing.",
+    },
+    th: {
+      title: "โหมดปิดปรับปรุงใน ERP ของผมทำงานอย่างไร",
+      summary: "ปิดแอปธุรกิจเพื่ออัปเดต โดยไม่มีใครเสียงานที่ทำค้างไว้",
+    },
+  },
+  {
+    slug: "erp-ai-factory",
+    date: "2026-12-26",
+    en: {
+      title: "How I build an ERP with an AI factory",
+      summary:
+        "The process behind my ERP app: what the AI does, what machines check, and what only I decide.",
+    },
+    th: {
+      title: "ผมสร้าง ERP ด้วยโรงงาน AI อย่างไร",
+      summary:
+        "กระบวนการเบื้องหลังแอป ERP ของผม ว่า AI ทำอะไร ระบบอัตโนมัติตรวจอะไร และเรื่องใดที่ผมตัดสินใจเอง",
+    },
+  },
+];
+
+export const findPost = (slug) => posts.find((post) => post.slug === slug);
+
+export const formatDate = (date, locale) =>
+  new Intl.DateTimeFormat(locale === "th" ? "th-TH" : "en-GB", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(date));

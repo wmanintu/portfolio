@@ -9,19 +9,21 @@ export const LOCALES = [
 // Shared across components, like the theme.
 const locale = ref("en");
 
-// A page with its own title and description in messages.js under `pages`.
-let page;
+// The page that is open, when it has its own title: { en: { title, summary }, th }.
+let page = null;
 
 const isSupported = (code) => LOCALES.some((l) => l.code === code);
 
 const applyLocale = () => {
-  const all = messages[locale.value];
-  const m = all.pages[page] ?? all;
+  const home = messages[locale.value];
+  const own = page?.[locale.value];
+  const title = own ? `${own.title} | Wut Manintu` : home.title;
+  const description = own ? own.summary : home.description;
   document.documentElement.lang = locale.value;
-  document.title = m.title;
+  document.title = title;
   document
     .querySelector('meta[name="description"]')
-    ?.setAttribute("content", m.description);
+    ?.setAttribute("content", description);
 };
 
 // A saved choice wins; otherwise Thai browsers get Thai.
@@ -44,8 +46,8 @@ const setLocale = (code) => {
   applyLocale();
 };
 
-const setPage = (name) => {
-  page = name;
+const setPage = (own) => {
+  page = own;
   applyLocale();
 };
 
