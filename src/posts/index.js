@@ -11,13 +11,13 @@ export const posts = [
     en: {
       title: "How I use Gemini for the AI helper in my ERP",
       summary:
-        "A chat helper that answers only from the manual: what it gets, what it cannot do, and how I check it.",
+        "A chat helper that answers only from the manual: what it cannot do, how it protects data, and how I check it.",
     },
     th: {
       // \u2060 keeps the word ผู้ช่วย on one line.
       title: "ผมใช้ Gemini ทำผู้\u2060ช่วย AI ใน ERP อย่างไร",
       summary:
-        "แชตผู้ช่วยที่ตอบจากคู่มือเท่านั้น: มันได้รับอะไร ทำอะไรไม่ได้ และผมตรวจคำตอบอย่างไร",
+        "แชตผู้ช่วยที่ตอบจากคู่มือเท่านั้น: มันทำอะไรไม่ได้ ดูแลข้อมูลอย่างไร และผมตรวจคำตอบอย่างไร",
     },
   },
   {
