@@ -7,14 +7,14 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  --paper: #f3f7f7;
-  --ink: #0b3640;
-  --muted: #4b666d;
-  --rule: #cddadc;
-  --link: #b03f1c;
-  --accent: #ff9470;
-  --on-accent: #0b3640;
-  --focus: #b03f1c;
+  --paper: #f5f7fd;
+  --ink: #14235c;
+  --muted: #505b85;
+  --rule: #d3d9ec;
+  --link: #1f45d0;
+  --accent: #8be0c0;
+  --on-accent: #14235c;
+  --focus: #1f45d0;
 
   /* Anybody and Newsreader have no Thai letters, so Thai text falls
      through to Anuphan and Noto Serif Thai. */
@@ -34,12 +34,12 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #0a2a32;
-  --ink: #eaf4f5;
-  --muted: #9dbac0;
-  --rule: #21474f;
-  --link: #ffab8d;
-  --focus: #ffab8d;
+  --paper: #0d1638;
+  --ink: #edf1ff;
+  --muted: #a5b0d8;
+  --rule: #28346b;
+  --link: #8be0c0;
+  --focus: #8be0c0;
   color-scheme: dark;
 }
 
