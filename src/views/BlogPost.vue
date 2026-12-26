@@ -1,8 +1,8 @@
 <template>
-  <main id="main" class="post">
+  <main id="main">
     <article v-if="content" :key="slug">
       <header class="post-header">
-        <h1>{{ post[locale].title }}</h1>
+        <h1 class="serif">{{ post[locale].title }}</h1>
         <p class="lede">{{ content.lede }}</p>
         <p class="published">
           {{ t.name.first }} ({{ t.name.nickname }}) {{ t.name.last }},
@@ -12,53 +12,63 @@
 
       <PostFigure v-if="content.cover" class="cover" v-bind="content.cover" />
 
-      <section v-for="section in content.sections" :key="section.title">
-        <h2 class="section-title">{{ section.title }}</h2>
-        <template v-for="(block, index) in section.blocks" :key="index">
-          <p v-if="typeof block === 'string'">{{ block }}</p>
+      <section
+        v-for="section in content.sections"
+        :key="section.title"
+        class="part"
+      >
+        <h2 class="serif">{{ section.title }}</h2>
+        <div class="blocks">
+          <template v-for="(block, index) in section.blocks" :key="index">
+            <p v-if="typeof block === 'string'">{{ block }}</p>
 
-          <ul v-else-if="block.list">
-            <li v-for="item in block.list" :key="item">{{ item }}</li>
-          </ul>
+            <ul v-else-if="block.list">
+              <li v-for="item in block.list" :key="item">{{ item }}</li>
+            </ul>
 
-          <dl v-else-if="block.terms">
-            <div v-for="[term, text] in block.terms" :key="term">
-              <dt>{{ term }}</dt>
-              <dd>{{ text }}</dd>
-            </div>
-          </dl>
+            <dl v-else-if="block.terms">
+              <div v-for="[term, text] in block.terms" :key="term">
+                <dt>{{ term }}</dt>
+                <dd>{{ text }}</dd>
+              </div>
+            </dl>
 
-          <PostFigure v-else-if="block.image" v-bind="block" />
+            <PostFigure v-else-if="block.image" v-bind="block" />
 
-          <p v-else-if="block.link" class="big-link">
-            <a :href="block.link" target="_blank" rel="noopener">{{
-              block.text
-            }}</a>
-          </p>
+            <p v-else-if="block.link" class="big-link">
+              <a :href="block.link" target="_blank" rel="noopener">{{
+                block.text
+              }}</a>
+            </p>
 
-          <ol v-else-if="block.stations" class="stations">
-            <li
-              v-for="station in block.stations"
-              :key="station.name"
-              class="station"
-              :class="`by-${station.by}`"
-            >
-              <h3>{{ station.name }}</h3>
-              <p class="who">{{ block.who[station.by] }}</p>
-              <p class="what">{{ station.text }}</p>
-            </li>
-          </ol>
-        </template>
+            <ol v-else-if="block.stations" class="stations">
+              <li
+                v-for="station in block.stations"
+                :key="station.name"
+                class="station"
+                :class="`by-${station.by}`"
+              >
+                <h3>{{ station.name }}</h3>
+                <p class="who">{{ block.who[station.by] }}</p>
+                <p class="what">{{ station.text }}</p>
+              </li>
+            </ol>
+          </template>
+        </div>
       </section>
 
-      <footer class="after">
-        <p>{{ t.blog.contact }}</p>
-        <p class="after-links">
-          <a href="mailto:manintu.wut@gmail.com">{{ t.intro.email }}</a>
-          <a :href="resumeUrl" download="Wut-Manintu-Resume.pdf">{{
+      <footer class="part after">
+        <p class="serif">{{ t.blog.contact }}</p>
+        <p class="pills">
+          <a class="pill" href="mailto:manintu.wut@gmail.com">{{
+            t.intro.email
+          }}</a>
+          <a class="pill" :href="resumeUrl" download="Wut-Manintu-Resume.pdf">{{
             t.intro.resume
           }}</a>
-          <RouterLink :to="{ name: 'blog' }">{{ t.blog.all }}</RouterLink>
+          <RouterLink class="pill" :to="{ name: 'blog' }">{{
+            t.blog.all
+          }}</RouterLink>
         </p>
       </footer>
     </article>
@@ -90,31 +100,34 @@ const content = computed(() => loadedPost(props.slug)?.[locale.value]);
 </script>
 
 <style scoped>
-.post {
-  padding: clamp(2rem, 6vw, 5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+.post-header {
+  display: grid;
+  justify-items: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+  text-align: center;
 }
 
 .post-header h1 {
-  max-width: 18ch;
-  font-family: var(--display);
-  font-size: clamp(2.4rem, 1.4rem + 5vw, 5.5rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 130;
+  max-width: 17ch;
+  font-size: clamp(2.5rem, 1.2rem + 5.6vw, 7rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
-/* Thai vowels and tone marks need more room between lines. */
 :lang(th) .post-header h1 {
-  line-height: 1.25;
+  max-width: 22ch;
+  font-size: clamp(2.1rem, 1.2rem + 4vw, 5rem);
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
 .lede {
-  max-width: var(--measure);
+  max-width: 44rem;
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
-  font-size: var(--step-1);
-  line-height: 1.45;
+  font-size: 1.25em;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .published {
@@ -122,45 +135,65 @@ const content = computed(() => loadedPost(props.slug)?.[locale.value]);
   color: var(--muted);
 }
 
-section {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
+.cover {
+  margin: 0 var(--gutter) clamp(2.5rem, 5vw, 4rem);
+  padding: 0;
 }
 
-/* Text keeps a readable width. The stations are wider. */
-section > p,
-section > ul,
-section > dl,
-section > .section-title {
-  max-width: var(--measure);
+.cover :deep(img) {
+  padding: clamp(1rem, 5vw, 4.5rem) clamp(1rem, 6vw, 6rem) 0;
+  border: 0;
+  background: var(--lilac);
 }
 
-.section-title {
+/* The title of a section stands beside its text. */
+.part {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.part > .serif {
+  font-size: var(--step-1);
   text-wrap: balance;
 }
 
-section > figure {
-  max-width: 48rem;
+.blocks {
+  padding-top: 0.3rem;
 }
 
-section > p,
-section > ul,
-section > dl {
-  margin: 1.1rem 0 0;
+.blocks > * {
+  margin: 0;
 }
 
-section > ul {
+.blocks > * + * {
+  margin-top: 1.1rem;
+}
+
+/* Text keeps a readable width. Pictures and stations are wider. */
+.blocks > p,
+.blocks > ul,
+.blocks > dl {
+  max-width: var(--measure);
+}
+
+.blocks > ul {
   padding-left: 1.2rem;
 }
 
-section > ul li + li {
+.blocks > ul li + li {
   margin-top: 0.4rem;
+}
+
+.blocks > figure + *,
+.blocks > * + figure {
+  margin-top: 1.75rem;
 }
 
 dl > div {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: 8rem minmax(0, 1fr);
   gap: 0 1.5rem;
-  padding: 0.6rem 0;
+  padding: 0.7rem 0;
   border-top: 1px solid var(--rule);
 }
 
@@ -169,26 +202,16 @@ dl > div:last-child {
 }
 
 dt {
-  font-family: var(--display);
-  font-size: 1.05rem;
   font-weight: 600;
-  font-variation-settings: "wdth" 110;
 }
 
 dd {
   margin: 0;
 }
 
-.cover {
-  max-width: 64rem;
-  margin-top: clamp(2rem, 5vw, 3.5rem);
-}
-
 /* ---------- The line: a rail with one stop for each station ---------- */
 
 .stations {
-  max-width: 64rem;
-  margin: 2rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -196,8 +219,8 @@ dd {
 .station {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 13rem) 6.5rem minmax(0, 1fr);
-  gap: 0.25rem 1.5rem;
+  grid-template-columns: minmax(0, 10rem) 6rem minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
   align-items: baseline;
   padding: 0 0 1.75rem 2.25rem;
 }
@@ -208,7 +231,7 @@ dd {
   top: 0.9rem;
   bottom: -0.9rem;
   left: 0.5rem;
-  width: 2px;
+  width: 1px;
   background: var(--rule);
 }
 
@@ -221,82 +244,62 @@ dd {
   position: absolute;
   top: 0.4rem;
   left: 0;
-  width: calc(1rem + 2px);
-  height: calc(1rem + 2px);
-  border: 2px solid var(--ink);
+  width: calc(1rem + 1px);
+  height: calc(1rem + 1px);
+  border: 1px solid var(--ink);
   border-radius: 50%;
   background: var(--paper);
 }
 
 /* My stations, where work stops until I decide, are filled in. */
 .by-me::after {
-  background: var(--accent);
+  background: var(--orange);
 }
 
 .station h3 {
   font-family: var(--display);
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-variation-settings: "wdth" 115;
+  font-size: 1.4rem;
   line-height: 1.3;
 }
 
 .who {
   color: var(--muted);
-  font-style: italic;
 }
 
 .by-me .who {
-  color: var(--link);
-}
-
-.what {
-  max-width: var(--measure);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .big-link {
   font-family: var(--display);
   font-size: var(--step-1);
-  font-weight: 700;
-  font-variation-settings: "wdth" 115;
 }
 
 .after {
-  max-width: var(--measure);
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+  align-items: center;
+  padding-bottom: var(--space);
 }
 
-.after-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  margin-top: 0.75rem;
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 500;
-  font-variation-settings: "wdth" 110;
-}
-
-@media (max-width: 480px) {
-  .post-header h1 {
-    font-size: 2.25rem;
-    font-variation-settings: "wdth" 105;
-  }
-
-  dl > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
   .station {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .what {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 800px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  dl > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

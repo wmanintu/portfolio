@@ -24,7 +24,6 @@ img {
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
-  border-radius: 2px;
 }
 
 figcaption {

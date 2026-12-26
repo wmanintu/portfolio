@@ -40,7 +40,7 @@ const blogPages = () => ({
 
 // Tells index.html where the fonts are, so the browser fetches them at once
 // and not only after it has read the styles and the code.
-const LATIN = ["anybody-latin-wdth-normal", "newsreader-latin-opsz-normal"];
+const LATIN = ["gilda-display-latin-400-normal", "anuphan-latin-wght-normal"];
 const FONTS = {
   en: LATIN,
   th: [

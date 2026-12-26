@@ -1,28 +1,27 @@
 <template>
-  <section id="contact" class="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" class="section-title">{{ t.contact.title }}</h2>
-
-    <p class="invite">{{ t.contact.invite }}</p>
-    <a class="email" href="mailto:manintu.wut@gmail.com">
-      manintu.wut@gmail.com
-    </a>
-
-    <div v-if="hasMap" class="place">
-      <div ref="mapEl" class="map" role="img" :aria-label="mapLabel"></div>
-
-      <div class="zoom" role="group" :aria-label="t.contact.zoomLabel">
-        <button
-          v-for="(level, index) in zoomLevels"
-          :key="level.key"
-          type="button"
-          :aria-pressed="index === activeZoom"
-          @click="zoomTo(index)"
-        >
-          {{ t.contact.zoom[level.key] }}
-        </button>
-      </div>
-    </div>
+  <section id="contact" class="band" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="label">{{ t.contact.title }}</h2>
+    <p class="serif invite">{{ t.contact.invite }}</p>
+    <a class="pill" href="mailto:manintu.wut@gmail.com"
+      >manintu.wut@gmail.com</a
+    >
   </section>
+
+  <div v-if="hasMap" class="place">
+    <div ref="mapEl" class="map" role="img" :aria-label="mapLabel"></div>
+
+    <div class="zoom" role="group" :aria-label="t.contact.zoomLabel">
+      <button
+        v-for="(level, index) in zoomLevels"
+        :key="level.key"
+        type="button"
+        :aria-pressed="index === activeZoom"
+        @click="zoomTo(index)"
+      >
+        {{ t.contact.zoom[level.key] }}
+      </button>
+    </div>
+  </div>
 </template>
 
 <script setup>
@@ -47,8 +46,8 @@ const mapEl = ref(null);
 const activeZoom = ref(0);
 const mapLabel = computed(() =>
   t.value.contact.mapLabel(
-    t.value.contact.zoom[zoomLevels[activeZoom.value].key]
-  )
+    t.value.contact.zoom[zoomLevels[activeZoom.value].key],
+  ),
 );
 
 const styleFor = (dark) =>
@@ -94,45 +93,26 @@ watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
 </script>
 
 <style scoped>
-.contact {
-  padding: 0 var(--gutter) clamp(3rem, 6vw, 5rem);
-}
-
 .invite {
-  max-width: var(--measure);
-  margin-top: 1.25rem;
-  font-size: var(--step-1);
-  line-height: 1.45;
+  max-width: 22ch;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 4.6rem);
+  line-height: 1.08;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.email {
-  display: inline-block;
-  margin-top: 1rem;
-  font-family: var(--display);
-  font-size: var(--step-3);
-  font-weight: 700;
-  font-variation-settings: "wdth" 120;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 600px) {
-  .email {
-    font-size: clamp(1.25rem, 6.4vw, 2rem);
-    font-variation-settings: "wdth" 100;
-  }
+:lang(th) .invite {
+  max-width: 28ch;
+  font-size: clamp(1.7rem, 1.1rem + 2.4vw, 3.4rem);
 }
 
 .place {
-  position: relative;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin: var(--space) var(--gutter);
 }
 
 .map {
-  height: clamp(18rem, 42vw, 30rem);
-  border-radius: 2px;
-  background: var(--rule);
+  height: clamp(18rem, 36vw, 30rem);
+  background: var(--lilac);
 }
 
 .zoom {
@@ -143,35 +123,52 @@ watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
 }
 
 .zoom button {
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--rule);
+  min-height: 2.5rem;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--ink);
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font-family: var(--display);
-  font-size: 0.95rem;
-  font-weight: 500;
-  font-variation-settings: "wdth" 105;
+  font: 600 0.85rem var(--text);
   cursor: pointer;
 }
 
 .zoom button:hover {
-  border-color: var(--ink);
+  text-decoration: underline;
 }
 
 .zoom button[aria-pressed="true"] {
-  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
+  text-decoration: none;
+}
+
+.band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+  background: var(--lilac);
+  color: var(--on-color);
+}
+
+.band .pill {
+  text-transform: none;
+}
+
+.band .pill:hover {
+  background: var(--on-color);
+  color: var(--lilac);
 }
 
 /* The marker element is created by Mapbox, outside this component. */
 :deep(.home-pin) {
   width: 18px;
   height: 18px;
-  border: 3px solid var(--on-accent);
+  border: 3px solid var(--on-color);
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--lime);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--lime) 35%, transparent);
 }
 </style>

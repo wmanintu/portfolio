@@ -10,7 +10,7 @@ export const messages = {
     skipLink: "Skip to content",
     nav: {
       label: "Sections",
-      projects: "Personal projects",
+      projects: "Projects",
       blog: "Blog",
       contact: "Contact",
     },
@@ -22,6 +22,7 @@ export const messages = {
       label: "Language",
     },
     intro: {
+      label: "About",
       role: "Web application developer",
       lede: "I build responsive web applications with Vue.js and React, from the interface to the services behind it. I now work with AI agents and workflow automation.",
       background:
@@ -32,6 +33,7 @@ export const messages = {
     projects: {
       title: "Personal projects",
       builtWith: "Built with",
+      picture: (name) => `A screenshot of ${name}`,
       visit: "Visit site",
       article: "How I built it",
       source: "Source code",
@@ -39,6 +41,7 @@ export const messages = {
     },
     blog: {
       title: "Blog",
+      label: "All posts",
       summary: "Notes on how I build things.",
       all: "All blog posts",
       contact: "Want to talk about this, or about work?",
@@ -61,7 +64,7 @@ export const messages = {
     skipLink: "ข้ามไปยังเนื้อหา",
     nav: {
       label: "หัวข้อ",
-      projects: "ผลงานส่วนตัว",
+      projects: "ผลงาน",
       blog: "บล็อก",
       contact: "ติดต่อ",
     },
@@ -73,6 +76,7 @@ export const messages = {
       label: "ภาษา",
     },
     intro: {
+      label: "เกี่ยวกับผม",
       role: "นักพัฒนาเว็บแอปพลิเคชัน",
       lede: "พัฒนาเว็บแอปพลิเคชันที่ใช้งานได้ทุกขนาดหน้าจอด้วย Vue.js และ React ตั้งแต่ส่วนติดต่อผู้ใช้ไปจนถึงระบบเบื้องหลัง ปัจจุบันทำงานด้าน AI Agent และการทำเวิร์กโฟลว์อัตโนมัติ",
       background:
@@ -83,6 +87,7 @@ export const messages = {
     projects: {
       title: "ผลงานส่วนตัว",
       builtWith: "สร้างด้วย",
+      picture: (name) => `ภาพหน้าจอของ ${name}`,
       visit: "เข้าชมเว็บไซต์",
       article: "ผมสร้างอย่างไร",
       source: "ซอร์สโค้ด",
@@ -90,6 +95,7 @@ export const messages = {
     },
     blog: {
       title: "บล็อก",
+      label: "ทั้งหมด",
       summary: "บันทึกเรื่องวิธีที่ผมสร้างสิ่งต่าง ๆ",
       all: "บทความทั้งหมด",
       contact: "อยากคุยเรื่องนี้ หรือเรื่องงาน?",

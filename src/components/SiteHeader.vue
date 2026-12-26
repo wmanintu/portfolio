@@ -1,5 +1,8 @@
 <template>
   <header class="site-header">
+    <RouterLink class="brand serif" :to="{ name: 'home' }"
+      >{{ t.name.first }} {{ t.name.last }}</RouterLink
+    >
     <nav :aria-label="t.nav.label">
       <a :href="`${home}#projects`">{{ t.nav.projects }}</a>
       <RouterLink :to="{ name: 'blog' }">{{ t.nav.blog }}</RouterLink>
@@ -60,13 +63,19 @@ const { locale, t, setLocale } = useLocale();
   position: sticky;
   top: 0;
   z-index: 10;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem var(--gutter);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
+  padding: 0.75rem clamp(1.25rem, 4vw, 4rem);
+  background: var(--paper);
+}
+
+.brand {
+  font-size: 1.15rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 nav {
@@ -75,22 +84,23 @@ nav {
 }
 
 nav a {
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 500;
-  font-variation-settings: "wdth" 110;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid transparent;
+  font-size: 0.95rem;
   text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-nav a:hover {
-  text-decoration: underline;
+nav a:hover,
+nav a.router-link-active {
+  border-color: currentColor;
 }
 
 .controls {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: 0.6rem;
 }
 
@@ -98,21 +108,18 @@ nav a:hover {
   display: flex;
   height: 2.75rem;
   padding: 3px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--ink);
   border-radius: 999px;
 }
 
 .language button {
-  min-width: 2.6rem;
+  min-width: 2.5rem;
   padding: 0 0.6rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font-family: var(--display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  font-variation-settings: "wdth" 110;
+  font: 600 0.85rem var(--text);
   cursor: pointer;
 }
 
@@ -132,7 +139,7 @@ nav a:hover {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--ink);
   border-radius: 50%;
   background: transparent;
   color: var(--ink);
@@ -140,17 +147,28 @@ nav a:hover {
 }
 
 .theme-toggle:hover {
-  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .theme-toggle svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.2rem;
+  height: 1.2rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    grid-template-columns: auto 1fr;
+  }
+
+  .brand {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
@@ -159,42 +177,30 @@ nav a:hover {
   }
 
   nav {
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
 
   nav a {
-    font-size: 0.9rem;
-    font-variation-settings: "wdth" 88;
+    font-size: 0.8rem;
   }
 
   .controls {
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .language button {
-    min-width: 2.2rem;
-    padding: 0 0.4rem;
-  }
-}
-
-@media (max-width: 400px) {
-  nav {
-    gap: 0.7rem;
-  }
-
-  nav a {
-    font-size: 0.85rem;
-    font-variation-settings: "wdth" 75;
+    min-width: 2.1rem;
+    padding: 0 0.3rem;
   }
 }
 
 @media (max-width: 340px) {
   nav {
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 
   nav a {
-    font-size: 0.8rem;
+    font-size: 0.72rem;
   }
 }
 </style>
