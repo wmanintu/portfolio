@@ -1,11 +1,11 @@
 // Text is shown once its fonts are here, so it does not change shape while
-// somebody reads. Every page needs the Latin letters; Thai adds its own.
+// somebody reads. Every page needs the Latin fonts; Thai adds two more.
 const LATIN = [
-  ['1em "Gilda Display"', "W"],
-  ['1em "Anuphan Variable"', "W"],
+  ['800 1em "Anybody Variable"', "W"],
+  ['1em "Newsreader Variable"', "W"],
 ];
 const THAI = [
-  ['1em "Anuphan Variable"', "ก"],
+  ['700 1em "Anuphan Variable"', "ก"],
   ['1em "Noto Serif Thai Variable"', "ก"],
 ];
 
