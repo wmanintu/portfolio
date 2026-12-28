@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move</title>
+<meta name="description" content="Tells you which exercises to do for weight loss and how many, with the equipment you have or none. Free, in English and Thai, and everything you save stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Move">
+<meta property="og:description" content="Tells you which exercises to do for weight loss and how many, with the equipment you have or none. Free, in English and Thai, and everything you save stays in your browser.">
+<meta property="og:url" content="https://wmanintu.github.io/portfolio/move/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><path d='M7 23V9h3.6l5.4 8 5.4-8H25v14h-3.6v-8.2L16 22.6l-5.4-7.8V23z' fill='%23fff'/></svg>">
+<meta name="claude:search" content="A text-first workout planner and tracker for losing weight, in English and Thai. Pick body parts to focus on, equipment or none, level, minutes and days, and it writes a weekly exercise plan with reps and rounds to tick off. Every exercise has its own page explaining it, and its name can be copied, and a tool guide describes each piece of equipment. Start a workout to be guided through each exercise and rest with a silent countdown, then rate it so the next ones adjust. Back up and restore by copying text. Log your weight daily, find a healthy target from your height and age, see it as a line chart, and read a report of workouts finished and weight change by week. Minimal black and white design with four tabs, light and dark. Also: weight log, fitness tracker, home workout generator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* The script always sets data-look, so the theme never depends on the browser's or viewer's colour mode */
+:root{color-scheme:light!important;--bg:#fff;--ink:#000;--soft:#636363;--line:#dedede;--err:#b3180c}
+:root[data-look=dark]{color-scheme:dark!important;--bg:#000;--ink:#fff;--soft:#a6a6a6;--line:#333;--err:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:"Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif;font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:20px}h2{font-size:clamp(30px,5vw,46px)}h3{font-size:20px}
+p{margin:0;max-width:66ch}
+header{border-bottom:1px solid var(--line)}
+header div,main{width:100%;max-width:860px;margin:auto;padding-inline:max(16px,3vw)}
+header div{display:flex;align-items:center;gap:4px;min-height:56px}h1{flex:1}
+header button{border-color:transparent;padding:8px 10px}header button:last-child{margin-inline-end:-10px}header button:hover{border-color:transparent;text-decoration:underline;text-underline-offset:5px}header button:focus-visible{outline-offset:-3px}
+main{padding-bottom:88px}
+nav{display:flex;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line);margin-bottom:32px}
+nav button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 4px 6px;color:var(--soft)}
+nav [aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+#filters{padding:18px;border:1px solid var(--line);border-radius:0;margin-bottom:18px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+label{position:relative;display:inline-flex}
+label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span{min-height:44px;padding:9px 14px;border:1px solid var(--soft);border-radius:0;font-size:16px;font-weight:500}
+label input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+label input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+button{font:500 16px "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:0;background:none;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:22px;border-bottom:1px solid var(--line)}
+#days button{border:0;border-radius:0;padding:8px 0;line-height:1.25;color:var(--soft);border-bottom:2px solid transparent}
+#days small{display:block;font-size:13px;font-weight:400}
+#days [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.lead{margin-top:8px}
+ol{list-style:none;margin:16px 0 0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
+li .n{font-size:22px;padding-top:9px;color:var(--ink);grid-column:2;align-self:center}
+li .ck{grid-column:1;grid-row:1}
+li .n small{display:inline-block;font:500 15px "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif;color:var(--soft)}
+li .t{grid-column:2/-1}li button{grid-column:3;grid-row:1;align-self:start}li .links button{grid-column:auto;align-self:auto}
+@media(min-width:620px){li{grid-template-columns:44px 150px minmax(0,1fr) auto}li .n{align-self:start}li .t{grid-column:3;grid-row:1;padding-top:9px}li button{grid-column:4}li .n small{display:block;margin-top:4px}}
+li p{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+section{display:grid;gap:18px}.plan{display:block}
+#note{margin-bottom:16px;font-weight:600}
+#out{width:100%;min-height:220px;font:15px/1.5 "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px;margin-top:12px}
+:lang(th) :is(h1,h2,h3,.n){line-height:1.35;letter-spacing:0}:lang(th) h1{font-size:18px}:lang(th) h2{font-size:clamp(26px,4.4vw,38px)}:lang(th) h3{font-size:19px}:lang(th) li .n{font-size:21px}
+@media(max-width:420px){#days{margin-inline:-10px}}
+button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+#tog{display:block;width:100%;text-align:start;margin-bottom:18px;font-weight:400}#tog b{color:var(--ink);margin-inline-end:8px}
+#filters{display:grid;gap:18px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between}.top button{flex:none}
+#prev,#next{width:44px;padding:0;font-size:24px;line-height:1}
+.ask{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.ask label{display:grid;gap:4px;flex:1 1 130px;font-weight:600}
+.ask input{position:static;opacity:1;height:48px;width:100%;padding:8px 12px;font:500 18px "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:0;cursor:text}
+.ask input:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.ask .go{flex:1 0 auto}@media(min-width:620px){.ask .go{flex:none}}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);min-height:48px;padding-inline:22px}
+.err{color:var(--err);font-weight:600}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px 20px;margin:6px 0}dt{color:var(--soft);font-size:15px}dd{margin:0;letter-spacing:-.025em;font:500 32px/1.2 "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif}:lang(th) dd{letter-spacing:0;font-size:27px}
+#chart{position:relative}#chart svg{display:block;width:100%;height:240px;touch-action:pan-y}#chart svg:focus-visible{outline:3px solid var(--ink)}#chart text{fill:var(--soft);font:13px "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:0;font-size:14px;white-space:nowrap}
+.list{display:grid}.list>div{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:4px 0}.list>div>span{flex:1}.list b{min-width:76px}
+#weeks{display:grid}#weeks button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;text-align:start}
+#weeks i{grid-column:1/-1;height:4px;background:var(--line);border-radius:0;overflow:hidden}#weeks u{display:block;height:100%;background:var(--ink);border-radius:0}#weeks span{font-weight:400;color:var(--soft)}
+.go{width:auto}#start{width:100%;margin-top:14px;font-size:18px;min-height:54px}
+.rate{margin-top:14px;padding:16px;border:1px solid var(--line);display:grid;gap:12px}
+.rate .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.rate button{padding-inline:4px}#bform label{display:inline}#bform button{margin-top:10px}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+#run{max-width:620px;height:100%;margin:auto;padding:16px max(16px,4vw) 24px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px}
+#run i{display:block;height:3px;background:var(--line)}#run u{display:block;height:100%;background:var(--ink)}
+#mid{overflow-y:auto;display:grid;align-content:center;gap:14px;text-align:center;justify-items:center}#mid p{color:var(--soft)}
+#big{font-size:clamp(56px,19vw,120px);line-height:1.1;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}#big.reps{font-size:clamp(40px,12vw,76px);letter-spacing:-.03em}
+#ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}#ctl button{min-height:60px;padding-inline:4px}
+dialog.flash{background:var(--ink);color:var(--bg)}
+#bval{width:100%;min-height:96px;font:16px/1.5 "Inter Tight","IBM Plex Sans Thai",Arial,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:0;padding:12px}
+h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.links{display:flex;flex-wrap:wrap;gap:0 20px}.links a,.links button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;color:var(--ink);font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;font-weight:500}a.btn:hover{border-color:var(--ink)}
+.hint{color:var(--soft);font-size:15px;margin-top:8px}#v-ex h3{margin-top:12px}article{border-top:1px solid var(--line);padding:22px 0 10px;display:grid;gap:10px;scroll-margin-top:60px}
+details{border:1px solid var(--line);padding:0 16px}summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px}details[open] summary::after{content:"−"}summary:focus-visible{outline:3px solid var(--ink)}
+#aform,#aout{display:grid;gap:16px;padding-bottom:18px}#aout dd{font-size:23px}#aout dl{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}#aout{border-top:1px solid var(--line);padding-top:18px}
+#toast{position:fixed;inset:auto 0 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);padding:6px 8px 6px 16px;border-radius:0;z-index:3}#toast button{color:var(--bg);border-color:var(--bg)}
+#week{display:flex;gap:8px;align-items:center;margin-bottom:14px}#week div{flex:1}#week p{color:var(--soft);font-size:16px;line-height:1.35}
+.ck{appearance:none;width:44px;height:44px;margin:0 0 0 -8px;position:relative;cursor:pointer;background:none;border-radius:0}
+.ck::before{content:"";position:absolute;inset:8px;border:2px solid var(--soft);border-radius:0}
+.ck:checked::before{background:var(--ink);border-color:var(--ink)}
+.ck:checked::after{content:"";position:absolute;left:18px;top:12px;width:8px;height:15px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ck:focus-visible{outline:3px solid var(--ink)}
+li h3 label{cursor:pointer;display:inline}.done h3{text-decoration:line-through}.done .n{color:var(--soft)}
+
+[hidden]{display:none!important}
+</style></head><body>
+<div class="app">
+<header><div><h1 data-t="h1">Move</h1><button type="button" id="look"></button><button type="button" id="lang"></button></div></header>
+<main>
+<nav id="tabs"><button type="button" id="tab-plan" data-t="t_plan">Plan</button><button type="button" id="tab-weight" data-t="t_weight">Weight</button><button type="button" id="tab-report" data-t="t_report">Report</button><button type="button" id="tab-tips" data-t="t_tips">More</button></nav>
+<p id="fail" class="err" role="alert" hidden data-t="fail">This browser is not letting the page save, so your ticks and weights will be lost when you close it.</p>
+<section class="plan" id="v-plan">
+<button type="button" id="tog" aria-controls="filters"></button>
+<form id="filters">
+<fieldset><legend data-t="l_tools">What do you have? Leave blank for no tools.</legend><div class="opts" id="tools"></div><div class="links"><a href="#tool-guide" id="toolhelp" data-t="toolHelp">What are these tools?</a></div></fieldset>
+<fieldset><legend data-t="l_focus">Which body parts? Leave blank for full body.</legend><div class="opts" id="focus"></div><p class="hint" data-t="focusHint">Changes your strength days. This makes those muscles stronger, but fat comes off the whole body, not one spot.</p></fieldset>
+<fieldset><legend data-t="l_level">Your level</legend><div class="opts" id="level"></div></fieldset>
+<fieldset><legend data-t="l_mins">Minutes per workout</legend><div class="opts" id="mins"></div></fieldset>
+<fieldset><legend data-t="l_freq">Workouts per week</legend><div class="opts" id="freq"></div></fieldset>
+<fieldset><legend data-t="l_keep">Keep it</legend><div class="opts" id="joints"></div></fieldset>
+</form>
+<p id="note" hidden></p>
+<div id="week"><div><h3 id="wname"></h3><p id="prog" role="status"></p></div><button type="button" id="prev">‹</button><button type="button" id="next">›</button></div>
+<div id="days" role="group"></div>
+<div id="plan"></div>
+<div class="row"><button type="button" id="logit" data-t="logit">Log today's weight</button><button type="button" id="copy" data-t="copy">Copy week as text</button></div>
+</section>
+<section id="v-ex"></section>
+<section id="v-guide"></section>
+<section id="v-weight">
+<h2 data-t="w_title">Your weight</h2>
+<form id="wform" class="ask" novalidate><label><b data-t="w_day">Day</b><input type="date" id="wdate"></label><label><b id="wlab"></b><input type="text" inputmode="decimal" autocomplete="off" id="wval" aria-describedby="werr"></label><button class="go" data-t="w_save">Save weight</button></form>
+<p id="werr" class="err" role="alert" hidden></p>
+<dl id="wstats"></dl>
+<p id="fast" hidden data-t="fast">You are losing more than 1 kg (about 2 lb) a week. Make sure you are eating enough, and talk to a doctor if you did not plan this.</p>
+<div id="chart"></div>
+<form id="uform"><div class="opts" id="unit" role="radiogroup"></div></form>
+<form id="gform" class="ask" novalidate><label><b id="glab"></b><input type="text" inputmode="decimal" autocomplete="off" id="gval" aria-describedby="gerr"></label><button data-t="g_save">Save goal</button></form>
+<p id="gerr" class="err" role="alert" hidden></p>
+<p id="glow" class="err" hidden></p>
+<details id="aim"><summary data-t="a_open">Help me choose a goal</summary>
+<form id="aform" novalidate>
+<p data-t="a_intro">Fill this in to see a healthy weight range for your height and a first goal. For adults only.</p>
+<div class="ask"><label id="lcm"><b data-t="a_cm">Height in cm</b><input type="text" inputmode="decimal" autocomplete="off" id="acm" aria-describedby="aerr"></label><label id="lft"><b data-t="a_ft">Height, feet</b><input type="text" inputmode="numeric" autocomplete="off" id="aft" aria-describedby="aerr"></label><label id="lin"><b data-t="a_in">Inches</b><input type="text" inputmode="decimal" autocomplete="off" id="ain" aria-describedby="aerr"></label><label><b data-t="a_age">Age</b><input type="text" inputmode="numeric" autocomplete="off" id="aage" aria-describedby="aerr"></label><label><b id="lnow"></b><input type="text" inputmode="decimal" autocomplete="off" id="anow" aria-describedby="aerr"></label></div>
+<fieldset><legend data-t="a_bg">Which range fits you?</legend><div class="opts" id="abg"></div><p class="hint" data-t="a_why">Health risks start at a lower weight for many people of Asian background, so the World Health Organization suggests a lower range.</p></fieldset>
+<p id="aerr" class="err" role="alert" hidden></p>
+<button class="go" data-t="a_go">Show my range</button></form>
+<div id="aout" role="status" hidden></div></details>
+<h3 id="ltitle" data-t="w_list">Saved weights</h3>
+<div id="wlist" class="list"></div>
+<p data-t="w_tip">Weigh yourself at the same time each day, such as in the morning before eating. Weight moves up and down daily, so watch the 7-day average.</p>
+</section>
+<section id="v-report">
+<h2 data-t="r_title">Your report</h2>
+<form id="period" class="opts"></form>
+<p id="rsum"></p>
+<dl id="rstats"></dl>
+<h3 id="rweeks" data-t="r_weeks">Week by week</h3>
+<div id="weeks"></div>
+<div><button type="button" id="rcopy" data-t="rcopy">Copy report as text</button></div>
+</section>
+<section id="v-tips">
+<h2 data-t="work">Making it work</h2>
+<p id="total"></p>
+<p data-t="p1"><b>Getting harder:</b> after each workout, say if it was easy, right or too hard. Your next workouts adjust the repetitions, hold times and rests to match.</p>
+<p data-t="p2"><b>Right effort:</b> finish each set feeling you could do 2 or 3 more with good form. If you can't, do fewer.</p>
+<p data-t="p3"><b>Staying quiet:</b> use a thick mat, wear soft shoes or go barefoot, move slowly on the way down, and set weights down gently.</p>
+<p data-t="p4"><b>Food matters most:</b> exercise helps, but weight comes off when you eat a little less than you burn. About 1 to 2 lb (0.5 to 1 kg) a week is a steady, safe pace.</p>
+<p data-t="p5"><b>Safety:</b> stop if you feel chest pain, faintness or sharp joint pain. Ask a doctor before starting if you are pregnant, have a heart condition or an injury, or have been inactive for a long time.</p>
+<h2 data-t="b_title">Your data</h2>
+<p data-t="kept">Ticks, weights and settings are saved only in this browser on this device. Clearing the browser's data erases them, so make a backup now and then.</p>
+<p data-t="b_how"><b>Back up:</b> copy the backup and paste it somewhere safe, such as a note or an email to yourself.</p>
+<div><button type="button" id="bcopy" data-t="b_copy">Copy backup</button></div>
+<form id="bform"><p><label for="bval" data-t="b_lab"><b>Restore:</b> paste a backup here</label></p><textarea id="bval" autocomplete="off" spellcheck="false" aria-describedby="berr"></textarea><p id="berr" class="err" role="alert" hidden></p><button data-t="b_go">Restore backup</button></form>
+</section>
+<textarea id="out" readonly hidden></textarea>
+</main>
+<dialog id="player" aria-labelledby="rname"><div id="run">
+<div class="top"><span id="rpos"></span><button type="button" id="rstop"></button></div>
+<i><u id="rbar"></u></i>
+<div id="mid"><h2 id="rname" role="status"></h2><div id="big"></div><p id="rhow"></p><p id="rnext"></p></div>
+<div id="ctl"><button type="button" id="rback"></button><button type="button" id="rmain" class="go"></button><button type="button" id="rskip"></button></div>
+</div></dialog>
+<div id="toast" hidden><span id="msg" role="status"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
+</div>
+<script>{
+const $=i=>document.getElementById(i);
+const TOOLS={db:'Dumbbells',kb:'Kettlebell',band:'Resistance band',bar:'Barbell',pull:'Pull-up bar',chair:'Sturdy chair or bench',rope:'Jump rope',tread:'Treadmill',bike:'Exercise bike',row:'Rowing machine'};
+const LV=['','Beginner','Some experience','Experienced'];
+// name, tool, pattern, minimum level, reps per level, flags (e each side, s seconds, j hard on joints, q noisy), how
+const EX=[
+['Goblet squat','db','legs',1,[10,12,15],'','Hold one dumbbell at your chest. Sit back and down, then stand tall.'],
+['Kettlebell goblet squat','kb','legs',1,[10,12,15],'','Hold the kettlebell at your chest. Sit back and down, then stand tall.'],
+['Band squat','band','legs',1,[12,15,18],'','Stand on the band and hold the ends at your shoulders. Squat and stand.'],
+['Barbell front squat','bar','legs',3,[8,8,10],'j','Rest a light bar across the front of your shoulders. Squat with your chest up.'],
+['Step-up','chair','legs',2,[8,10,12],'ejq','Use a low, stable surface. Step up with the whole foot, then lower slowly.'],
+['Sit-to-stand','chair','legs',1,[10,12,15],'','Stand up from the chair without using your hands, then sit down slowly.'],
+['Dumbbell reverse lunge','db','legs',2,[8,10,12],'ej','Weights at your sides. Step back, lower your back knee, push up through the front heel.'],
+['Bodyweight squat','','legs',1,[10,15,20],'','Feet shoulder-width apart. Sit back as if into a chair, then stand.'],
+['Reverse lunge','','legs',2,[8,10,14],'ej','Step back, lower your back knee toward the floor, then return to standing.'],
+['Wall sit','','legs',1,[20,35,50],'s','Slide down a wall until your thighs are as low as is comfortable. Hold.'],
+['Dumbbell Romanian deadlift','db','hips',1,[10,12,12],'','Knees soft. Push your hips back with a flat back until you feel your hamstrings, then stand.'],
+['Kettlebell deadlift','kb','hips',1,[10,12,15],'','Kettlebell between your feet. Hips back, flat back, then stand by pushing the floor away.'],
+['Kettlebell swing','kb','hips',2,[12,15,20],'q','Snap your hips forward to float the bell to chest height. Your arms only guide it.'],
+['Barbell deadlift','bar','hips',2,[8,8,8],'q','Bar over mid-foot, back flat. Stand up with the bar close to your legs.'],
+['Band good morning','band','hips',1,[12,15,18],'','Stand on the band with the other end behind your shoulders. Hinge at the hips, then stand.'],
+['Glute bridge','','hips',1,[12,15,20],'','Lie on your back with knees bent. Lift your hips, squeeze, lower slowly.'],
+['Single-leg glute bridge','','hips',2,[8,10,12],'e','Bridge with one foot on the floor and the other leg straight.'],
+['Standing hip hinge','','hips',1,[12,15,20],'','Hands on hips. Push your hips back with a flat back, then stand and squeeze.'],
+['Dumbbell floor press','db','push',1,[10,12,12],'','Lie on your back with knees bent. Press the weights up, lower until your elbows touch the floor.'],
+['Dumbbell shoulder press','db','push',1,[8,10,12],'','Press from shoulders to overhead without leaning back.'],
+['Kettlebell overhead press','kb','push',2,[6,8,10],'e','Press the bell from your shoulder to overhead with your stomach tight.'],
+['Band chest press','band','push',1,[10,12,15],'','Band behind your upper back. Press both hands forward, return slowly.'],
+['Barbell overhead press','bar','push',2,[8,8,8],'','Press a light bar from your shoulders to overhead with your ribs down.'],
+['Incline push-up','chair','push',1,[8,12,15],'','Hands on the chair or bench, set against a wall. Lower your chest, push away.'],
+['Wall push-up','','push',1,[10,15,20],'','Hands on a wall, body straight. Bend your elbows, then push away.'],
+['Knee push-up','','push',1,[6,10,15],'','Knees on something soft, body straight from knees to shoulders.'],
+['Push-up','','push',2,[6,8,14],'','Body in one straight line. Lower your chest close to the floor, push up.'],
+['Dumbbell row','db','pull',1,[10,12,12],'e','Hinge forward with your free hand on your thigh. Pull the weight to your hip.'],
+['Kettlebell row','kb','pull',1,[10,12,12],'e','Hinge forward with your free hand on your thigh. Pull the bell to your hip.'],
+['Band row','band','pull',1,[12,15,18],'','Sit with the band around your feet. Pull your hands to your ribs and squeeze.'],
+['Barbell row','bar','pull',2,[8,10,10],'','Hinge forward with a flat back. Pull the bar to your lower ribs.'],
+['Dead hang','pull','pull',1,[15,25,40],'s','Hang from the bar with your shoulders pulled slightly down.'],
+['Slow lowering pull-up','pull','pull',2,[3,4,6],'','Step up to the top position, then lower yourself for 3 to 4 seconds.'],
+['Pull-up','pull','pull',3,[3,5,6],'','From a hang, pull your chest toward the bar and lower with control.'],
+['Superman lift','','pull',1,[8,12,15],'','Lie face down. Lift your arms and chest slightly, pause, lower.'],
+['Reverse snow angel','','pull',1,[8,10,12],'','Lie face down with arms just off the floor. Sweep them from overhead to your hips.'],
+['Dumbbell suitcase march','db','core',1,[30,40,45],'s','Hold a weight in each hand and march slowly on the spot, standing tall.'],
+['Band anti-twist press','band','core',1,[8,10,12],'e','Fix the band beside you at chest height. Press it straight out without turning.'],
+['Dead bug','','core',1,[6,8,12],'e','On your back, lower the opposite arm and leg while your lower back stays down.'],
+['Plank','','core',1,[20,35,50],'s','On forearms and toes, or knees if needed. Straight body, keep breathing.'],
+['Bird dog','','core',1,[6,8,10],'e','On hands and knees, reach the opposite arm and leg long. Pause and switch.'],
+['Side plank','','core',2,[15,25,35],'es','On one forearm, lift your hips into a straight line and hold.'],
+// '+' moves only appear when a body part is picked, so weeks already saved keep their exercises
+["Arm circles","",'+',1,[20, 30, 40],"s","Arms out to the sides. Draw small, controlled circles, forward for half the time and then backward."],
+["Kneeling shoulder tap","",'+',1,[6, 8, 12],"e","On hands and knees, lift one hand to touch the opposite shoulder without rocking your body."],
+["Pike push-up","",'+',2,[5, 6, 10],"","Hips high in an upside-down V. Bend your elbows to lower the top of your head toward the floor, then push back."],
+["Dumbbell side raise","db",'+',1,[8, 10, 12],"","Light weights at your sides. Lift your arms out to shoulder height, then lower slowly."],
+["Band pull-apart","band",'+',1,[10, 12, 15],"","Hold the band in front of you at chest height. Pull your hands apart, then return slowly."],
+["Close-hand wall push-up","",'+',1,[8, 12, 15],"","Hands on a wall, close together. Bend your elbows near your sides, then push away."],
+["Close-hand knee push-up","",'+',2,[5, 7, 10],"","Knees down, hands under your chest. Lower with your elbows near your sides, then push up."],
+["Towel curl","",'+',1,[8, 10, 12],"e","Sit and loop a towel under one foot. Pull it up with both hands while your leg gently resists."],
+["Dumbbell curl","db",'+',1,[8, 10, 12],"","Elbows by your sides, palms forward. Bend your elbows to lift the weights, then lower slowly."],
+["Dumbbell triceps extension","db",'+',1,[8, 10, 12],"","Hold one dumbbell overhead with both hands. Bend your elbows to lower it behind your head, then straighten."],
+["Band curl","band",'+',1,[10, 12, 15],"","Stand on the band with your elbows by your sides. Curl your hands up, then lower slowly."],
+["Calf raise","",'+',1,[12, 15, 20],"","Hold a wall for balance. Rise onto your toes, pause, then lower your heels slowly."],
+["Side-lying leg raise","",'+',1,[10, 12, 15],"e","Lie on your side with your legs straight. Lift the top leg, pause, and lower slowly."],
+["Donkey kick","",'+',1,[10, 12, 15],"e","On hands and knees, keep one knee bent and push that foot toward the ceiling."],
+["Lying heel tap","",'+',1,[8, 10, 14],"e","On your back with knees bent, lift your shoulders slightly and reach one hand toward your heel."],
+["Slow bicycle crunch","",'+',2,[6, 8, 12],"e","On your back, bring one knee in and turn the opposite shoulder toward it. Move slowly."],
+["Lying Y raise","",'+',1,[8, 10, 12],"","Lie face down with your arms in a Y shape. Lift your arms with thumbs up, pause, and lower."],
+["Palm press hold","",'+',1,[15, 20, 30],"s","Press your palms together in front of your chest, elbows out. Keep pressing and breathing."]
+].map(([n,t,p,l,r,f,h])=>({n,t,p,l,r,f,h}));
+// cardio: name, tool, joint-hard, noisy, hard effort, easy effort
+const CA=[
+['Treadmill','tread',0,1,'Walk fast on an incline','walk slowly on the flat'],
+['Exercise bike','bike',0,0,'Pedal hard against firm resistance','pedal gently'],
+['Rowing machine','row',0,1,'Row strongly, pushing with your legs','row gently'],
+['Jump rope','rope',1,1,'Jump with small, soft hops','step side to side'],
+['Fast march with high knees','',0,0,'March quickly, pump your arms and set each foot down softly','march slowly'],
+['Step jacks','',0,0,'Step out side to side with your arms overhead','step side to side slowly'],
+['Shadow boxing','',0,0,'Punch the air quickly with both feet planted','sway gently'],
+['Standing knee to elbow','',0,0,'Bring each knee up to the opposite elbow at a quick rhythm','march slowly'],
+['Squat and reach','',0,0,'Do quick shallow squats, reaching overhead as you stand','sway side to side'],
+['Jumping jacks','',1,1,'Jump your feet out as your arms go up','step side to side slowly']
+].map(([n,t,j,q,a,b])=>({n,t,j,q,a,b}));
+// first body part is the main one and decides which filter shows the exercise; last is the explanation family
+const PARTS=['legs','glutes','chest','shoulders','arms','back','core'],BODY={};`Goblet squat|legs glutes core|squat
+Kettlebell goblet squat|legs glutes core|squat
+Band squat|legs glutes|squat
+Barbell front squat|legs glutes core|squat
+Step-up|legs glutes|lunge
+Sit-to-stand|legs glutes|squat
+Dumbbell reverse lunge|legs glutes core|lunge
+Bodyweight squat|legs glutes|squat
+Reverse lunge|legs glutes|lunge
+Wall sit|legs|wallsit
+Calf raise|legs|calf
+Dumbbell Romanian deadlift|glutes legs back|hinge
+Kettlebell deadlift|glutes legs back|hinge
+Kettlebell swing|glutes legs core|hinge
+Barbell deadlift|glutes legs back|hinge
+Band good morning|glutes legs back|hinge
+Standing hip hinge|glutes legs|hinge
+Glute bridge|glutes legs|bridge
+Single-leg glute bridge|glutes legs|bridge
+Side-lying leg raise|glutes|bridge
+Donkey kick|glutes core|bridge
+Dumbbell floor press|chest arms shoulders|bench
+Band chest press|chest arms shoulders|bench
+Incline push-up|chest arms core|push
+Wall push-up|chest arms|push
+Knee push-up|chest arms core|push
+Push-up|chest arms core|push
+Palm press hold|chest arms|palm
+Dumbbell shoulder press|shoulders arms|press
+Kettlebell overhead press|shoulders arms core|press
+Barbell overhead press|shoulders arms|press
+Arm circles|shoulders|circles
+Kneeling shoulder tap|shoulders core arms|brace
+Pike push-up|shoulders arms|press
+Dumbbell side raise|shoulders|press
+Band pull-apart|shoulders back|row
+Close-hand wall push-up|arms chest|close
+Close-hand knee push-up|arms chest|close
+Towel curl|arms|curl
+Dumbbell curl|arms|curl
+Dumbbell triceps extension|arms|curl
+Band curl|arms|curl
+Dumbbell row|back arms|row
+Kettlebell row|back arms|row
+Band row|back arms|row
+Barbell row|back arms|row
+Dead hang|back arms|hang
+Slow lowering pull-up|back arms|hang
+Pull-up|back arms|hang
+Superman lift|back glutes|prone
+Reverse snow angel|back shoulders|prone
+Lying Y raise|back shoulders|prone
+Dumbbell suitcase march|core arms|carry
+Band anti-twist press|core|brace
+Dead bug|core|brace
+Plank|core shoulders|brace
+Bird dog|core back glutes|brace
+Side plank|core|brace
+Lying heel tap|core|crunch
+Slow bicycle crunch|core|crunch`.split('\n').forEach(l=>{const[n,b,f]=l.split('|');BODY[n]={b:b.split(' '),f}});
+// Tool guide: what it is and looks like, what to use at home instead, buying or safety tip
+const GEAR={en:{
+db:['A short bar with a weight at each end, held in one hand. Usually used as a pair.','Two full water bottles of the same size.','Good first buy. Start with a weight you can lift 10 to 12 times with good form.'],
+kb:['A heavy ball with a flat bottom and a thick handle on top, held in one or two hands.','A sturdy bag with a strong handle, packed with books or bottles.','Buy one that feels manageable to lift with both hands. Put it down gently to stay quiet.'],
+band:['A stretchy strip or tube, sometimes with handles. It gets harder to pull the further you stretch it.','An old pair of tights can work for light pulling.','Good first buy if you need quiet: small, light and silent. Check for cracks before each use.'],
+bar:['A long metal bar held with both hands. Round weights slide onto each end.','Use dumbbells or a kettlebell for similar moves. There is no good homemade version.','Better for people with some experience. It needs space and can be loud on the floor.'],
+pull:['A strong bar fixed above your head, in a doorway or on a wall, that you hang from.','A bar at a park or playground. Do not hang from a door, pipe or shelf.','Check the weight limit and test that it is firmly fixed before you hang.'],
+chair:['A normal solid chair, or a low flat gym bench, that does not fold, roll or slide.','A firm sofa edge or a low solid step.','You probably have one already. Push it against a wall so that it cannot move.'],
+rope:['A rope or cable with a handle at each end. You swing it over your head and under your feet.','Make the same small jumps without a rope.','Jumping makes noise for people below, so the app leaves it out while quiet is on.'],
+tread:['A machine with a moving belt that you walk or run on indoors.','Walk outside, or walk on the spot.','Footsteps and the motor can be loud, so the app leaves it out while quiet is on.'],
+bike:['A bike that stays in one place. You pedal, and a dial or button makes it harder.','March on the spot at a steady pace.','Usually the quietest cardio machine, and easy on the knees when the seat is at the right height.'],
+row:['A long, low machine with a sliding seat. You push with your legs and pull a handle toward you.','Resistance band rows, followed by marching on the spot.','Many models are loud and take up a lot of floor, so the app leaves it out while quiet is on.']},
+th:{
+db:['แท่งสั้น ๆ ที่มีน้ำหนักอยู่ปลายทั้งสองข้าง ถือด้วยมือเดียว มักใช้เป็นคู่','ขวดน้ำเต็มสองขวดที่ขนาดเท่ากัน','เหมาะเป็นชิ้นแรกที่ซื้อ เริ่มจากน้ำหนักที่ยกได้ 10 ถึง 12 ครั้งโดยท่ายังถูกต้อง'],
+kb:['ลูกน้ำหนักทรงกลมก้นแบน มีหูจับหนาอยู่ด้านบน ถือด้วยมือเดียวหรือสองมือ','กระเป๋าแข็งแรงที่มีหูหิ้วแน่นหนา ใส่หนังสือหรือขวดน้ำ','เลือกน้ำหนักที่ยกสองมือได้สบาย และวางลงเบา ๆ เพื่อไม่ให้เสียงดัง'],
+band:['แถบหรือท่อยางที่ยืดได้ บางแบบมีที่จับ ยิ่งดึงยืดมากยิ่งหนัก','ถุงน่องเก่าใช้แทนได้สำหรับท่าดึงเบา ๆ','เหมาะเป็นชิ้นแรกถ้าต้องการความเงียบ เล็ก เบา และไม่มีเสียง ตรวจดูรอยแตกก่อนใช้ทุกครั้ง'],
+bar:['คานเหล็กยาวที่ถือด้วยสองมือ มีแผ่นน้ำหนักกลมใส่ที่ปลายทั้งสองข้าง','ใช้ดัมเบลหรือเคตเทิลเบลทำท่าคล้ายกันได้ ไม่มีของในบ้านที่ใช้แทนได้ดี','เหมาะกับคนที่มีประสบการณ์แล้ว ต้องใช้พื้นที่และอาจเสียงดังเมื่อวางบนพื้น'],
+pull:['บาร์แข็งแรงที่ติดไว้เหนือศีรษะ ตรงช่องประตูหรือบนผนัง ใช้สำหรับโหนตัว','บาร์ในสวนสาธารณะหรือสนามเด็กเล่น ห้ามโหนประตู ท่อ หรือชั้นวางของ','ดูน้ำหนักที่รับได้ และทดสอบว่าติดแน่นก่อนโหนทุกครั้ง'],
+chair:['เก้าอี้ธรรมดาที่แข็งแรง หรือม้านั่งออกกำลังกายแบบเตี้ย ที่ไม่พับ ไม่มีล้อ และไม่ลื่น','ขอบโซฟาที่แน่น หรือขั้นเตี้ย ๆ ที่มั่นคง','คุณน่าจะมีอยู่แล้ว วางให้ชิดกำแพงเพื่อไม่ให้ขยับ'],
+rope:['เชือกหรือสายที่มีด้ามจับสองข้าง แกว่งข้ามศีรษะแล้วลอดใต้เท้า','กระโดดเตี้ย ๆ แบบเดียวกันโดยไม่ใช้เชือก','การกระโดดส่งเสียงถึงคนชั้นล่าง แอปจึงไม่ใช้เมื่อเปิดโหมดเงียบ'],
+tread:['เครื่องที่มีสายพานเคลื่อนที่ ใช้เดินหรือวิ่งในบ้าน','เดินข้างนอก หรือเดินอยู่กับที่','เสียงฝีเท้าและมอเตอร์อาจดัง แอปจึงไม่ใช้เมื่อเปิดโหมดเงียบ'],
+bike:['จักรยานที่ตั้งอยู่กับที่ ปั่นแล้วปรับให้หนักขึ้นได้ด้วยปุ่มหรือลูกบิด','ย่ำเท้าอยู่กับที่ด้วยจังหวะสม่ำเสมอ','มักเป็นเครื่องคาร์ดิโอที่เงียบที่สุด และเบาต่อเข่าเมื่อปรับเบาะให้สูงพอดี'],
+row:['เครื่องยาวและเตี้ยที่มีเบาะเลื่อนได้ ใช้ขาถีบแล้วดึงด้ามจับเข้าหาตัว','ท่าดึงยางยืด แล้วต่อด้วยการย่ำเท้าอยู่กับที่','หลายรุ่นเสียงดังและใช้พื้นที่มาก แอปจึงไม่ใช้เมื่อเปิดโหมดเงียบ']}};
+const FAM={en:{
+wallsit:['A still hold against a wall. It builds endurance in your thighs without any jumping or noise.','Holding your breath, or resting your hands on your thighs.','Slide down less far, or hold for a shorter time.'],
+close:['A push-up with your hands close together, which moves most of the work to the backs of your arms.','Letting your elbows flare out to the sides, which takes the work away from your arms.','Stand closer to the wall, or do the push-up against a wall instead of the floor.'],
+palm:['A silent hold that works your chest by pressing your hands against each other. You decide how hard it is.','Holding your breath, or shrugging your shoulders.','Press more gently, or take a short break halfway.'],
+bench:['A pushing movement for your chest, with help from your shoulders and the backs of your arms.','Letting your elbows flare straight out, or your wrists bend back.','Use less resistance, or press one arm at a time.'],
+carry:['A slow march while holding weights. It teaches your middle to keep you upright, as when carrying shopping.','Leaning to one side, or swinging the weights.','Use lighter weights, or lift your feet only a little.'],
+circles:['A light movement that warms up your shoulders and builds endurance in them.','Shrugging toward your ears, or making big, fast swings.','Make the circles smaller, or lower your arms to rest whenever you need to.'],
+squat:['A basic sitting and standing movement. It trains the big muscles of your thighs, which helps with stairs, lifting and getting up.','Knees falling inward, or heels lifting off the floor.','Go only partway down, or hold a door frame or wall for balance.'],
+lunge:['A one-leg movement that builds strength and balance, because each leg has to do its own work.','Leaning far forward, or pushing off the back foot instead of using the front leg.','Hold a wall and take a smaller step or use a lower surface.'],
+calf:['A small movement for the back of your lower legs, useful for walking and balance.','Bouncing quickly instead of pausing at the top.','Keep more weight on your hands against the wall.'],
+hinge:['A bend at the hips with a flat back. It trains the back of your body and teaches you to lift things safely.','Rounding your back, or turning it into a squat by bending the knees too much.','Use less or no weight, and stop as soon as you feel the back of your thighs stretch.'],
+bridge:['A focused movement for your buttocks and hips that puts little stress on your knees.','Arching your lower back or swinging the leg to go higher.','Make the movement smaller and rest whenever your form slips.'],
+push:['A pushing movement for your chest, with help from your shoulders and the backs of your arms.','Letting your hips sag, or your elbows flare straight out to the sides.','Raise your hands onto a higher surface or a wall, or use less resistance.'],
+press:['A movement for your shoulders, which you use whenever you reach or lift something overhead.','Shrugging toward your ears, or arching your lower back.','Use a lighter weight, or work in a smaller range that does not pinch.'],
+curl:['A focused movement for your upper arms. It adds strength for carrying and pulling or pushing.','Swinging your body, or letting your elbows drift.','Use less resistance and lower more slowly.'],
+row:['A pulling movement for your upper back. It balances all the pushing and sitting you do in a day.','Yanking with your arms, or rounding your back.','Use less resistance, and rest your free hand on something steady if you are bending over.'],
+hang:['A bar exercise for your back, arms and grip. Even short hangs build toward a full pull-up.','Swinging, or dropping quickly at the end.','Keep your toes lightly on a chair to take some of your weight.'],
+prone:['A gentle floor movement for your back and the muscles that hold your shoulders in place.','Throwing your head back, or lifting too high.','Lift only your arms or only your chest, just off the floor.'],
+brace:['A steady hold or slow movement that teaches your middle to stay still while the rest of you works.','Holding your breath, or letting your lower back sag or your body twist.','Shorten the hold, put your knees down, or move one limb at a time.'],
+crunch:['A slow floor movement for your stomach muscles. Slow and small works better than fast and big.','Pulling on your neck, or rushing.','Keep your head down and just move your legs or reach your hands.'],
+cardio:['It raises your heart rate and burns energy, which supports weight loss along with how you eat.','Starting too fast, so you have to stop early.','Slow down or make each movement smaller. You should recover during the easy part.']},
+th:{
+wallsit:['ท่าค้างพิงกำแพง ฝึกความทนทานของต้นขาโดยไม่ต้องกระโดดและไม่มีเสียงดัง','กลั้นหายใจ หรือใช้มือยันต้นขา','เลื่อนตัวลงให้น้อยลง หรือค้างให้สั้นลง'],
+close:['ท่าดันที่วางมือชิดกัน ทำให้หลังแขนออกแรงเป็นหลัก','กางข้อศอกออกด้านข้าง ทำให้แขนออกแรงน้อยลง','ยืนใกล้กำแพงมากขึ้น หรือดันกำแพงแทนการทำบนพื้น'],
+palm:['ท่าค้างแบบไร้เสียงที่ฝึกหน้าอกด้วยการดันฝ่ามือเข้าหากัน เลือกออกแรงมากน้อยได้เอง','กลั้นหายใจ หรือยักไหล่','ออกแรงดันให้เบาลง หรือพักสั้น ๆ ระหว่างทาง'],
+bench:['ท่าดันสำหรับหน้าอก โดยมีไหล่และหลังแขนช่วย','กางข้อศอกออกตรง ๆ หรือข้อมือหักไปด้านหลัง','ลดแรงต้าน หรือดันทีละข้าง'],
+carry:['ท่าย่ำเท้าช้า ๆ ขณะถือน้ำหนัก ฝึกลำตัวให้ตั้งตรงเหมือนตอนหิ้วของ','เอนตัวไปข้างหนึ่ง หรือแกว่งน้ำหนัก','ใช้น้ำหนักเบาลง หรือยกเท้าแค่เล็กน้อย'],
+circles:['ท่าเบา ๆ ที่ช่วยอบอุ่นไหล่และเพิ่มความทนทาน','ยักไหล่ขึ้นหาหู หรือเหวี่ยงแขนกว้างและเร็ว','หมุนวงให้เล็กลง หรือลดแขนลงพักเมื่อต้องการ'],
+squat:['ท่าย่อและยืนพื้นฐาน ฝึกกล้ามเนื้อต้นขามัดใหญ่ ช่วยเรื่องขึ้นบันได ยกของ และลุกนั่ง','เข่าหุบเข้าด้านใน หรือส้นเท้าลอยจากพื้น','ย่อลงแค่บางส่วน หรือจับวงกบประตูหรือกำแพงเพื่อทรงตัว'],
+lunge:['ท่าที่ใช้ขาทีละข้าง ช่วยเพิ่มความแข็งแรงและการทรงตัว เพราะขาแต่ละข้างต้องออกแรงเอง','เอนตัวไปข้างหน้ามากเกินไป หรือใช้เท้าหลังถีบแทนการใช้ขาหน้า','จับกำแพง ก้าวให้สั้นลง หรือใช้ที่เหยียบที่เตี้ยลง'],
+calf:['ท่าเล็ก ๆ สำหรับน่อง ช่วยเรื่องการเดินและการทรงตัว','เด้งขึ้นลงเร็ว ๆ โดยไม่ค้างตอนบน','ใช้มือพิงกำแพงช่วยรับน้ำหนักมากขึ้น'],
+hinge:['ท่าพับที่สะโพกโดยให้หลังตรง ฝึกกล้ามเนื้อด้านหลังลำตัวและช่วยให้ยกของได้ปลอดภัย','หลังงอ หรืองอเข่ามากจนกลายเป็นท่าสควอต','ลดน้ำหนักหรือทำมือเปล่า และหยุดเมื่อเริ่มตึงหลังต้นขา'],
+bridge:['ท่าที่เน้นก้นและสะโพก โดยลงแรงที่เข่าน้อย','แอ่นหลังส่วนล่าง หรือเหวี่ยงขาเพื่อให้สูงขึ้น','ขยับให้น้อยลง และพักเมื่อเริ่มทำท่าไม่ถูก'],
+push:['ท่าดันสำหรับหน้าอก โดยมีไหล่และหลังแขนช่วย','สะโพกตก หรือกางข้อศอกออกตรง ๆ','วางมือบนที่สูงขึ้นหรือกำแพง หรือลดแรงต้าน'],
+press:['ท่าสำหรับไหล่ ซึ่งใช้ทุกครั้งที่เอื้อมหรือยกของเหนือศีรษะ','ยักไหล่ขึ้นหาหู หรือแอ่นหลังส่วนล่าง','ใช้น้ำหนักเบาลง หรือขยับในช่วงที่ไม่เจ็บ'],
+curl:['ท่าที่เน้นต้นแขน เพิ่มแรงสำหรับหิ้ว ดึง และดันของ','เหวี่ยงตัว หรือปล่อยให้ข้อศอกขยับไปมา','ลดแรงต้านและลดแขนลงให้ช้าขึ้น'],
+row:['ท่าดึงสำหรับหลังช่วงบน ช่วยสมดุลกับการดันและการนั่งนาน ๆ ในแต่ละวัน','กระชากด้วยแขน หรือหลังงอ','ลดแรงต้าน และถ้าก้มตัวให้วางมือข้างที่ว่างบนสิ่งที่มั่นคง'],
+hang:['ท่าบนบาร์สำหรับหลัง แขน และแรงบีบมือ แม้โหนสั้น ๆ ก็ช่วยให้ดึงข้อได้ในอนาคต','แกว่งตัว หรือปล่อยตัวลงเร็วตอนจบ','ใช้ปลายเท้าแตะเก้าอี้เบา ๆ เพื่อช่วยรับน้ำหนัก'],
+prone:['ท่านอนคว่ำเบา ๆ สำหรับหลังและกล้ามเนื้อที่ช่วยพยุงไหล่','เงยหน้าแรง หรือยกตัวสูงเกินไป','ยกเฉพาะแขนหรือเฉพาะอกให้พ้นพื้นเล็กน้อย'],
+brace:['ท่าค้างหรือเคลื่อนไหวช้า ๆ ที่ฝึกให้ลำตัวนิ่งขณะที่ส่วนอื่นขยับ','กลั้นหายใจ หลังส่วนล่างแอ่น หรือบิดตัว','ค้างให้สั้นลง วางเข่าลง หรือขยับทีละข้าง'],
+crunch:['ท่านอนช้า ๆ สำหรับหน้าท้อง ทำช้าและเล็กได้ผลดีกว่าทำเร็วและกว้าง','ใช้มือดึงคอ หรือทำเร็วเกินไป','วางศีรษะไว้บนพื้น แล้วขยับเฉพาะขาหรือเอื้อมมือ'],
+cardio:['ช่วยเพิ่มอัตราการเต้นของหัวใจและใช้พลังงาน ซึ่งช่วยลดน้ำหนักควบคู่กับการกิน','เริ่มเร็วเกินไปจนต้องหยุดก่อน','ทำช้าลงหรือขยับให้น้อยลง ควรหายเหนื่อยได้ในช่วงเบา']}};
+const WALK={n:'Brisk walk',t:''},INDOOR=[{n:'Walk on the spot',t:''},{n:'Side steps with arm reaches',t:''}];
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-'),ALL={};[...EX,...CA,WALK,...INDOOR].forEach(x=>ALL[slug(x.n)]=x);
+const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const WEEK={2:{0:'S',3:'S'},3:{0:'S',2:'C',4:'S'},4:{0:'S',1:'C',3:'S',4:'C'},5:{0:'S',1:'C',2:'S',4:'C',5:'S'},6:{0:'S',1:'C',2:'S',3:'C',4:'S',5:'C'}};
+let S={tools:[],focus:[],level:1,mins:30,freq:3,easy:0,quiet:1,adj:0,swap:{},look:0,open:1,lang:(navigator.language||'').startsWith('th')?'th':'en'},day=(new Date().getDay()+6)%7;
+const MAXADJ=4,MINADJ=-3,adjOk=a=>Number.isInteger(a)?Math.max(MINADJ,Math.min(MAXADJ,a)):0;
+const use=o=>{if(!o||typeof o!=='object')return;
+ if(Array.isArray(o.tools))S.tools=o.tools.filter(t=>TOOLS[t]);
+ if(Array.isArray(o.focus))S.focus=PARTS.filter(x=>o.focus.includes(x));
+ if([1,2,3].includes(o.level))S.level=o.level;
+ if([15,20,30,45].includes(o.mins))S.mins=o.mins;
+ if(WEEK[o.freq])S.freq=+o.freq;
+ if(['en','th'].includes(o.lang))S.lang=o.lang;if([0,1,2].includes(o.look))S.look=o.look;S.open=o.open===1?1:0; // someone with saved filters starts with them folded
+
+ S.adj=adjOk(o.adj);S.easy=o.easy?1:0;S.quiet=o.quiet===0?0:1;
+ if(o.swap&&typeof o.swap==='object')for(const k in o.swap)if(Number.isInteger(o.swap[k])&&o.swap[k]>=0)S.swap[k]=o.swap[k]};
+const TH={
+"Arm circles":["หมุนแขน","กางแขนออกด้านข้าง หมุนเป็นวงเล็ก ๆ อย่างควบคุม หมุนไปข้างหน้าครึ่งเวลา แล้วหมุนกลับหลัง"],
+"Kneeling shoulder tap":["คุกเข่าแตะไหล่","คุกเข่าวางมือบนพื้น ยกมือข้างหนึ่งแตะไหล่ฝั่งตรงข้ามโดยไม่โยกตัว"],
+"Pike push-up":["วิดพื้นยกสะโพก","ยกสะโพกสูงเป็นรูปตัววีคว่ำ งอข้อศอกลดศีรษะลงใกล้พื้น แล้วดันกลับ"],
+"Dumbbell side raise":["ยกดัมเบลด้านข้าง","ถือดัมเบลเบา ๆ ข้างลำตัว ยกแขนออกด้านข้างถึงระดับไหล่ แล้วลดลงช้า ๆ"],
+"Band pull-apart":["ดึงยางยืดแยกออก","ถือยางยืดไว้ด้านหน้าที่ระดับอก ดึงมือทั้งสองแยกออกจากกัน แล้วกลับช้า ๆ"],
+"Close-hand wall push-up":["ดันกำแพงมือชิด","วางมือชิดกันบนกำแพง งอข้อศอกให้ใกล้ลำตัว แล้วดันตัวออก"],
+"Close-hand knee push-up":["วิดพื้นวางเข่ามือชิด","วางเข่าบนพื้น วางมือใต้อก ลดตัวลงโดยให้ข้อศอกใกล้ลำตัว แล้วดันขึ้น"],
+"Towel curl":["ดึงผ้าขนหนูต้านขา","นั่งแล้วคล้องผ้าขนหนูใต้เท้าข้างหนึ่ง ใช้สองมือดึงขึ้นโดยให้ขาต้านเบา ๆ"],
+"Dumbbell curl":["งอแขนยกดัมเบล","ข้อศอกชิดลำตัว หงายฝ่ามือไปข้างหน้า งอข้อศอกยกดัมเบลขึ้น แล้วลดลงช้า ๆ"],
+"Dumbbell triceps extension":["เหยียดแขนหลังศีรษะด้วยดัมเบล","ใช้สองมือถือดัมเบลหนึ่งอันเหนือศีรษะ งอข้อศอกลดลงด้านหลังศีรษะ แล้วเหยียดแขนขึ้น"],
+"Band curl":["งอแขนกับยางยืด","ยืนเหยียบยางยืด ข้อศอกชิดลำตัว งอแขนดึงมือขึ้น แล้วลดลงช้า ๆ"],
+"Calf raise":["เขย่งปลายเท้า","จับกำแพงเพื่อทรงตัว เขย่งขึ้นบนปลายเท้า ค้างสั้น ๆ แล้วลดส้นเท้าลงช้า ๆ"],
+"Side-lying leg raise":["นอนตะแคงยกขา","นอนตะแคง ขาเหยียดตรง ยกขาข้างบนขึ้น ค้างสั้น ๆ แล้วลดลงช้า ๆ"],
+"Donkey kick":["คุกเข่ายกขาไปด้านหลัง","คุกเข่าวางมือบนพื้น งอเข่าข้างหนึ่งไว้แล้วดันฝ่าเท้าขึ้นหาเพดาน"],
+"Lying heel tap":["นอนแตะส้นเท้า","นอนหงาย ชันเข่า ยกไหล่ขึ้นเล็กน้อย แล้วเอื้อมมือข้างหนึ่งไปหาส้นเท้า"],
+"Slow bicycle crunch":["ปั่นจักรยานอากาศช้า ๆ","นอนหงาย ดึงเข่าข้างหนึ่งเข้ามาแล้วบิดไหล่ฝั่งตรงข้ามเข้าหา ทำช้า ๆ"],
+"Lying Y raise":["นอนคว่ำยกแขนรูปตัววาย","นอนคว่ำ เหยียดแขนเฉียงขึ้นเป็นรูปตัววาย ยกแขนโดยชี้นิ้วโป้งขึ้น ค้างสั้น ๆ แล้วลดลง"],
+"Palm press hold":["ประกบฝ่ามือดันค้าง","ประกบฝ่ามือไว้หน้าอก กางข้อศอกออก ออกแรงดันค้างไว้และหายใจต่อเนื่อง"],
+'Goblet squat':['สควอตถือดัมเบล','ถือดัมเบลหนึ่งอันชิดอก ย่อตัวไปด้านหลังแล้วลงต่ำ จากนั้นยืนตรง'],
+'Kettlebell goblet squat':['สควอตถือเคตเทิลเบล','ถือเคตเทิลเบลชิดอก ย่อตัวไปด้านหลังแล้วลงต่ำ จากนั้นยืนตรง'],
+'Band squat':['สควอตกับยางยืด','ยืนเหยียบยางยืด จับปลายยางไว้ที่ระดับไหล่ ย่อตัวลงแล้วยืนขึ้น'],
+'Barbell front squat':['ฟรอนต์สควอตด้วยบาร์เบล','วางบาร์น้ำหนักเบาไว้บนไหล่ด้านหน้า ย่อตัวลงโดยยกอกไว้'],
+'Step-up':['ก้าวขึ้นลงเก้าอี้','ใช้ที่เหยียบเตี้ยและมั่นคง เหยียบให้เต็มเท้าแล้วก้าวขึ้น จากนั้นลงช้า ๆ'],
+'Sit-to-stand':['ลุกนั่งเก้าอี้','ลุกขึ้นจากเก้าอี้โดยไม่ใช้มือช่วย แล้วนั่งลงช้า ๆ'],
+'Dumbbell reverse lunge':['ก้าวถอยหลังย่อเข่าถือดัมเบล','ถือดัมเบลข้างลำตัว ก้าวถอยหลัง ย่อเข่าหลังลง แล้วดันตัวขึ้นด้วยส้นเท้าหน้า'],
+'Bodyweight squat':['สควอตมือเปล่า','ยืนแยกเท้ากว้างเท่าไหล่ ย่อตัวเหมือนจะนั่งเก้าอี้ แล้วยืนขึ้น'],
+'Reverse lunge':['ก้าวถอยหลังย่อเข่า','ก้าวถอยหลัง ย่อเข่าหลังลงใกล้พื้น แล้วกลับมายืนตรง'],
+'Wall sit':['นั่งพิงกำแพง','พิงหลังกับกำแพงแล้วเลื่อนตัวลงเท่าที่ยังสบาย จากนั้นค้างไว้'],
+'Dumbbell Romanian deadlift':['โรมาเนียนเดดลิฟต์ดัมเบล','งอเข่าเล็กน้อย หลังตรง ดันสะโพกไปด้านหลังจนรู้สึกตึงหลังต้นขา แล้วยืนขึ้น'],
+'Kettlebell deadlift':['เดดลิฟต์เคตเทิลเบล','วางเคตเทิลเบลไว้ระหว่างเท้า ดันสะโพกไปด้านหลัง หลังตรง แล้วออกแรงดันพื้นเพื่อยืนขึ้น'],
+'Kettlebell swing':['เหวี่ยงเคตเทิลเบล','ดันสะโพกไปข้างหน้าอย่างเร็วให้เคตเทิลเบลลอยถึงระดับอก แขนแค่ช่วยประคอง'],
+'Barbell deadlift':['เดดลิฟต์บาร์เบล','ให้บาร์อยู่เหนือกลางเท้า หลังตรง ยืนขึ้นโดยให้บาร์อยู่ใกล้ขาตลอด'],
+'Band good morning':['พับสะโพกกับยางยืด','เหยียบยางยืดและคล้องอีกด้านไว้หลังไหล่ พับสะโพกโดยให้หลังตรง แล้วยืนขึ้น'],
+'Glute bridge':['นอนยกสะโพก','นอนหงาย ชันเข่า ยกสะโพกขึ้น เกร็งก้น แล้วลดลงช้า ๆ'],
+'Single-leg glute bridge':['นอนยกสะโพกขาเดียว','ยกสะโพกโดยวางเท้าข้างหนึ่งบนพื้น ส่วนขาอีกข้างเหยียดตรง'],
+'Standing hip hinge':['ยืนพับสะโพก','มือเท้าเอว ดันสะโพกไปด้านหลังโดยให้หลังตรง แล้วยืนขึ้นและเกร็งก้น'],
+'Dumbbell floor press':['นอนดันดัมเบลบนพื้น','นอนหงาย ชันเข่า ดันดัมเบลขึ้น แล้วลดลงจนข้อศอกแตะพื้นเบา ๆ'],
+'Dumbbell shoulder press':['ดันดัมเบลเหนือศีรษะ','ดันจากระดับไหล่ขึ้นเหนือศีรษะ โดยไม่แอ่นหลัง'],
+'Kettlebell overhead press':['ดันเคตเทิลเบลเหนือศีรษะ','เกร็งหน้าท้อง แล้วดันเคตเทิลเบลจากไหล่ขึ้นเหนือศีรษะ'],
+'Band chest press':['ดันอกกับยางยืด','คล้องยางยืดไว้หลังช่วงบน ดันมือทั้งสองไปข้างหน้า แล้วดึงกลับช้า ๆ'],
+'Barbell overhead press':['ดันบาร์เบลเหนือศีรษะ','ดันบาร์น้ำหนักเบาจากไหล่ขึ้นเหนือศีรษะ โดยไม่แอ่นหลัง'],
+'Incline push-up':['วิดพื้นมือวางบนเก้าอี้','วางมือบนเก้าอี้หรือม้านั่งที่ชิดกำแพง ลดอกลงแล้วดันตัวขึ้น'],
+'Wall push-up':['ดันกำแพง','วางมือบนกำแพง ลำตัวตรง งอข้อศอกแล้วดันตัวออก'],
+'Knee push-up':['วิดพื้นวางเข่า','วางเข่าบนพื้นนุ่ม ลำตัวตรงตั้งแต่เข่าถึงไหล่ ลดอกลงแล้วดันขึ้น'],
+'Push-up':['วิดพื้น','ลำตัวเป็นเส้นตรง ลดอกลงใกล้พื้น แล้วดันขึ้น'],
+'Dumbbell row':['ก้มดึงดัมเบล','พับสะโพกโน้มตัวไปข้างหน้า มือข้างที่ว่างวางบนต้นขา ดึงดัมเบลเข้าหาสะโพก'],
+'Kettlebell row':['ก้มดึงเคตเทิลเบล','พับสะโพกโน้มตัวไปข้างหน้า มือข้างที่ว่างวางบนต้นขา ดึงเคตเทิลเบลเข้าหาสะโพก'],
+'Band row':['นั่งดึงยางยืด','นั่งเหยียดขา คล้องยางยืดไว้ที่เท้า ดึงมือเข้าหาซี่โครงแล้วบีบสะบัก'],
+'Barbell row':['ก้มดึงบาร์เบล','พับสะโพกโน้มตัวไปข้างหน้า หลังตรง ดึงบาร์เข้าหาซี่โครงล่าง'],
+'Dead hang':['โหนบาร์ค้าง','โหนบาร์โดยดึงไหล่ลงเล็กน้อย แล้วค้างไว้'],
+'Slow lowering pull-up':['ดึงข้อเฉพาะช่วงลง','ก้าวขึ้นไปอยู่ในท่าบนสุด แล้วค่อย ๆ ลดตัวลง 3 ถึง 4 วินาที'],
+'Pull-up':['ดึงข้อ','เริ่มจากท่าโหน ดึงอกเข้าหาบาร์ แล้วลดตัวลงอย่างควบคุม'],
+'Superman lift':['ท่าซูเปอร์แมน','นอนคว่ำ ยกแขนและอกขึ้นเล็กน้อย ค้างสั้น ๆ แล้วลดลง'],
+'Reverse snow angel':['นอนคว่ำกวาดแขน','นอนคว่ำ ยกแขนพ้นพื้นเล็กน้อย กวาดแขนจากเหนือศีรษะลงมาถึงสะโพก'],
+'Dumbbell suitcase march':['ย่ำเท้าถือดัมเบล','ถือดัมเบลมือละอัน ย่ำเท้าช้า ๆ อยู่กับที่ โดยยืดตัวตรง'],
+'Band anti-twist press':['ดันยางยืดต้านการบิดตัว','ยึดยางยืดไว้ด้านข้างที่ระดับอก ดันมือตรงไปข้างหน้าโดยไม่บิดตัว'],
+'Dead bug':['ท่าเดดบั๊ก','นอนหงาย ลดแขนและขาข้างตรงข้ามกันลง โดยให้หลังส่วนล่างแนบพื้น'],
+'Plank':['แพลงก์','วางท่อนแขนและปลายเท้าบนพื้น หรือวางเข่าถ้าจำเป็น ลำตัวตรงและหายใจต่อเนื่อง'],
+'Bird dog':['ท่าเบิร์ดด็อก','คุกเข่าวางมือบนพื้น เหยียดแขนและขาข้างตรงข้ามกัน ค้างสั้น ๆ แล้วสลับข้าง'],
+'Side plank':['แพลงก์ด้านข้าง','ตะแคงตัว วางท่อนแขนข้างหนึ่งบนพื้น ยกสะโพกให้ลำตัวตรงแล้วค้างไว้'],
+'Treadmill':['ลู่วิ่ง','เดินเร็วบนทางชัน','เดินช้าบนทางราบ'],
+'Exercise bike':['จักรยานออกกำลังกาย','ปั่นแรงโดยใช้แรงต้านสูง','ปั่นเบา ๆ'],
+'Rowing machine':['เครื่องกรรเชียงบก','กรรเชียงแรง ๆ โดยใช้ขาถีบ','กรรเชียงเบา ๆ'],
+'Jump rope':['กระโดดเชือก','กระโดดเตี้ย ๆ ลงเท้าเบา ๆ','ก้าวซ้ายขวา'],
+'Fast march with high knees':['ย่ำเท้าเร็วยกเข่าสูง','ย่ำเท้าเร็ว แกว่งแขน และวางเท้าเบา ๆ','ย่ำเท้าช้า ๆ'],
+'Step jacks':['ก้าวแยกขายกแขน','ก้าวออกด้านข้างสลับซ้ายขวาพร้อมยกแขนเหนือศีรษะ','ก้าวซ้ายขวาช้า ๆ'],
+'Shadow boxing':['ชกลม','ชกลมเร็ว ๆ โดยวางเท้าทั้งสองอยู่กับที่','โยกตัวเบา ๆ'],
+'Standing knee to elbow':['ยืนยกเข่าแตะศอก','ยกเข่าหาข้อศอกข้างตรงข้ามด้วยจังหวะเร็ว','ย่ำเท้าช้า ๆ'],
+'Squat and reach':['ย่อตัวแล้วเหยียดแขน','ย่อตัวตื้น ๆ เร็ว ๆ และเหยียดแขนเหนือศีรษะเมื่อยืนขึ้น','โยกตัวซ้ายขวา'],
+'Jumping jacks':['กระโดดตบ','กระโดดแยกเท้าพร้อมยกแขนขึ้น','ก้าวซ้ายขวาช้า ๆ'],
+'Brisk walk':['เดินเร็ว'],'Walk on the spot':['เดินอยู่กับที่'],'Side steps with arm reaches':['ก้าวซ้ายขวาพร้อมเหยียดแขน']
+};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+const L={
+en:{...EN,a_now:u=>`Weight now in ${u}`,bgs:['General','Asian background'],a_bad:'Check your height. It should be between 120 and 230 cm (about 4 ft to 7 ft 6 in).',a_badAge:'Enter your age in years, for example 35.',
+ a_range:'Healthy range for your height',a_first:'Good first goal',a_time:'Time at a safe pace',a_waist:'Waist to aim for',weeks:(a,b)=>a===b?`${a} ${a===1?'week':'weeks'}`:`${a} to ${b} weeks`,under:w=>`under ${w}`,cmu:'cm',inu:'in',
+ a_kid:'This tool is only for adults. Children and teenagers are still growing, so a doctor should help set any weight goal.',
+ a_low:'Your weight is below the healthy range for your height, so losing weight is not a good idea. Please talk to a doctor. Strength workouts and eating enough matter more now.',
+ a_in_:'You are already in the healthy range, so you do not need to lose weight. A good aim is to stay about where you are and get stronger.',
+ a_high:(x,far)=>far?`Your first goal is about 5% less than now. Even that much can improve your health. When you reach it, come back for the next one.`:'This goal is the top of the healthy range for your height. You do not need to go lower.',
+ a_old:'Over 65, being a little above this range can be fine, and losing muscle is a risk. Ask your doctor before trying to lose weight.',
+ a_note:'This is a guide, not a diagnosis. It uses body mass index, which cannot tell muscle from fat. Do not use it if you are pregnant, and ask a doctor if you have a health condition or have had an eating disorder.',
+ a_use:w=>`Use ${w} as my goal`,g_low:(a,b)=>`This goal is below the healthy range for your height (${a} to ${b}). Please choose a higher one or talk to a doctor.`,
+ g_title:'Tool guide',g_intro:'You do not need any of these. If you want to buy one thing, a resistance band or a pair of dumbbells adds the most exercises.',g_is:'What it is',g_home:'At home instead',g_tip:'Good to know',g_have:'I have this',g_not:'Remove from my tools',g_pic:'See pictures',
+ parts:{"legs": "Legs", "glutes": "Glutes and hips", "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "back": "Back", "core": "Belly and core"},heart:'Heart and lungs',focusOn:x=>`Focus: ${x}`,howTo:'How to do it',copyName:'Copy name',copyEn:'Copy English name',copiedN:n=>`Copied: ${n}`,backPlan:'Back',video:'Find videos on YouTube',x_what:'What it is',x_how:'How to do it',x_wrong:'Common mistake',x_easy:'Make it easier',x_parts:'Works',x_need:'You need',x_amount:'At your level',x_stop:'Stop if you feel sharp pain. A little muscle effort is fine, joint pain is not.',
+ start:'Start workout',resume:'Resume workout',stop:'Stop',back:'Back',skip:'Skip',pause:'Pause',go:'Continue',done:'Done',finishB:'Finish',restN:'Rest',ready:'Get ready',swapSide:'Switch sides',nextUp:x=>`Next: ${x}`,round:(a,b)=>`Round ${a} of ${b}`,step:(a,b)=>`Step ${a} of ${b}`,sideN:n=>`side ${n}`,over:'Workout finished',overHow:'Everything you completed is ticked off.',overSkip:'What you completed is ticked off. Skipped exercises are not.',hard:'Hard',easyGo:'Easy',
+ rateQ:'How was it?',rates:{easy:'Too easy',ok:'Just right',hard:'Too hard'},rated:{easy:'Your next workouts will be a little harder.',ok:'Your next workouts stay at this effort.',hard:'Your next workouts will be a little easier.'},top:'You have reached the top of this level. Try the next level in Filters.',floor:'This is already the gentlest version of this level. Try a lower level or fewer minutes in Filters.',
+ swapOut:x=>`To fit your time, left out: ${x}.`,swapIn:x=>`There is now time for: ${x}.`,swapR:n=>`To fit your time, this workout is now ${n} rounds.`,
+ bBad:'That does not look like a full backup. Copy the whole text and paste it again.',bDone:(a,b)=>`Restored ${a} ${a===1?'weight':'weights'} and ${b} ${b===1?'week':'weeks'} of ticks.`,
+ filters:'Filters',weekPrev:'Previous week',weekNext:'Next week',doneDay:'All done for this day. Well done.',cleared:'Ticks removed.',
+ wlab:u=>`Weight in ${u}`,glab:u=>`Goal in ${u} (optional)`,unit:'Unit',bad:(a,b,u)=>`Enter a weight between ${a} and ${b} ${u}, for example ${u==='kg'?'70.5':'155.5'}.`,badDate:'Choose today or an earlier day.',saved:(d,w)=>`Saved ${w} for ${d}.`,del:'Delete',edit:'Edit',deleted:d=>`Deleted ${d}.`,goalSaved:'Goal saved.',goalOff:'Goal removed.',
+ latest:'Latest',avg:'7-day average',since:'Change since start',toGoal:'To goal',atGoal:'Reached',goal:'Goal',noW:'No weights yet. Save your first one above.',oneW:'Save a weight on one more day to see your trend here.',chart:(n,a,b)=>`Line chart of ${n} weights, from ${a} to ${b}. Use the left and right arrow keys to read each day.`,
+ periods:{4:'4 weeks',12:'12 weeks',0:'All time'},r_empty:'Nothing to report yet. Tick off an exercise or save your weight, and it will show up here.',
+ rsum:(a,b,n)=>`You finished ${a} of ${b} planned workouts in ${n===1?'this week':`these ${n} weeks`}, counting the current week.`,rw:(x,w)=>x===0?' Your weight stayed the same.':` Your weight went ${x<0?'down':'up'} ${w}.`,
+ r_done:'Workouts finished',r_min:'Minutes finished',r_days:'Active days',r_wt:'Weight change',r_full:'Full weeks',wk:(a,b)=>`${a} of ${b} workouts`,av:w=>`average ${w}`,minsEach:n=>`${n} minutes`,perWeek:n=>`${n} workouts a week`,thisWeek:'This week',to:'to',prog:(a,b,c,d)=>`${a} of ${b} workouts done, ${c} of ${d} items ticked`,all:'Tick all',none_:'Untick all',frozen:'You have ticks on this day, so it keeps the filters you used then.',redo:'Untick all and use current filters',empty:'Tick something off and that week will be listed here.',walk:'Brisk walk',
+ tools:TOOLS,lv:LV,days:D,short:D.map(x=>x.slice(0,3)),S:'Strength',C:'Cardio',R:'Rest',none:'No tools',looks:['Light','Dark'],quiet:'Indoors and quiet',easy:'No jumping or lunges',
+ min:n=>`${n} ${n===1?'minute':'minutes'}`,sec:'seconds',times:'times',side:'each side',rounds:n=>`× ${n} rounds`,swap:'Swap',today:'today',dayGroup:'Day of the week',outLabel:'Weekly plan as text',
+ warm:['Warm up','March on the spot, circle your arms and do a few slow, shallow squats.'],
+ finish:['Easy cardio to finish','Walk or march at a pace where you can still talk.','March softly on the spot at a pace where you can still talk.'],
+ cool:['Cool down','Walk slowly, then gently stretch your legs, chest and back.','Walk slowly on the spot, then gently stretch your legs, chest and back.'],
+ steady:q=>`${q?'Land softly. ':''}Keep one steady pace. You should be able to talk, but not sing.`,
+ burst:(a,b)=>`${a} s hard, ${b} s easy`,burstHow:(x,a,b)=>`${x[0]} for ${a} seconds, then ${x[1]} for ${b} seconds. That is one time.`,
+ introS:(a,b)=>`Do the exercises in order, resting ${a} seconds after each. Going through the list once is a round. Do ${b} rounds.`,introL:'One long, steady effort today.',introC:'Short hard bursts with easy recovery between them.',
+ title:(a,m)=>`${a}, ${m} minutes`,rest:'rest day',
+ restWalk:(m,q)=>q?`Rest from training, and do ${m} minutes of brisk walking, outside or softly on the spot indoors. Split it up if that is easier.`:`Rest from training, and take a brisk ${m}-minute walk. Split it into shorter walks if that is easier.`,restFree:'Rest from training. An easy walk is fine if you feel like it.',
+ total:(f,m,v)=>`<b>Your week:</b> ${f} workouts make ${m} minutes. `+(v?`Health guidelines suggest at least 150 minutes of activity a week, so walk ${v} minutes on each rest day to get there.`:'That meets the 150 minutes of activity a week that health guidelines suggest.'),
+ noisy:x=>`Too noisy, so left out while quiet is on: ${x.toLowerCase()}.`,plan:'Weekly workout plan',copied:'Copied.',manual:'Select the text below and copy it.'},
+th:{a_open:'ช่วยเลือกเป้าหมายให้ฉัน',a_intro:'กรอกข้อมูลเพื่อดูช่วงน้ำหนักที่เหมาะกับส่วนสูงและเป้าหมายแรก สำหรับผู้ใหญ่เท่านั้น',a_cm:'ส่วนสูง (ซม.)',a_ft:'ส่วนสูง (ฟุต)',a_in:'นิ้ว',a_age:'อายุ (ปี)',a_bg:'ใช้เกณฑ์แบบไหน',a_why:'คนเชื้อสายเอเชียจำนวนมากเริ่มมีความเสี่ยงต่อสุขภาพที่น้ำหนักต่ำกว่า องค์การอนามัยโลกจึงแนะนำช่วงที่ต่ำกว่า',a_go:'ดูช่วงน้ำหนักของฉัน',a_now:u=>`น้ำหนักตอนนี้ (${u})`,bgs:['ทั่วไป','เชื้อสายเอเชีย'],a_bad:'ตรวจสอบส่วนสูงอีกครั้ง ควรอยู่ระหว่าง 120 ถึง 230 ซม. (ประมาณ 4 ฟุต ถึง 7 ฟุต 6 นิ้ว)',a_badAge:'ใส่อายุเป็นปี เช่น 35',
+ a_range:'ช่วงที่เหมาะกับส่วนสูง',a_first:'เป้าหมายแรกที่ดี',a_time:'เวลาโดยประมาณ',a_waist:'รอบเอวที่ควรมี',weeks:(a,b)=>a===b?`${a} สัปดาห์`:`${a} ถึง ${b} สัปดาห์`,under:w=>`ไม่ถึง ${w}`,cmu:'ซม.',inu:'นิ้ว',
+ a_kid:'เครื่องมือนี้สำหรับผู้ใหญ่เท่านั้น เด็กและวัยรุ่นยังเติบโตอยู่ จึงควรให้แพทย์ช่วยตั้งเป้าหมายน้ำหนัก',
+ a_low:'น้ำหนักของคุณต่ำกว่าช่วงที่เหมาะกับส่วนสูง จึงไม่ควรลดน้ำหนัก ควรปรึกษาแพทย์ ตอนนี้การฝึกกล้ามเนื้อและกินให้เพียงพอสำคัญกว่า',
+ a_in_:'น้ำหนักของคุณอยู่ในช่วงที่เหมาะสมแล้ว ไม่จำเป็นต้องลด เป้าหมายที่ดีคือรักษาน้ำหนักให้ใกล้เคียงเดิมและแข็งแรงขึ้น',
+ a_high:(x,far)=>far?'เป้าหมายแรกคือลดประมาณ 5% จากตอนนี้ แค่นี้ก็ช่วยให้สุขภาพดีขึ้นได้ เมื่อถึงแล้วค่อยกลับมาตั้งเป้าหมายต่อไป':'เป้าหมายนี้คือค่าสูงสุดของช่วงที่เหมาะกับส่วนสูง ไม่จำเป็นต้องลดต่ำกว่านี้',
+ a_old:'ถ้าอายุเกิน 65 ปี น้ำหนักสูงกว่าช่วงนี้เล็กน้อยอาจไม่เป็นไร และการเสียกล้ามเนื้อเป็นความเสี่ยง ควรปรึกษาแพทย์ก่อนลดน้ำหนัก',
+ a_note:'นี่เป็นแนวทาง ไม่ใช่การวินิจฉัย คำนวณจากดัชนีมวลกาย ซึ่งแยกกล้ามเนื้อกับไขมันไม่ได้ ไม่ควรใช้ถ้าตั้งครรภ์ และควรปรึกษาแพทย์ถ้ามีโรคประจำตัวหรือเคยมีความผิดปกติด้านการกิน',
+ a_use:w=>`ใช้ ${w} เป็นเป้าหมาย`,g_low:(a,b)=>`เป้าหมายนี้ต่ำกว่าช่วงที่เหมาะกับส่วนสูงของคุณ (${a} ถึง ${b}) ควรเลือกให้สูงขึ้นหรือปรึกษาแพทย์`,
+ toolHelp:'อุปกรณ์เหล่านี้คืออะไร',g_title:'คู่มืออุปกรณ์',g_intro:'ไม่จำเป็นต้องมีอุปกรณ์เหล่านี้ ถ้าอยากซื้อสักชิ้น ยางยืดหรือดัมเบลหนึ่งคู่จะเพิ่มท่าได้มากที่สุด',g_is:'คืออะไร',g_home:'ใช้ของในบ้านแทน',g_tip:'ควรรู้',g_have:'ฉันมีอันนี้',g_not:'เอาออกจากอุปกรณ์ของฉัน',g_pic:'ดูรูป',
+ parts:{"legs": "ขา", "glutes": "ก้นและสะโพก", "chest": "หน้าอก", "shoulders": "ไหล่", "arms": "แขน", "back": "หลัง", "core": "หน้าท้องและลำตัว"},heart:'หัวใจและปอด',focusOn:x=>`เน้น: ${x}`,howTo:'วิธีทำ',copyName:'คัดลอกชื่อ',copyEn:'คัดลอกชื่อภาษาอังกฤษ',copiedN:n=>`คัดลอกแล้ว: ${n}`,backPlan:'กลับ',video:'ค้นหาวิดีโอในยูทูบ',x_what:'ท่านี้คืออะไร',x_how:'วิธีทำ',x_wrong:'ข้อผิดพลาดที่พบบ่อย',x_easy:'ทำให้ง่ายขึ้น',x_parts:'ส่วนที่ได้ฝึก',x_need:'อุปกรณ์',x_amount:'สำหรับระดับของคุณ',x_stop:'หยุดถ้าเจ็บแปลบ รู้สึกเมื่อยกล้ามเนื้อเล็กน้อยได้ แต่ไม่ควรเจ็บข้อต่อ',
+ l_focus:'อยากเน้นส่วนไหน ถ้าอยากฝึกทั้งตัวให้เว้นว่างไว้',focusHint:'มีผลกับวันฝึกกล้ามเนื้อ ช่วยให้กล้ามเนื้อส่วนนั้นแข็งแรงขึ้น แต่ไขมันจะลดทั้งตัว ไม่ได้ลดเฉพาะจุด',
+ start:'เริ่มออกกำลังกาย',resume:'ออกกำลังกายต่อ',stop:'หยุด',back:'ย้อนกลับ',skip:'ข้าม',pause:'พักจับเวลา',go:'ทำต่อ',done:'เสร็จแล้ว',finishB:'จบ',restN:'พัก',ready:'เตรียมตัว',swapSide:'สลับข้าง',nextUp:x=>`ต่อไป: ${x}`,round:(a,b)=>`รอบที่ ${a} จาก ${b}`,step:(a,b)=>`ขั้นที่ ${a} จาก ${b}`,sideN:n=>`ข้างที่ ${n}`,over:'ออกกำลังกายเสร็จแล้ว',overHow:'บันทึกทุกท่าที่ทำเสร็จแล้ว',overSkip:'บันทึกท่าที่ทำเสร็จแล้ว ส่วนท่าที่ข้ามไม่ได้บันทึก',hard:'หนัก',easyGo:'เบา',
+ rateQ:'วันนี้เป็นอย่างไรบ้าง',rates:{easy:'ง่ายไป',ok:'กำลังดี',hard:'หนักไป'},rated:{easy:'ครั้งต่อไปจะยากขึ้นเล็กน้อย',ok:'ครั้งต่อไปจะหนักเท่าเดิม',hard:'ครั้งต่อไปจะเบาลงเล็กน้อย'},top:'คุณมาถึงขั้นสูงสุดของระดับนี้แล้ว ลองเลื่อนระดับในตัวกรอง',floor:'นี่คือแบบที่เบาที่สุดของระดับนี้แล้ว ลองลดระดับหรือลดเวลาในตัวกรอง',
+ swapOut:x=>`ตัดออกเพื่อให้พอดีเวลา: ${x}`,swapIn:x=>`มีเวลาเพิ่มสำหรับ: ${x}`,swapR:n=>`ปรับเป็น ${n} รอบเพื่อให้พอดีเวลา`,
+ bBad:'ข้อความนี้ไม่ใช่ข้อมูลสำรองที่ครบถ้วน คัดลอกทั้งหมดแล้ววางอีกครั้ง',bDone:(a,b)=>`กู้คืนน้ำหนัก ${a} วัน และรายการที่ทำแล้ว ${b} สัปดาห์`,
+ b_title:'ข้อมูลของคุณ',b_how:'<b>สำรองข้อมูล:</b> คัดลอกข้อมูลสำรองแล้ววางไว้ในที่ปลอดภัย เช่น โน้ตหรืออีเมลถึงตัวเอง',b_copy:'คัดลอกข้อมูลสำรอง',b_lab:'<b>กู้คืน:</b> วางข้อมูลสำรองที่นี่',b_go:'กู้คืนข้อมูล',
+ filters:'ตัวกรอง',weekPrev:'สัปดาห์ก่อน',weekNext:'สัปดาห์ถัดไป',doneDay:'ทำครบทุกรายการของวันนี้แล้ว เยี่ยมมาก',cleared:'ลบเครื่องหมายแล้ว',
+ t_plan:'แผน',t_weight:'น้ำหนัก',t_report:'รายงาน',t_tips:'เพิ่มเติม',logit:'บันทึกน้ำหนักวันนี้',w_title:'น้ำหนักของคุณ',w_day:'วันที่',w_save:'บันทึกน้ำหนัก',g_save:'บันทึกเป้าหมาย',w_list:'น้ำหนักที่บันทึกไว้',undo:'เลิกทำ',r_title:'รายงานของคุณ',r_weeks:'รายสัปดาห์',rcopy:'คัดลอกรายงาน',
+ w_tip:'ควรชั่งน้ำหนักเวลาเดิมทุกวัน เช่น ตอนเช้าก่อนกินอาหาร น้ำหนักขึ้นลงได้ทุกวัน จึงควรดูค่าเฉลี่ย 7 วัน',fast:'น้ำหนักของคุณลดเร็วกว่า 1 กก. ต่อสัปดาห์ ควรกินอาหารให้เพียงพอ และปรึกษาแพทย์ถ้าคุณไม่ได้ตั้งใจลด',
+ wlab:u=>`น้ำหนัก (${u})`,glab:u=>`เป้าหมาย (${u}) ไม่ใส่ก็ได้`,unit:'หน่วย',bad:(a,b,u)=>`ใส่น้ำหนักระหว่าง ${a} ถึง ${b} ${u} เช่น ${u==='กก.'?'70.5':'155.5'}`,badDate:'เลือกวันนี้หรือวันก่อนหน้า',saved:(d,w)=>`บันทึก ${w} ของวันที่ ${d} แล้ว`,del:'ลบ',edit:'แก้ไข',deleted:d=>`ลบวันที่ ${d} แล้ว`,goalSaved:'บันทึกเป้าหมายแล้ว',goalOff:'ลบเป้าหมายแล้ว',
+ latest:'ล่าสุด',avg:'ค่าเฉลี่ย 7 วัน',since:'เปลี่ยนจากวันแรก',toGoal:'เหลือถึงเป้าหมาย',atGoal:'ถึงแล้ว',goal:'เป้าหมาย',noW:'ยังไม่มีน้ำหนักที่บันทึก เริ่มบันทึกครั้งแรกด้านบน',oneW:'บันทึกน้ำหนักอีกหนึ่งวันเพื่อดูแนวโน้มที่นี่',chart:(n,a,b)=>`กราฟเส้นน้ำหนัก ${n} วัน จาก ${a} ถึง ${b} ใช้ปุ่มลูกศรซ้ายขวาเพื่ออ่านแต่ละวัน`,
+ periods:{4:'4 สัปดาห์',12:'12 สัปดาห์',0:'ทั้งหมด'},r_empty:'ยังไม่มีข้อมูลสำหรับรายงาน เมื่อทำเครื่องหมายท่าที่ทำแล้วหรือบันทึกน้ำหนัก ข้อมูลจะแสดงที่นี่',
+ rsum:(a,b,n)=>`คุณออกกำลังกายครบ ${a} จาก ${b} วันตามแผน ใน ${n} สัปดาห์ นับรวมสัปดาห์นี้`,rw:(x,w)=>x===0?' น้ำหนักเท่าเดิม':` น้ำหนัก${x<0?'ลดลง':'เพิ่มขึ้น'} ${w}`,
+ r_done:'วันที่ทำครบ',r_min:'นาทีที่ทำครบ',r_days:'วันที่ได้ขยับ',r_wt:'น้ำหนักเปลี่ยน',r_full:'สัปดาห์ที่ทำครบ',wk:(a,b)=>`${a} จาก ${b} วัน`,av:w=>`เฉลี่ย ${w}`,minsEach:n=>`ครั้งละ ${n} นาที`,perWeek:n=>`${n} วันต่อสัปดาห์`,thisWeek:'สัปดาห์นี้',to:'ถึง',prog:(a,b,c,d)=>`ออกกำลังกายครบ ${a} จาก ${b} วัน ทำแล้ว ${c} จาก ${d} รายการ`,all:'เลือกทั้งหมด',none_:'ยกเลิกทั้งหมด',frozen:'วันที่เลือกมีรายการที่ทำแล้ว จึงยังใช้ตัวกรองเดิมที่ใช้ตอนนั้น',redo:'ยกเลิกทั้งหมดแล้วใช้ตัวกรองปัจจุบัน',empty:'เมื่อทำเครื่องหมายรายการที่ทำแล้ว สัปดาห์นั้นจะแสดงที่นี่',walk:'เดินเร็ว',
+ kept:'รายการที่ทำแล้ว น้ำหนัก และการตั้งค่าเก็บไว้ในเบราว์เซอร์นี้บนเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลจะหายไป จึงควรสำรองข้อมูลเป็นระยะ',fail:'เบราว์เซอร์นี้ไม่ยอมให้บันทึกข้อมูล รายการที่ทำแล้วและน้ำหนักจะหายไปเมื่อปิดหน้านี้',
+ h1:'ขยับ',l_tools:'คุณมีอุปกรณ์อะไรบ้าง ถ้าไม่มีให้เว้นว่างไว้',l_level:'ระดับของคุณ',l_mins:'กี่นาทีต่อครั้ง',l_freq:'กี่วันต่อสัปดาห์',l_keep:'เงื่อนไข',l_look:'ธีม',copy:'คัดลอกแผนสัปดาห์นี้',work:'ทำให้ได้ผล',
+ p1:'<b>เพิ่มความยาก:</b> หลังออกกำลังกายแต่ละครั้ง ให้เลือกว่าง่ายไป กำลังดี หรือหนักไป แล้วครั้งต่อไปจะปรับจำนวนครั้ง เวลาค้างท่า และเวลาพักให้เหมาะกับคุณ',
+ p2:'<b>ออกแรงแค่ไหนดี:</b> เมื่อจบแต่ละเซ็ต ควรรู้สึกว่ายังทำท่าถูกต้องต่อได้อีก 2 ถึง 3 ครั้ง ถ้าไม่ไหวให้ลดจำนวนลง',
+ p3:'<b>ลดเสียงรบกวน:</b> ใช้เสื่อหนา ใส่รองเท้าพื้นนุ่มหรือเท้าเปล่า ลดตัวลงช้า ๆ และวางน้ำหนักเบา ๆ',
+ p4:'<b>อาหารสำคัญที่สุด:</b> การออกกำลังกายช่วยได้ แต่น้ำหนักจะลดเมื่อคุณกินน้อยกว่าที่เผาผลาญเล็กน้อย ลดประมาณ 0.5 ถึง 1 กก. ต่อสัปดาห์ถือว่าปลอดภัยและสม่ำเสมอ',
+ p5:'<b>ความปลอดภัย:</b> หยุดทันทีถ้าเจ็บหน้าอก หน้ามืด หรือเจ็บข้อต่ออย่างรุนแรง ปรึกษาแพทย์ก่อนเริ่มถ้าคุณตั้งครรภ์ เป็นโรคหัวใจ บาดเจ็บ หรือไม่ได้ออกกำลังกายมานาน',
+ tools:{db:'ดัมเบล',kb:'เคตเทิลเบล',band:'ยางยืด',bar:'บาร์เบล',pull:'บาร์โหน',chair:'เก้าอี้หรือม้านั่งที่มั่นคง',rope:'เชือกกระโดด',tread:'ลู่วิ่ง',bike:'จักรยานออกกำลังกาย',row:'เครื่องกรรเชียงบก'},
+ lv:['','เริ่มต้น','พอมีประสบการณ์','มีประสบการณ์มาก'],days:['วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์','วันเสาร์','วันอาทิตย์'],short:['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'],S:'กล้ามเนื้อ',C:'คาร์ดิโอ',R:'พัก',none:'ไม่ใช้อุปกรณ์',looks:['สว่าง','มืด'],quiet:'ในบ้านและเงียบ',easy:'ไม่กระโดด ไม่ก้าวย่อเข่า',
+ min:n=>n+' นาที',sec:'วินาที',times:'ครั้ง',side:'ต่อข้าง',rounds:n=>`× ${n} รอบ`,swap:'เปลี่ยน',today:'วันนี้',dayGroup:'วันในสัปดาห์',outLabel:'แผนทั้งสัปดาห์แบบข้อความ',
+ warm:['อบอุ่นร่างกาย','ย่ำเท้าอยู่กับที่ หมุนแขน และย่อตัวตื้น ๆ ช้า ๆ สองสามครั้ง'],
+ finish:['คาร์ดิโอเบา ๆ ปิดท้าย','เดินหรือย่ำเท้าด้วยจังหวะที่ยังพูดคุยได้','ย่ำเท้าเบา ๆ อยู่กับที่ด้วยจังหวะที่ยังพูดคุยได้'],
+ cool:['คูลดาวน์','เดินช้า ๆ แล้วยืดขา อก และหลังเบา ๆ','เดินช้า ๆ อยู่กับที่ แล้วยืดขา อก และหลังเบา ๆ'],
+ steady:q=>`${q?'วางเท้าเบา ๆ ':''}รักษาจังหวะให้สม่ำเสมอ ควรยังพูดได้แต่ร้องเพลงไม่ไหว`,
+ burst:(a,b)=>`หนัก ${a} วิ เบา ${b} วิ`,burstHow:(x,a,b)=>`${x[0]} ${a} วินาที แล้ว${x[1]} ${b} วินาที นับเป็นหนึ่งครั้ง`,
+ introS:(a,b)=>`ทำตามลำดับ พัก ${a} วินาทีหลังแต่ละท่า ทำครบทุกท่านับเป็นหนึ่งรอบ ทำทั้งหมด ${b} รอบ`,introL:'วันนี้ออกแรงต่อเนื่องด้วยจังหวะสม่ำเสมอ',introC:'ออกแรงหนักช่วงสั้น ๆ สลับกับช่วงเบา',
+ title:(a,m)=>`${a==='กล้ามเนื้อ'?'ฝึกกล้ามเนื้อ':a} ${m} นาที`,rest:'วันพัก',
+ restWalk:(m,q)=>`พักจากการฝึก แล้วเดินเร็ว ${m} นาที${q?' จะเดินข้างนอกหรือเดินเบา ๆ อยู่กับที่ในบ้านก็ได้':''} แบ่งเดินเป็นช่วงสั้น ๆ ได้ถ้าสะดวกกว่า`,restFree:'พักจากการฝึก ถ้าอยากเดินเบา ๆ ก็ทำได้',
+ total:(f,m,v)=>`<b>สัปดาห์ของคุณ:</b> ออกกำลังกาย ${f} วัน รวม ${m} นาที `+(v?`คำแนะนำด้านสุขภาพคืออย่างน้อย 150 นาทีต่อสัปดาห์ จึงควรเดินเพิ่ม ${v} นาทีในวันพักแต่ละวัน`:'ครบ 150 นาทีต่อสัปดาห์ตามคำแนะนำด้านสุขภาพแล้ว'),
+ noisy:x=>`เสียงดังเกินไป จึงไม่ใช้เมื่อเปิดโหมดเงียบ: ${x}`,plan:'แผนออกกำลังกายประจำสัปดาห์',copied:'คัดลอกแล้ว',manual:'เลือกข้อความด้านล่างแล้วคัดลอก'}};
+const T=()=>L[S.lang],nm=x=>S.lang==='th'?TH[x.n][0]:x.n,how=x=>S.lang==='th'?TH[x.n][1]:x.h,bursts=x=>S.lang==='th'?TH[x.n].slice(1):[x.a,x.b];
+const has=t=>!t||S.tools.includes(t);
+const uses=x=>x.t?T().tools[x.t]:T().none;
+const pick=(list,i)=>list[i%list.length];
+// adj comes from the workout ratings: 1 rep or 5 seconds a step, half as fast for very low reps
+const reps=(x,a=S.adj)=>{const b=x.r[S.level-1];return x.f.includes('s')?Math.max(10,b+a*5):Math.max(2,b+(b<=6?Math.trunc(a/2):a))};
+const secs=(x,a)=>{const r=reps(x,a);return (x.f.includes('s')?r:r*3.5)*(x.f.includes('e')?2:1)};
+const usable=x=>has(x.t)&&x.l<=S.level&&!(S.easy&&x.f.includes('j'))&&!(S.quiet&&x.f.includes('q'));
+// Body part focus: all but one exercise from the picked parts, the last from another part for balance.
+// Slots that share a part split its list between them, so nothing repeats and a swap never touches its neighbour.
+function focused(nth,n,sw){
+ const pool=b=>EX.filter(x=>BODY[x.n].b[0]===b&&usable(x)).sort((a,b)=>(!!b.t-!!a.t)||(b.l-a.l)),F=S.focus,other=PARTS.filter(b=>!F.includes(b)),cnt={},seq=[];
+ const add=b=>{if(seq.length<n&&(cnt[b]||0)<pool(b).length){cnt[b]=(cnt[b]||0)+1;seq.push(b)}};
+ const from=F.length>n-1?nth*(n-1):0;
+ for(let j=0;j<20&&seq.length<n-1;j++)add(F[(from+j)%F.length]);
+ other.forEach((_,j)=>add(other[(nth+j)%other.length]));
+ for(let j=0;j<20;j++)add(F[j%F.length]);
+ const at={};
+ return seq.map((b,j)=>{const s=at[b]=(at[b]??-1)+1,c=pool(b).filter((_,i)=>i%cnt[b]===s);return{k:'f'+j,x:pick(c,nth+sw('f'+j)),more:c.length>1}});
+}
+function build(d){
+ const type=WEEK[S.freq][d];if(!type)return null;
+ const nth=Object.keys(WEEK[S.freq]).filter(k=>+k<d&&WEEK[S.freq][k]===type).length;
+ const warm=S.mins>20?5:3,cool=S.mins>20?3:2,avail=S.mins-warm-cool;
+ const w={type,warm,cool,items:[]};
+ const sw=k=>S.swap[d+k]||0;
+ if(type==='S'){
+  const slots=['legs','push','hips','pull'];if(S.mins>15)slots.push('core');
+  if(S.focus.length)w.items=focused(nth,slots.length,sw);
+  else for(const p of slots){
+   const c=EX.filter(x=>x.p===p&&has(x.t)&&x.l<=S.level&&!(S.easy&&x.f.includes('j'))&&!(S.quiet&&x.f.includes('q'))).sort((a,b)=>(!!b.t-!!a.t)||(b.l-a.l));
+   w.items.push({k:p,x:pick(c,nth+sw(p)),more:c.length>1});
+  }
+  w.rest=[45,30,20][S.level-1];
+  const base=w.rest,time=(a=0)=>w.items.reduce((s,i)=>s+secs(i.x,a)+(a?w.rest:base),0); // plan at normal effort, so a rating never drops an exercise
+  while(w.items.length>(S.focus.length?2:3)&&time()*2>avail*60)w.items.pop(); // fewer exercises, so there is time for 2 rounds
+  const round=time();
+  w.rounds=Math.max(1,Math.min(S.level===1?3:4,Math.floor(avail*60/round)));
+  w.rest=Math.max(10,base-S.adj*3);w.extra=Math.max(0,Math.floor(avail-w.rounds*(S.adj?time(S.adj):round)/60));
+ }else{
+  let c=CA.filter(x=>has(x.t)&&!(S.easy&&x.j)&&!(S.quiet&&x.q)).sort((a,b)=>!!b.t-!!a.t);
+  w.steady=nth%2===1;
+  if(w.steady)c=[...c.filter(x=>x.t&&x.t!=='rope'),...(S.quiet?INDOOR:[WALK])];
+  w.items=[{k:'cardio',x:pick(c,(w.steady?0:nth)+sw('cardio')),more:c.length>1}];
+  if(w.steady)w.min=avail;else{
+   [w.hard,w.soft]=[[30,60],[40,50],[40,30]][S.level-1];
+   w.rounds=Math.min([10,12,14][S.level-1]+S.adj,Math.floor(avail*60/(w.hard+w.soft)));
+   w.extra=Math.floor(avail-w.rounds*(w.hard+w.soft)/60);
+  }
+ }
+ return w;
+}
+const amount=x=>[reps(x)+' '+(x.f.includes('s')?T().sec:T().times),x.f.includes('e')?T().side:''];
+const walkMin=()=>{const left=150-S.freq*S.mins;return left>0?Math.ceil(left/(7-S.freq)/5)*5:0};
+function rows(w){
+ const t=T(),q=S.quiet?2:1,r=[{id:'warm',a:t.min(w.warm),n:t.warm[0],h:t.warm[1]}];
+ for(const i of w.items){const x=i.x,o={id:i.k,x:slug(x.n),n:nm(x),u:uses(x),k:i.more&&i.k,h:how(x)};
+  if(w.type==='S'){const[a,b]=amount(x);o.a=a;o.b=[b,t.rounds(w.rounds)].filter(Boolean).join(' ')}
+  else if(w.steady){o.a=t.min(w.min);o.h=t.steady(S.quiet&&!x.t)}
+  else{o.a=w.rounds+' '+t.times;o.b=t.burst(w.hard,w.soft);o.h=t.burstHow(bursts(x),w.hard,w.soft)}
+  r.push(o);
+ }
+ if(w.extra>0)r.push({id:'finish',a:t.min(w.extra),n:t.finish[0],h:t.finish[q]});
+ r.push({id:'cool',a:t.min(w.cool),n:t.cool[0],h:t.cool[q]});
+ return r;
+}
+const intro=w=>w.type==='S'?T().introS(w.rest,w.rounds):w.steady?T().introL:T().introC;
+const title=w=>T().title(T()[w.type],S.mins);
+const restText=()=>walkMin()?T().restWalk(walkMin(),S.quiet):T().restFree;
+// Completion log, kept in this browser: {monday:{c:filters, d:{day:{c:filters used, t:[ticked ids]}}}}
+const LOG='workout-picker-log';let log={},wk='',shown='',fail=false;
+const obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+const clean=c=>{c=obj(c)?c:{};const w={};if(obj(c.swap))for(const k in c.swap)if(Number.isInteger(c.swap[k])&&c.swap[k]>=0)w[k]=c.swap[k];
+ return{tools:Array.isArray(c.tools)?c.tools.filter(t=>TOOLS[t]):[],focus:Array.isArray(c.focus)?PARTS.filter(x=>c.focus.includes(x)):[],level:[1,2,3].includes(c.level)?c.level:1,mins:[15,20,30,45].includes(c.mins)?c.mins:30,freq:WEEK[c.freq]?+c.freq:3,easy:c.easy?1:0,quiet:c.quiet===0?0:1,adj:adjOk(c.adj),swap:w}};
+const cleanLog=o=>{const l={};if(obj(o))for(const k in o)if(/^\d{4}-\d\d-\d\d$/.test(k)&&obj(o[k])&&obj(o[k].d)){const d={};for(const i in o[k].d)if(D[i]&&Array.isArray(o[k].d[i]?.t)&&o[k].d[i].t.length)d[i]={c:clean(o[k].d[i].c),t:o[k].d[i].t.filter(x=>typeof x==='string'),...(['easy','ok','hard'].includes(o[k].d[i].f)?{f:o[k].d[i].f,a:[-1,0,1].includes(o[k].d[i].a)?o[k].d[i].a:0}:{})};if(Object.keys(d).length)l[k]={c:clean(o[k].c),d}}return l};
+const readLog=()=>{if(fail)return;try{const v=localStorage.getItem(LOG);log=cleanLog(JSON.parse(v))}catch{}};
+const writeLog=()=>{try{localStorage.setItem(LOG,JSON.stringify(log));fail=false}catch{fail=true}};
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const date=(k,add=0)=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d+add)};
+const thisWeek=()=>{const n=new Date();return key(new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7))};
+const range=k=>{const f=(d,o)=>d.toLocaleDateString(S.lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',...o});return`${f(date(k))} ${T().to} ${f(date(k,6),{year:'numeric'})}`};
+const as=(c,f)=>{if(!c)return f();const o=S;S={...S,...c};try{return f()}finally{S=o}};
+// One day as it should be shown: a day with ticks keeps the filters it was done with
+const cfgOf=(week,d)=>log[week]?.d[d]?.c||(week<thisWeek()?log[week]?.c:null);
+function view(week,d){
+ const rec=log[week]?.d[d],base=cfgOf(week,d);
+ return as(base,()=>{const w=build(d),m=walkMin(),t=T();
+  const rs=w?rows(w):m?[{id:'walk',x:'brisk-walk',a:t.min(m),n:t.walk,h:restText()}]:[];
+  const got=rs.filter(x=>rec?.t.includes(x.id)).map(x=>x.id);
+  return{type:w?w.type:'R',rounds:w?.rounds,mins:w?S.mins:m,head:w?title(w):t.rest,lead:w?intro(w):m?'':restText(),rs,got,full:rs.length>0&&got.length===rs.length}});
+}
+const tally=k=>{const v=D.map((_,i)=>view(k,i)),w=v.filter(x=>x.type!=='R');return[w.filter(x=>x.full).length,w.length,v.reduce((n,x)=>n+x.got.length,0),v.reduce((n,x)=>n+x.rs.length,0)]};
+const same=(a,b)=>['tools','focus','level','mins','freq','easy','quiet'].every(k=>String(a[k])===String(b[k]));
+function setTicks(ids){
+ readLog();const w=log[shown]||={c:clean(S),d:{}};
+ if(ids.length)w.d[day]={c:w.d[day]?.c||clean(shown<thisWeek()?w.c:S),t:ids,...(w.d[day]?.f?{f:w.d[day].f,a:w.d[day].a}:{})};else{if(w.d[day]?.a){S.adj=adjOk(S.adj-w.d[day].a);save()}delete w.d[day]}
+ if(shown===thisWeek())w.c=clean(S);
+ if(!Object.keys(w.d).length)delete log[shown];
+ writeLog();
+}
+function draw(){
+ const t=T(),cur=thisWeek();
+ if(!wk||wk>=cur)wk='';shown=wk||cur;
+ const now=shown===cur?(new Date().getDay()+6)%7:-1,vs=D.map((_,i)=>view(shown,i));
+ $('wname').textContent=(wk?'':t.thisWeek+': ')+range(shown);
+ $('prog').textContent=t.prog(...tally(shown));$('next').disabled=!wk;$('prev').ariaLabel=t.weekPrev;$('next').ariaLabel=t.weekNext;
+ $('days').innerHTML=vs.map((v,i)=>`<button type="button" id="day-${i}" data-d="${i}" aria-pressed="${i===day}" aria-label="${t.days[i]}, ${t[v.type]}, ${v.got.length}/${v.rs.length}">${t.short[i]}<small>${S.lang==='th'&&v.type==='S'?'กล้าม':t[v.type]}</small><small>${v.full?'✓':v.got.length?v.got.length+'/'+v.rs.length:'&nbsp;'}</small></button>`).join('');
+ const v=vs[day],rec=log[shown]?.d[day],dot=S.lang==='en'?'.':'';
+ const can=shown===cur&&v.rs.length&&!v.full;
+ $('plan').innerHTML=`<div class="top"><h2>${t.days[day]}${day===now?` (${t.today})`:''}: ${v.head}</h2>${v.rs.length>1?`<button type="button" id="all">${v.full?t.none_:t.all}</button>`:''}</div>${v.full?`<p class="lead"><b>${t.doneDay}</b></p>`:v.lead?`<p class="lead">${v.lead}</p>`:''}`
+ +(rec&&shown===cur&&!same(rec.c,S)?`<div class="row"><p>${t.frozen}</p><button type="button" id="redo">${t.redo}</button></div>`:'')
+ +(can?`<button type="button" id="start" class="go">${savedRun()?t.resume:t.start}</button>`:'')
+ +(v.full&&v.type!=='R'&&shown===cur?rateBox(rec):'')
+ +`<ol>${v.rs.map(r=>{const on=v.got.includes(r.id);return`<li${on?' class="done"':''}><input type="checkbox" class="ck" id="ck-${r.id}" data-id="${r.id}" aria-label="${r.n}"${on?' checked':''}><div class="n">${r.a}${r.b?` <small>${r.b}</small>`:''}</div><div class="t"><h3>${r.x?`<a href="#ex-${r.x}">${r.n}</a>`:r.n}</h3><p>${r.h}${r.u?` <b>${r.u}${dot}</b>`:''}</p>${r.x?`<div class="links"><a href="#ex-${r.x}" aria-label="${t.howTo}: ${r.n}">${t.howTo}</a><button type="button" data-copy="${r.n}" aria-label="${t.copyName}: ${r.n}">${t.copyName}</button></div>`:''}</div>${r.k?`<button type="button" id="swap-${r.k}" data-k="${r.k}" aria-label="${t.swap} ${r.n}">${t.swap}</button>`:''}</li>`}).join('')}</ol>`;
+ $('fail').hidden=!fail;
+ $('total').innerHTML=t.total(S.freq,S.freq*S.mins,walkMin());
+ const off=S.quiet?S.tools.filter(t=>['rope','tread','row'].includes(t)):[];
+ $('note').hidden=!off.length;$('note').textContent=off.length?t.noisy(off.map(x=>t.tools[x]).join(', ')):'';
+ $('tog').innerHTML=`<b>${t.filters} ${S.open?'▴':'▾'}</b>${S.open?'':picked().join(', ')}`;$('tog').setAttribute('aria-expanded',!!S.open);
+ $('filters').hidden=!S.open;$('out').hidden=true;$('logit').hidden=!!W.w[key(new Date())];
+ for(const k of TABS){$('v-'+k).hidden=k!==tab;const b=$('tab-'+k);if(k===(TABS.includes(tab)?tab:from))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+ $('v-ex').hidden=tab!=='ex';if(tab==='ex')drawEx();$('v-guide').hidden=tab!=='guide';if(tab==='guide')drawGuide();if(tab==='weight')drawWeight();if(tab==='report')drawReport();
+}
+const picked=()=>{const t=T();return[S.focus.length&&t.focusOn(S.focus.map(x=>t.parts[x]).join(', ')),S.tools.length?S.tools.map(x=>t.tools[x]).join(', '):t.none,t.lv[S.level],t.minsEach(S.mins),t.perWeek(S.freq),S.quiet&&t.quiet,S.easy&&t.easy].filter(Boolean)};
+const text=()=>{const t=T(),dot=S.lang==='en'?'.':'';return[`${t.plan}, ${range(shown)}\n${as(shown<thisWeek()?log[shown]?.c:null,picked).join(', ')}\n${t.prog(...tally(shown))}`,...D.map((_,i)=>{const v=view(shown,i);return[`${t.days[i]}: ${v.head}`,v.lead,...v.rs.map(r=>`[${v.got.includes(r.id)?'x':' '}] ${r.n}: ${r.a}${r.b?' ('+r.b+')':''}${dot} ${r.h}`)].filter(Boolean).join('\n')})].join('\n\n')};
+// Weights, kept in this browser in kg: {unit, goal, w:{date:kg}}
+const TABS=['plan','weight','report','tips'],WKEY='workout-picker-weight';
+let W={unit:'kg',goal:null,h:null,age:null,asian:null,w:{}},tab='plan',weeksBack=4,dated=false,undoing=null,timer;
+const okKg=x=>typeof x==='number'&&x>=20&&x<=400;
+const cleanW=o=>{o=obj(o)?o:{};const w={};if(obj(o.w))for(const k in o.w)if(/^\d{4}-\d\d-\d\d$/.test(k)&&okKg(o.w[k]))w[k]=o.w[k];return{unit:o.unit==='lb'?'lb':'kg',goal:okKg(o.goal)?o.goal:null,h:o.h>=120&&o.h<=230?+o.h:null,age:Number.isInteger(o.age)&&o.age>0&&o.age<=110?o.age:null,asian:[0,1].includes(o.asian)?o.asian:null,w}};
+const readW=()=>{if(fail)return;try{W=cleanW(JSON.parse(localStorage.getItem(WKEY)))}catch{}};
+const writeW=()=>{try{localStorage.setItem(WKEY,JSON.stringify(W))}catch{fail=true}};
+const LB=.45359237,conv=kg=>W.unit==='lb'?kg/LB:kg,uname=()=>W.unit==='lb'?(S.lang==='th'?'ปอนด์':'lb'):(S.lang==='th'?'กก.':'kg');
+const num=kg=>conv(kg).toFixed(1),wt=kg=>num(kg)+' '+uname(),diff=kg=>{const n=+conv(kg).toFixed(1);return(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(1)+' '+uname()};
+const dayName=k=>date(k).toLocaleDateString(S.lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric'});
+const days=()=>Object.keys(W.w).sort(),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const avg7=end=>{const from=key(date(end,-6)),a=days().filter(k=>k>=from&&k<=end).map(k=>W.w[k]);return a.length?mean(a):null};
+const gap=(a,b)=>Math.round((date(b)-date(a))/864e5);
+const parse=v=>{v=v.trim().replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664).replace(',','.');return/^\d+(\.\d+)?$/.test(v)?+(v*(W.unit==='lb'?LB:1)).toFixed(3):NaN};
+const badText=()=>T().bad(Math.ceil(conv(20)),Math.floor(conv(400)),uname());
+function toast(m,undo){$('msg').textContent=m;$('undo').hidden=!undo;undoing=undo||null;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>{$('toast').hidden=true;undoing=null},undo?10000:4000)}
+function drawWeight(){
+ const t=T(),ks=days(),n=ks.length,today=key(new Date()),last=ks[n-1];
+ $('wdate').max=today;if(!dated||!$('wdate').value)$('wdate').value=today;
+ $('wlab').textContent=t.wlab(uname());$('glab').textContent=t.glab(uname());$('wval').placeholder=n?num(W.w[last]):'';
+ if(document.activeElement!==$('gval'))$('gval').value=W.goal?num(W.goal):'';
+ $('unit').setAttribute('aria-label',t.unit);$('unit').innerHTML=['kg','lb'].map(u=>opt('radio','unit',u,S.lang==='th'?{kg:'กก.',lb:'ปอนด์'}[u]:u,W.unit===u)).join('');
+ const st=n?[[t.latest,wt(W.w[last])],[t.avg,wt(avg7(last))]]:[];
+ if(n>1)st.push([t.since,diff(W.w[last]-W.w[ks[0]])]);
+ if(n&&W.goal)st.push([t.toGoal,Math.abs(W.w[last]-W.goal)<.05||(W.w[ks[0]]-W.goal)*(W.w[last]-W.goal)<0?t.atGoal:wt(Math.abs(W.w[last]-W.goal))]);
+ $('wstats').hidden=!n;$('wstats').innerHTML=st.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ const back=ks.filter(k=>k<=key(date(last||today,-14))).pop();
+ $('fast').hidden=!(back&&gap(back,last)<=35&&(avg7(back)-avg7(last))/gap(back,last)*7>1);
+ $('ltitle').hidden=!n;
+ $('wlist').innerHTML=ks.reverse().map(k=>`<div><span>${dayName(k)}</span><b>${wt(W.w[k])}</b><button type="button" data-edit="${k}" aria-label="${t.edit} ${dayName(k)}">${t.edit}</button><button type="button" data-del="${k}" aria-label="${t.del} ${dayName(k)}">${t.del}</button></div>`).join('');
+ drawChart();drawAim();
+}
+let exNow=null,from='plan',guideBack='my-plan';
+const toolSlug=k=>'tool-'+slug(TOOLS[k]);
+function drawGuide(){
+ const t=T(),g=GEAR[S.lang],th=S.lang==='th';
+ $('v-guide').innerHTML=`<div><a class="btn" href="#${guideBack}">‹ ${t.backPlan}</a></div><h2 id="gname" tabindex="-1" style="outline:0">${t.g_title}</h2><p>${t.g_intro}</p>`+Object.keys(TOOLS).map(k=>{const on=S.tools.includes(k),n=t.tools[k];
+  return`<article id="g-${k}"><h3 tabindex="-1" style="outline:0">${n}</h3>${th?`<p class="hint" style="margin:0" lang="en">${TOOLS[k]}</p>`:''}<p><b>${t.g_is}:</b> ${g[k][0]}</p><p><b>${t.g_home}:</b> ${g[k][1]}</p><p><b>${t.g_tip}:</b> ${g[k][2]}</p>
+<div class="opts"><button type="button" id="have-${k}" data-have="${k}" aria-label="${on?t.g_not:t.g_have}: ${n}"${on?' class="go"':''}>${on?'✓ '+t.g_not:t.g_have}</button><button type="button" data-copy="${n}" aria-label="${t.copyName}: ${n}">${t.copyName}</button>${th?`<button type="button" data-copy="${TOOLS[k]}" aria-label="${t.copyEn}: ${TOOLS[k]}">${t.copyEn}</button>`:''}<a class="btn" target="_blank" rel="noopener" aria-label="${t.g_pic}: ${n}" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(TOOLS[k]+' exercise equipment')}">${t.g_pic}</a></div></article>`}).join('');
+}
+function drawEx(){
+ const t=T(),x=exNow,b=BODY[x.n],f=FAM[S.lang][b?b.f:'cardio'],th=S.lang==='th';
+ const h=b?how(x):x.a?t.burstHow(bursts(x),...[[30,60],[40,50],[40,30]][S.level-1]):t.steady(S.quiet);
+ $('v-ex').innerHTML=`<div><a class="btn" href="#my-${from}">‹ ${t.backPlan}</a></div><div><h2 id="xname" tabindex="-1" style="outline:0">${nm(x)}</h2>${th?`<p class="hint" lang="en">${x.n}</p>`:''}</div>
+<div class="opts"><button type="button" data-copy="${nm(x)}">${t.copyName}</button>${th?`<button type="button" data-copy="${x.n}">${t.copyEn}</button>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('how to do '+x.n+' exercise')}">${t.video}</a></div>
+<h3>${t.x_what}</h3><p>${f[0]}</p><h3>${t.x_how}</h3><p>${h}</p><h3>${t.x_wrong}</h3><p>${f[1]}</p><h3>${t.x_easy}</h3><p>${f[2]}</p>
+<h3>${t.x_parts}</h3><p>${b?b.b.map(k=>t.parts[k]).join(', '):t.heart}</p><h3>${t.x_need}</h3><p>${x.t?`<a href="#${toolSlug(x.t)}" style="color:inherit">${uses(x)}</a>`:uses(x)}</p>${b&&x.l<=S.level?`<h3>${t.x_amount}</h3><p>${amount(x).filter(Boolean).join(' ')}</p>`:''}<p>${t.x_stop}</p>`;
+}
+// Healthy range: body mass index 18.5 to 24.9, or 18.5 to 22.9 (WHO, Asian populations)
+const isAsian=()=>W.asian===null?S.lang==='th':!!W.asian;
+const healthy=()=>{const m=(W.h/100)**2;return[Math.ceil(18.5*m*10)/10,Math.floor((isAsian()?22.9:24.9)*m*10)/10]};
+let aimKg=null;
+function fillAim(){const ks=days(),lb=W.unit==='lb',i=W.h?W.h/2.54:0,ft=Math.floor(Math.round(i*2)/2/12);
+ $('acm').value=W.h?+W.h.toFixed(1):'';$('aft').value=W.h?ft:'';$('ain').value=W.h?Math.round(i*2)/2-ft*12:'';$('aage').value=W.age||'';$('anow').value=aimKg?num(aimKg):ks.length?num(W.w[ks[ks.length-1]]):''}
+function drawAim(){
+ const t=T(),lb=W.unit==='lb';$('lcm').hidden=lb;$('lft').hidden=$('lin').hidden=!lb;$('lnow').textContent=t.a_now(uname());
+ $('abg').innerHTML=t.bgs.map((l,v)=>opt('radio','abg',v,l,isAsian()===!!v)).join('');
+ const low=W.h&&W.age>=18&&W.goal&&W.goal<healthy()[0];$('glow').hidden=!low;if(low)$('glow').textContent=t.g_low(...healthy().map(wt));
+ const o=$('aout');o.hidden=!aimKg;if(!aimKg)return;
+ if(W.age<18){o.innerHTML=`<p>${t.a_kid}</p>`;return}
+ const[a,b]=healthy(),five=Math.round(aimKg*.95*10)/10,over=aimKg>b,far=five>b,goal=far?five:b,d=aimKg-goal,st=[[t.a_range,`${num(a)} – ${wt(b)}`]];
+ if(over)st.push([t.a_first,wt(goal)],[t.a_time,t.weeks(Math.max(1,Math.round(d)),Math.max(1,Math.round(d*2)))]);
+ st.push([t.a_waist,t.under(lb?(W.h/5.08).toFixed(1)+' '+t.inu:Math.round(W.h/2)+' '+t.cmu)]);
+ o.innerHTML=`<dl>${st.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl><p>${over?t.a_high(goal,far):aimKg<a?t.a_low:t.a_in_}</p>${W.age>65?`<p>${t.a_old}</p>`:''}${over?`<div><button type="button" class="go" id="ause" data-kg="${goal}">${t.a_use(wt(goal))}</button></div>`:''}<p class="hint">${t.a_note}</p>`;
+}
+let pts=[],at=-1;
+function drawChart(){
+ const t=T(),ks=days(),box=$('chart'),w=box.clientWidth,h=240;pts=[];at=-1;
+ if(ks.length<2){box.innerHTML=`<p>${ks.length?t.oneW:t.noW}</p>`;return}if(!w)return;
+ const v=ks.map(k=>conv(W.w[k])),g=W.goal?conv(W.goal):null,all=g===null?v:[...v,g];
+ let lo=Math.min(...all),hi=Math.max(...all);const raw=Math.max(hi-lo,1)/3,step=[.5,1,2,5,10,20,50,100,200].find(s=>s>=raw)||500;
+ lo=Math.floor((lo-step*.1)/step)*step;hi=Math.ceil((hi+step*.1)/step)*step;
+ const L=44,R=16,X=k=>L+gap(ks[0],k)/gap(ks[0],ks[ks.length-1])*(w-L-R),Y=n=>h-28-(n-lo)/(hi-lo)*(h-58);
+ let o='';for(let y=lo;y<=hi+.001;y+=step)o+=`<line x1="${L}" x2="${w-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end">${+y.toFixed(1)}</text>`;
+ if(g!==null)o+=`<line x1="${L}" x2="${w-R}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--soft)" stroke-dasharray="5 5"/><text x="${L+4}" y="${Y(g)+15}">${t.goal} ${wt(W.goal)}</text>`;
+ pts=ks.map((k,i)=>({k,x:X(k),y:Y(v[i])}));
+ o+=`<path d="M${pts.map(p=>p.x+' '+p.y).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+ o+=(pts.length<=w/16?pts:pts.slice(-1)).map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`).join('');
+ o+=`<text x="${L}" y="${h-6}">${dayName(ks[0])}</text><text x="${w-R}" y="${h-6}" text-anchor="end">${dayName(ks[ks.length-1])}</text><g id="mark"></g>`;
+ box.innerHTML=`<svg viewBox="0 0 ${w} ${h}" tabindex="0" role="img" aria-label="${t.chart(ks.length,wt(W.w[ks[0]]),wt(W.w[ks[ks.length-1]]))}">${o}</svg><div id="tip" role="status" hidden></div>`;
+}
+function point(i){
+ at=i;const p=pts[i],tip=$('tip');if(!tip)return;tip.hidden=!p;$('mark').innerHTML=p?`<line x1="${p.x}" x2="${p.x}" y1="30" y2="212" stroke="var(--soft)"/><circle cx="${p.x}" cy="${p.y}" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`:'';
+ if(p){tip.textContent=dayName(p.k)+': '+wt(W.w[p.k]);tip.style.left=Math.max(0,Math.min(p.x-tip.offsetWidth/2,$('chart').clientWidth-tip.offsetWidth))+'px'}
+}
+function report(){
+ const cur=thisWeek(),ks=days(),mon=k=>{const d=date(k);return key(date(k,-((d.getDay()+6)%7)))},first=[...Object.keys(log),...ks.map(mon)].sort()[0];
+ if(!first)return null;
+ const wks=[];for(let k=cur;k>=first&&(!weeksBack||wks.length<weeksBack);k=key(date(k,-7))){const v=D.map((_,i)=>view(k,i)),wo=v.filter(x=>x.type!=='R'),a=ks.filter(d=>d>=k&&d<=key(date(k,6))).map(d=>W.w[d]);
+  wks.push({k,done:wo.filter(x=>x.full).length,all:wo.length,min:v.filter(x=>x.full).reduce((n,x)=>n+x.mins,0),act:v.filter(x=>x.got.length).length,avg:a.length?mean(a):null})}
+ const from=wks[wks.length-1].k,inside=ks.filter(d=>d>=from),sum=f=>wks.reduce((n,x)=>n+x[f],0);
+ return{wks,done:sum('done'),all:sum('all'),min:sum('min'),act:sum('act'),full:wks.filter(x=>x.all&&x.done===x.all).length,change:inside.length>1?W.w[inside[inside.length-1]]-W.w[inside[0]]:null};
+}
+const rText=r=>{const t=T(),n=r.change===null?0:+conv(r.change).toFixed(1);return t.rsum(r.done,r.all,r.wks.length)+(r.change===null?'':t.rw(n,Math.abs(n).toFixed(1)+' '+uname()))};
+const rStats=r=>{const t=T();return[[t.r_done,`${r.done}/${r.all}`],[t.r_min,r.min],[t.r_days,r.act],[t.r_full,`${r.full}/${r.wks.length}`],...(r.change===null?[]:[[t.r_wt,diff(r.change)]])]};
+function drawReport(){
+ const t=T(),r=report();
+ $('period').innerHTML=[4,12,0].map(v=>opt('radio','period',v,t.periods[v],weeksBack===v)).join('');
+ for(const i of['period','rstats','rweeks','weeks','rcopy'])$(i).hidden=!r;
+ $('rsum').textContent=r?rText(r):t.r_empty;if(!r)return;
+ $('rstats').innerHTML=rStats(r).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('weeks').innerHTML=r.wks.map(x=>`<button type="button" data-w="${x.k}">${x.k===thisWeek()?t.thisWeek:range(x.k)}<span>${t.wk(x.done,x.all)}${x.avg?', '+t.av(wt(x.avg)):''}</span><i><u style="width:${x.all?x.done/x.all*100:0}%"></u></i></button>`).join('');
+}
+const reportText=()=>{const t=T(),r=report();return[$('rsum').textContent,...rStats(r).map(([a,b])=>`${a}: ${b}`),'',...r.wks.map(x=>`${range(x.k)}: ${t.wk(x.done,x.all)}${x.avg?', '+t.av(wt(x.avg)):''}`)].join('\n')};
+const save=()=>{try{localStorage.setItem('workout-picker',JSON.stringify(S))}catch{fail=true}};
+const opt=(type,name,v,l,on)=>`<label><input type="${type}" name="${name}" id="${name}-${v}" value="${v}"${on?' checked':''}><span>${l}</span></label>`;
+// look: 1 light, 2 dark, 0 not chosen yet, so match the viewer or device
+const dim=matchMedia('(prefers-color-scheme: dark)'),isDark=()=>{const h=document.documentElement.dataset.theme;return S.look?S.look===2:h?h==='dark':dim.matches};
+function controls(){
+ const t=T(),de=document.documentElement;de.lang=S.lang;
+ de.dataset.look=isDark()?'dark':'light';
+ document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);
+ $('days').setAttribute('aria-label',t.dayGroup);$('out').setAttribute('aria-label',t.outLabel);
+ $('lang').textContent=S.lang==='th'?'EN':'TH';$('lang').ariaLabel=S.lang==='th'?'EN, English':'TH, ภาษาไทย';$('lang').lang=S.lang==='th'?'en':'th';$('look').textContent=t.looks[isDark()?0:1];
+ $('tools').innerHTML=Object.entries(t.tools).map(([k,l])=>opt('checkbox','tools',k,l,S.tools.includes(k))).join('');
+ $('focus').innerHTML=PARTS.map(k=>opt('checkbox','focus',k,t.parts[k],S.focus.includes(k))).join('');
+ $('level').innerHTML=[1,2,3].map(v=>opt('radio','level',v,t.lv[v],S.level===v)).join('');
+ $('mins').innerHTML=[15,20,30,45].map(v=>opt('radio','mins',v,v,S.mins===v)).join('');
+ $('freq').innerHTML=[2,3,4,5,6].map(v=>opt('radio','freq',v,v,S.freq===v)).join('');
+ $('joints').innerHTML=opt('checkbox','quiet',1,t.quiet,S.quiet)+opt('checkbox','easy',1,t.easy,S.easy);
+}
+$('lang').addEventListener('click',()=>{S.lang=S.lang==='th'?'en':'th';$('werr').hidden=$('gerr').hidden=$('toast').hidden=true;save();controls();draw()});
+$('look').addEventListener('click',()=>{S.look=isDark()?1:2;save();controls();draw()});
+dim.addEventListener('change',()=>controls());const mo=new MutationObserver(()=>controls());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const show=k=>{tab=k;draw();scrollTo(0,0);if(/^#(ex|tool)-/.test(location.hash))location.hash='my-'+k};
+const copyName=async n=>{try{await navigator.clipboard.writeText(n);toast(T().copiedN(n))}catch{copy(n)}};
+// Each exercise has its own page at #ex-name, so the browser's Back button works
+let scrollAt=0;
+function route(){
+ if(/^#tool-/.test(location.hash)){
+  const k=Object.keys(TOOLS).find(k=>'#'+toolSlug(k)===location.hash);
+  if(TABS.includes(tab)){from=tab;scrollAt=scrollY;guideBack='my-'+tab}else if(tab==='ex')guideBack='ex-'+slug(exNow.n);
+  tab='guide';draw();scrollTo(0,0);if(k){$('g-'+k).scrollIntoView();$('g-'+k).querySelector('h3').focus({preventScroll:true})}else $('gname').focus({preventScroll:true});return}
+ const x=ALL[location.hash.slice(4)];
+ if(/^#ex-/.test(location.hash)&&x){if(TABS.includes(tab)){from=tab;scrollAt=scrollY}exNow=x;tab='ex';draw();scrollTo(0,0);$('xname').focus({preventScroll:true})}
+ else if(!TABS.includes(tab)){const was=tab;tab=from;draw();scrollTo(0,scrollAt);if(was==='guide')$('toolhelp').focus({preventScroll:true});else if(from==='plan')document.querySelector(`#plan a[href="#ex-${slug(exNow.n)}"]`)?.focus({preventScroll:true})}
+}
+addEventListener('hashchange',route);
+$('v-guide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.copy)return copyName(b.dataset.copy);const k=b.dataset.have;$('tools-'+k).click();$('have-'+k).focus()});
+$('v-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copyName(b.dataset.copy)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.id.slice(4))});
+$('logit').addEventListener('click',()=>{dated=false;show('weight');$('wval').focus()});
+$('undo').addEventListener('click',()=>{const f=undoing;undoing=null;$('toast').hidden=true;if(f){f();draw()}});
+const keepLog=()=>{const o=JSON.stringify(log),a=S.adj,w={...S.swap};return()=>{log=JSON.parse(o);S.adj=a;S.swap=w;writeLog();save()}},keepW=()=>{const o=JSON.stringify(W);return()=>{W=JSON.parse(o);writeW()}};
+$('wdate').addEventListener('input',()=>{dated=true;$('werr').hidden=true});
+$('wval').addEventListener('input',()=>$('werr').hidden=true);$('gval').addEventListener('input',()=>$('gerr').hidden=true);
+$('aim').addEventListener('toggle',()=>{if($('aim').open&&!$('acm').value&&!$('aage').value)fillAim()});
+$('aform').addEventListener('input',()=>$('aerr').hidden=true);
+$('abg').addEventListener('change',e=>{readW();W.asian=+e.target.value;writeW();draw();$('abg-'+W.asian).focus()});
+$('aform').addEventListener('submit',e=>{e.preventDefault();const n=i=>{const v=$(i).value.trim().replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664).replace(',','.');return/^\d+(\.\d+)?$/.test(v)?+v:NaN},lb=W.unit==='lb';
+ let h=lb?(n('aft')*12+($('ain').value.trim()?n('ain'):0))*2.54:n('acm');if(!lb&&h>=1.2&&h<=2.3)h*=100;const age=n('aage'),x=parse($('anow').value);
+ if(!(h>=120&&h<=230))return err('aerr',T().a_bad,lb?'aft':'acm');if(!(Number.isInteger(age)&&age>0&&age<=110))return err('aerr',T().a_badAge,'aage');if(!okKg(x))return err('aerr',badText(),'anow');
+ readW();W.h=+h.toFixed(2);W.age=age;if(W.asian===null)W.asian=isAsian()?1:0;writeW();aimKg=x;draw();$('aout').scrollIntoView({block:'nearest'})});
+$('aout').addEventListener('click',e=>{const b=e.target.closest('#ause');if(!b)return;readW();const u=keepW();W.goal=+b.dataset.kg;writeW();draw();toast(T().goalSaved,u)});
+const err=(id,m,f)=>{$(id).textContent=m;$(id).hidden=false;$(f).focus()};
+$('wform').addEventListener('submit',e=>{e.preventDefault();const today=key(new Date()),d=dated&&$('wdate').value?$('wdate').value:today,x=parse($('wval').value);
+ if(d>today||!/^\d{4}-/.test(d))return err('werr',T().badDate,'wdate');if(!okKg(x))return err('werr',badText(),'wval');
+ readW();const u=keepW();W.w[d]=x;writeW();dated=false;$('wval').value='';$('werr').hidden=true;draw();toast(T().saved(dayName(d),wt(x)),u)});
+$('gform').addEventListener('submit',e=>{e.preventDefault();const v=$('gval').value.trim(),x=parse(v);if(v&&!okKg(x))return err('gerr',badText(),'gval');
+ readW();const u=keepW();W.goal=v?x:null;writeW();$('gerr').hidden=true;$('gval').blur();draw();toast(v?T().goalSaved:T().goalOff,u)});
+$('unit').addEventListener('change',e=>{readW();const o=W.unit,x=parse($('wval').value);W.unit=e.target.value;writeW();if(okKg(x)&&o!==W.unit)$('wval').value=num(x);if($('acm').value||$('aft').value||$('anow').value)fillAim();$('werr').hidden=$('gerr').hidden=true;draw();$('unit-'+W.unit).focus()});
+$('wlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.edit||b.dataset.del;
+ if(b.dataset.edit){dated=true;$('wdate').value=k;$('wval').value=num(W.w[k]);$('wform').scrollIntoView({block:'center'});$('wval').focus({preventScroll:true});$('wval').select();return}
+ readW();const u=keepW();delete W.w[k];writeW();draw();toast(T().deleted(dayName(k)),u);$('undo').focus()});
+$('chart').addEventListener('pointermove',e=>{if(!pts.length)return;const x=e.clientX-$('chart').getBoundingClientRect().left;let b=0;pts.forEach((p,i)=>{if(Math.abs(p.x-x)<Math.abs(pts[b].x-x))b=i});if(b!==at)point(b)});
+$('chart').addEventListener('pointerdown',e=>{if(pts.length){const x=e.clientX-$('chart').getBoundingClientRect().left;point(pts.reduce((b,p,i)=>Math.abs(p.x-x)<Math.abs(pts[b].x-x)?i:b,0))}});
+$('chart').addEventListener('pointerleave',()=>point(-1));
+$('chart').addEventListener('keydown',e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m&&pts.length){e.preventDefault();point(at<0?pts.length-1:Math.max(0,Math.min(pts.length-1,at+m)))}});
+const ro=new ResizeObserver(()=>{if(tab==='weight')drawChart()});ro.observe($('chart'));
+$('period').addEventListener('change',e=>{weeksBack=+e.target.value;draw();$('period-'+weeksBack).focus()});
+$('weeks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wk=b.dataset.w;show('plan')}});
+for(const f of['filters','period','uform'])$(f).addEventListener('submit',e=>e.preventDefault());
+$('filters').addEventListener('change',e=>{const{name,value,checked}=e.target;
+ if(name==='tools')S.tools=Object.keys(TOOLS).filter(t=>t===value?checked:S.tools.includes(t));
+ else if(name==='focus')S.focus=PARTS.filter(x=>x===value?checked:S.focus.includes(x));
+ else if(name==='easy'||name==='quiet')S[name]=checked?1:0;else S[name]=+value;
+ S.swap={};if(name==='level')S.adj=0;save();readLog();if(log[thisWeek()]){log[thisWeek()].c=clean(S);writeLog()}draw()});
+$('tog').addEventListener('click',()=>{S.open=S.open?0:1;save();draw()});
+const go=n=>{wk=key(date(shown,n*7));draw()};
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+addEventListener('storage',e=>{if(e.key===LOG||e.key===WKEY){readLog();readW();draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){readLog();readW();draw()}});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=+b.dataset.d;draw();$('day-'+day).focus()}});
+$('plan').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;
+ readLog();const got=view(shown,day).got.filter(x=>x!==id);if(e.target.checked)got.push(id);setTicks(got);draw();$('ck-'+id)?.focus()});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.copy)return copyName(b.dataset.copy);
+ if(b.id==='start'){openRun();return}
+ if(b.dataset.rate){rate(shown,day,b.dataset.rate);draw();$('rate-'+b.dataset.rate)?.focus();return}
+ if(b.id==='redo'){readLog();const u=keepLog();setTicks([]);draw();toast(T().cleared,u);$('day-'+day).focus();return}
+ if(b.id==='all'){readLog();const u=keepLog(),v=view(shown,day);setTicks(v.full?[]:v.rs.map(r=>r.id));draw();if(v.full)toast(T().cleared,u);$('all')?.focus();return}
+ const k=b.dataset.k,s=day+k;readLog();const was=view(shown,day),u=keepLog();const w=log[shown],rec=w?.d[day],past=shown<thisWeek(),c=rec?rec.c:past&&w?w.c:S,n=(c.swap[s]||0)+1;
+ c.swap[s]=n;if(!past)S.swap[s]=n;
+ if(rec){rec.t=rec.t.filter(x=>x!==k);if(!rec.t.length)delete w.d[day];if(!Object.keys(w.d).length)delete log[shown]}
+ if(w)writeLog();if(!past||!w)S.swap[s]=n;save();draw();$('swap-'+k)?.focus();
+ const is=view(shown,day),miss=(a,b)=>a.rs.filter(x=>x.k!==undefined&&!b.rs.some(y=>y.id===x.id)).map(x=>x.n).join(', '),out=miss(was,is),inn=miss(is,was);
+ const m=[out&&T().swapOut(out),inn&&T().swapIn(inn),is.rounds!==was.rounds&&is.rounds&&T().swapR(is.rounds)].filter(Boolean).join(' ');if(m)toast(m,u)});
+const copy=async s=>{try{await navigator.clipboard.writeText(s);toast(T().copied)}catch{$('out').value=s;$('out').hidden=false;$('out').select();toast(T().manual)}};
+$('copy').addEventListener('click',()=>copy(text()));$('rcopy').addEventListener('click',()=>copy(reportText()));
+// Ratings nudge S.adj; the change made is kept with the day so it can be taken back
+function rate(week,d,f){readLog();const rec=log[week]?.d[d];if(!rec)return;const from=adjOk(S.adj-(rec.a||0)),to=adjOk(from+{easy:1,ok:0,hard:-1}[f]);rec.f=f;rec.a=to-from;S.adj=to;save();writeLog()}
+function rateBox(rec){const t=T(),f=rec?.f;return`<div class="rate"><b>${t.rateQ}</b><div class="opts">${Object.entries(t.rates).map(([k,l])=>`<button type="button" id="rate-${k}" data-rate="${k}" aria-pressed="${f===k}"${f===k?' class="go"':''}>${l}</button>`).join('')}</div>${f?`<p role="status">${f==='easy'&&!rec.a?t.top:f==='hard'&&!rec.a?t.floor:t.rated[f]}</p>`:''}</div>`}
+// Workout mode. A run is a list of steps: {id, n:name, h:how, s:seconds} is timed, {id, n, h, a:amount} waits for Done; rests have no id
+const RKEY='workout-picker-run';let run=null,tick=0,lock=null;
+const runSave=()=>{try{run?localStorage.setItem(RKEY,JSON.stringify({...run,end:0})):localStorage.removeItem(RKEY)}catch{}};
+function savedRun(){let o=run;if(!o)try{o=JSON.parse(localStorage.getItem(RKEY))}catch{}
+ return obj(o)&&o.wk===shown&&o.day===day&&o.on===key(new Date())&&o.lang===S.lang&&o.cfg===runCfg()&&Array.isArray(o.st)&&o.st.every(obj)&&Number.isInteger(o.i)&&o.st[o.i]?o:null}
+const runCfg=()=>JSON.stringify(clean(cfgOf(shown,day)||S));
+function steps(){
+ const got=view(shown,day).got;
+ return as(cfgOf(shown,day),()=>{const t=T(),w=build(day),st=[];
+  if(!w)return[{id:'walk',n:t.walk,h:restText(),s:walkMin()*60}];
+  const q=S.quiet?2:1,todo=w.items.filter(i=>!got.includes(i.k));
+  if(!got.includes('warm'))st.push({id:'warm',n:t.warm[0],h:t.warm[1],s:w.warm*60});
+  if(todo.length)st.push({n:t.ready,s:10});
+  if(w.type==='S')for(let r=1;r<=w.rounds;r++)todo.forEach((i,j)=>{const x=i.x,o={id:i.k,n:nm(x),h:how(x),r:t.round(r,w.rounds)};
+   if(x.f.includes('s')){if(x.f.includes('e'))st.push({...o,n:o.n+', '+t.sideN(1),s:reps(x)},{n:t.swapSide,s:8,r:o.r},{...o,n:o.n+', '+t.sideN(2),s:reps(x)});else st.push({...o,s:reps(x)})}
+   else st.push({...o,a:amount(x).filter(Boolean).join(' ')});
+   if(r<w.rounds||j<todo.length-1)st.push({n:t.restN,s:w.rest,r:o.r})});
+  else for(const i of todo){const x=i.x;
+   if(w.steady)st.push({id:i.k,n:nm(x),h:t.steady(S.quiet&&!x.t),s:w.min*60});
+   else for(let r=1;r<=w.rounds;r++){const[a,b]=bursts(x),o={id:i.k,r:t.round(r,w.rounds)};st.push({...o,n:nm(x)+': '+t.hard,h:a,s:w.hard},{...o,n:nm(x)+': '+t.easyGo,h:b,s:w.soft})}}
+  if(w.extra>0&&!got.includes('finish'))st.push({id:'finish',n:t.finish[0],h:t.finish[q],s:w.extra*60});
+  if(!got.includes('cool'))st.push({id:'cool',n:t.cool[0],h:t.cool[q],s:w.cool*60});
+  return st});
+}
+const clock=n=>n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):String(n);
+const leftNow=()=>run.end?Math.max(0,Math.ceil((run.end-Date.now())/1000)):run.left;
+async function wake(on){try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock)await lock.release()}catch{}}
+function openRun(){
+ const o=savedRun();run=o?{...o,end:0,skip:Array.isArray(o.skip)?o.skip:[]}:{wk:shown,day,on:key(new Date()),lang:S.lang,cfg:runCfg(),st:steps(),i:0,skip:[],end:0,left:0,over:false};
+ if(!o)run.left=run.st[0].s||0;
+ $('player').showModal();if(run.st[run.i].s)run.end=Date.now()+run.left*1000;
+ clearInterval(tick);tick=setInterval(beat,200);wake(true);runSave();drawRun();$('rmain').focus();
+}
+function closeRun(){clearInterval(tick);wake(false);if(run&&!run.over){run.left=leftNow();run.end=0;runSave()}run=null;$('rnext').textContent='';if($('player').open)$('player').close();draw();($('start')||document.querySelector('.rate button')||$('all'))?.focus()}
+function beat(){if(!run||run.over||!run.end)return;const n=leftNow();$('big').textContent=clock(n);if(n<=0){flash();move(1,false)}}
+let fl=0;function flash(){$('player').classList.add('flash');clearTimeout(fl);fl=setTimeout(()=>$('player').classList.remove('flash'),450)}
+function move(by,skipped){
+ const st=run.st,cur=st[run.i];
+ if(by>0&&cur.id){run.skip=run.skip.filter(x=>x!==run.i);if(skipped)run.skip.push(run.i);
+  const all=st.map((x,i)=>x.id===cur.id?i:-1).filter(i=>i>=0);
+  if(run.i===all[all.length-1]&&!all.some(i=>run.skip.includes(i)))tickRun(cur.id)}
+ const paused=cur.s&&!run.end;run.i+=by;
+ if(run.i>=st.length){run.over=true;run.end=0;clearInterval(tick);wake(false);try{localStorage.removeItem(RKEY)}catch{}}
+ else{const n=st[run.i];run.left=n.s||0;run.end=n.s&&!(paused&&by<0)?Date.now()+n.s*1000:0;runSave()}
+ drawRun();
+}
+// Ticks go to the day the workout was started on, even past midnight
+function tickRun(id){const a=shown,b=day;shown=run.wk;day=run.day;readLog();const g=view(shown,day).got;if(!g.includes(id))setTicks([...g,id]);run.cfg=runCfg();shown=a;day=b}
+function drawRun(){
+ const t=T(),c=run.st[run.i];$('rstop').textContent=run.over?'':t.stop;$('rstop').hidden=run.over;$('ctl').hidden=false;
+ $('rbar').style.width=Math.min(run.i,run.st.length)/run.st.length*100+'%';
+ if(run.over){const rec=log[run.wk]?.d[run.day],v=view(run.wk,run.day);$('rpos').textContent='';$('rname').textContent=t.over;$('big').className='';$('big').textContent='✓';$('rhow').textContent=run.skip.length?t.overSkip:t.overHow;
+  $('rnext').innerHTML='';if(v.full&&v.type!=='R')$('rnext').innerHTML=rateBox(rec);
+  $('rback').hidden=$('rskip').hidden=true;$('rmain').textContent=t.finishB;$('rmain').style.gridColumn='1/-1';return}
+ $('rback').hidden=$('rskip').hidden=false;$('rmain').style.gridColumn='';
+ $('rpos').textContent=[c.r,t.step(run.i+1,run.st.length)].filter(Boolean).join(' · ');
+ $('rname').textContent=c.n;$('big').className=c.s?'':'reps';$('big').textContent=c.s?clock(leftNow()):c.a;$('rhow').textContent=c.h||'';
+ const nx=run.st.slice(run.i+1).find(x=>x.id);$('rnext').textContent=nx?t.nextUp(nx.n+(nx.a?', '+nx.a:'')):'';
+ $('rback').textContent=t.back;$('rback').disabled=!run.i;$('rskip').textContent=t.skip;$('rmain').textContent=c.s?(run.end?t.pause:t.go):t.done;
+}
+$('rmain').addEventListener('click',()=>{if(run.over)return closeRun();const c=run.st[run.i];if(!c.s)return move(1,false);if(run.end){run.left=leftNow();run.end=0}else run.end=Date.now()+run.left*1000;runSave();drawRun()});
+$('rskip').addEventListener('click',()=>move(1,true));$('rback').addEventListener('click',()=>move(-1,false));$('rstop').addEventListener('click',closeRun);
+$('rnext').addEventListener('click',e=>{const f=e.target.dataset.rate;if(f){rate(run.wk,run.day,f);drawRun();$('rnext').querySelector(`[data-rate=${f}]`).focus()}});
+$('player').addEventListener('cancel',e=>{e.preventDefault();closeRun()});
+addEventListener('pagehide',()=>{if(run&&!run.over){run.left=leftNow();runSave()}});
+document.addEventListener('visibilitychange',()=>{if(run&&!run.over&&!document.hidden)wake(true)});
+// Backup is plain text, because a page here cannot save files
+$('bcopy').addEventListener('click',()=>{readLog();readW();copy(JSON.stringify({app:'workout-picker',v:1,settings:S,log,weight:W}))});
+$('bval').addEventListener('input',()=>$('berr').hidden=true);
+$('bform').addEventListener('submit',e=>{e.preventDefault();let o;try{o=JSON.parse($('bval').value.trim())}catch{}
+ if(!obj(o)||o.app!=='workout-picker'||!obj(o.settings)||!obj(o.log)||!obj(o.weight))return err('berr',T().bBad,'bval');
+ readLog();readW();const old=JSON.stringify({S,log,W});
+ const put=()=>{writeLog();writeW();save();controls()};
+ S.swap={};use(o.settings);log=cleanLog(o.log);W=cleanW(o.weight);put();$('bval').value='';aimKg=null;fillAim();draw();
+ toast(T().bDone(Object.keys(W.w).length,Object.keys(log).length),()=>{const x=JSON.parse(old);S=x.S;log=x.log;W=x.W;put()})});
+const AF=['acm','aft','ain','aage','anow'];
+const start=d=>{try{use(JSON.parse(localStorage.getItem('workout-picker')))}catch{}
+ if(d?.S){use(d.S);if(D[d.day])day=d.day}readLog();readW();if(d?.fail&&d.log){fail=true;log=cleanLog(d.log);W=cleanW(d.W)}if(TABS.includes(d?.tab))tab=d.tab;if([4,12,0].includes(d?.weeksBack))weeksBack=d.weeksBack;if(d?.wd){dated=true;$('wdate').value=d.wd}if(d?.wv)$('wval').value=d.wv;if(d?.bv)$('bval').value=d.bv;if(Array.isArray(d?.af))AF.forEach((i,j)=>$(i).value=d.af[j]||'');if(okKg(d?.aimKg)&&W.h&&W.age)aimKg=d.aimKg;if(d?.ao)$('aim').open=true;if(typeof d?.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.wk))wk=d.wk;controls();draw();route()};
+const hot=window.claude?.hot;hot?.snapshot(()=>({S,day,wk,fail,log:fail?log:null,W:fail?W:null,tab,weeksBack,wd:dated?$('wdate').value:'',wv:$('wval').value,bv:$('bval').value,af:AF.map(i=>$(i).value),ao:$('aim').open,aimKg}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}</script></body></html>
