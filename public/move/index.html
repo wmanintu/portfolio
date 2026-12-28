@@ -190,7 +190,7 @@ li h3 label{cursor:pointer;display:inline}.done h3{text-decoration:line-through}
 <dialog id="player" aria-labelledby="rname"><div id="run">
 <div class="top"><span id="rpos"></span><button type="button" id="rstop"></button></div>
 <i><u id="rbar"></u></i>
-<div id="mid"><h2 id="rname" role="status"></h2><div id="big"></div><p id="rhow"></p><p id="rnext"></p></div>
+<div id="mid"><h2 id="rname" role="status"></h2><div id="big"></div><p id="rhow"></p><a class="btn" id="rvid" target="_blank" rel="noopener" hidden></a><p id="rnext"></p></div>
 <div id="ctl"><button type="button" id="rback"></button><button type="button" id="rmain" class="go"></button><button type="button" id="rskip"></button></div>
 </div></dialog>
 <div id="toast" hidden><span id="msg" role="status"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
@@ -572,7 +572,7 @@ const TH={
 };
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 const L={
-en:{...EN,d_steps:o=>[`Open ${ext('https://console.cloud.google.com/projectcreate','Google Cloud')}, sign in and create a project. Any name works, such as Move.`,`Open the ${ext('https://console.cloud.google.com/apis/library/drive.googleapis.com','Google Drive API')} page, check that your project is selected at the top, and choose <b>Enable</b>.`,`Open ${ext('https://console.cloud.google.com/auth/overview','Google Auth platform')} and choose <b>Get started</b>. Enter an app name and your email, and choose <b>External</b> for the audience.`,`Open <b>Audience</b> and choose <b>Publish app</b>. This only lets your sign-in keep working. It does not share your data.`,`Open <b>Clients</b>, choose <b>Create client</b>, then <b>Web application</b>. Under <b>Authorized JavaScript origins</b>, add this address:<br><b>${o}</b><br><button type="button" id="dorg">Copy address</button>`,`Choose <b>Create</b>, copy the <b>client ID</b> and paste it below. You do not need the client secret, so do not paste it here.`],
+en:{...EN,watch:(p,own)=>(p?'Pause and watch ':'Watch ')+(own?'a video':'the next exercise'),d_steps:o=>[`Open ${ext('https://console.cloud.google.com/projectcreate','Google Cloud')}, sign in and create a project. Any name works, such as Move.`,`Open the ${ext('https://console.cloud.google.com/apis/library/drive.googleapis.com','Google Drive API')} page, check that your project is selected at the top, and choose <b>Enable</b>.`,`Open ${ext('https://console.cloud.google.com/auth/overview','Google Auth platform')} and choose <b>Get started</b>. Enter an app name and your email, and choose <b>External</b> for the audience.`,`Open <b>Audience</b> and choose <b>Publish app</b>. This only lets your sign-in keep working. It does not share your data.`,`Open <b>Clients</b>, choose <b>Create client</b>, then <b>Web application</b>. Under <b>Authorized JavaScript origins</b>, add this address:<br><b>${o}</b><br><button type="button" id="dorg">Copy address</button>`,`Choose <b>Create</b>, copy the <b>client ID</b> and paste it below. You do not need the client secret, so do not paste it here.`],
  d_bad:'That is not a client ID. It ends with .apps.googleusercontent.com.',d_load:'Could not reach Google. Check your internet connection and try again.',d_block:'Your browser blocked the Google window. Allow pop-ups for this page, then try again.',d_closed:'The Google window closed before it finished. If it showed an error, check the client ID, and check that the address in step 5 matches exactly. New settings can take a few minutes to start working.',d_perm:'Move was not given permission to save its file. Try again and allow Google Drive access.',d_api:'The Google Drive API is not on for your project. Do step 2, wait a few minutes and try again.',d_file:'The Move file in your Drive cannot be read, so nothing was changed. Rename it or move it to the trash in Drive, then sync again to make a new one.',d_new:'The Move file in your Drive was saved by a newer version. Refresh this page and sync again.',d_fail:'Google Drive did not answer properly. Your data is still safe in this browser. Try again later.',d_store:'This browser is not letting the page save, so sync is off.',
  d_busy:'Syncing…',d_ok:x=>`Synced ${x}. The file is called Move data.json in your Google Drive.`,d_wait:x=>x?`Last synced ${x}. Tap Sync now to sync again.`:'Not synced yet. Tap Sync now.',d_done:'Synced with Google Drive.',d_bye:'Disconnected. Your data stays in this browser, and the file stays in your Drive.',
  a_now:u=>`Weight now in ${u}`,bgs:['General','Asian background'],a_bad:'Check your height. It should be between 120 and 230 cm (about 4 ft to 7 ft 6 in).',a_badAge:'Enter your age in years, for example 35.',
@@ -608,7 +608,7 @@ en:{...EN,d_steps:o=>[`Open ${ext('https://console.cloud.google.com/projectcreat
  restWalk:(m,q)=>q?`Rest from training, and do ${m} minutes of brisk walking, outside or softly on the spot indoors. Split it up if that is easier.`:`Rest from training, and take a brisk ${m}-minute walk. Split it into shorter walks if that is easier.`,restFree:'Rest from training. An easy walk is fine if you feel like it.',
  total:(f,m,v)=>`<b>Your week:</b> ${f} workouts make ${m} minutes. `+(v?`Health guidelines suggest at least 150 minutes of activity a week, so walk ${v} minutes on each rest day to get there.`:'That meets the 150 minutes of activity a week that health guidelines suggest.'),
  noisy:x=>`Too noisy, so left out while quiet is on: ${x.toLowerCase()}.`,plan:'Weekly workout plan',copied:'Copied.',manual:'Select the text below and copy it.'},
-th:{d_sync:'ซิงค์',d_title:'บันทึกและซิงค์กับ Google Drive',d_intro:'เก็บข้อมูลเป็นไฟล์ใน Google Drive ของคุณเองและใช้ได้หลายอุปกรณ์ ฟรี และจะใช้หรือไม่ก็ได้',d_once:'Google ต้องให้ตั้งค่าครั้งแรก ใช้เวลาประมาณ 10 นาที ทำบนคอมพิวเตอร์จะง่ายที่สุด ทำเพียงครั้งเดียว ส่วนอุปกรณ์อื่นให้วาง Client ID เดียวกัน',d_id:'<b>Client ID ของคุณ</b>',d_go:'เชื่อมต่อ Google Drive',d_now:'ซิงค์ตอนนี้',d_copy:'คัดลอก Client ID',d_off:'ยกเลิกการเชื่อมต่อ',d_tap:'ขณะเปิดแอปอยู่ ข้อมูลที่เปลี่ยนจะบันทึกลง Drive เองประมาณหนึ่งชั่วโมง หลังจากนั้น หรือเมื่อเปิดแอปใหม่ ให้แตะซิงค์ที่ด้านบน',
+th:{watch:(p,own)=>(p?'พักแล้วดูวิดีโอ':'ดูวิดีโอ')+(own?'ท่านี้':'ท่าถัดไป'),d_sync:'ซิงค์',d_title:'บันทึกและซิงค์กับ Google Drive',d_intro:'เก็บข้อมูลเป็นไฟล์ใน Google Drive ของคุณเองและใช้ได้หลายอุปกรณ์ ฟรี และจะใช้หรือไม่ก็ได้',d_once:'Google ต้องให้ตั้งค่าครั้งแรก ใช้เวลาประมาณ 10 นาที ทำบนคอมพิวเตอร์จะง่ายที่สุด ทำเพียงครั้งเดียว ส่วนอุปกรณ์อื่นให้วาง Client ID เดียวกัน',d_id:'<b>Client ID ของคุณ</b>',d_go:'เชื่อมต่อ Google Drive',d_now:'ซิงค์ตอนนี้',d_copy:'คัดลอก Client ID',d_off:'ยกเลิกการเชื่อมต่อ',d_tap:'ขณะเปิดแอปอยู่ ข้อมูลที่เปลี่ยนจะบันทึกลง Drive เองประมาณหนึ่งชั่วโมง หลังจากนั้น หรือเมื่อเปิดแอปใหม่ ให้แตะซิงค์ที่ด้านบน',
  d_steps:o=>[`เปิด ${ext('https://console.cloud.google.com/projectcreate','Google Cloud')} ลงชื่อเข้าใช้แล้วสร้างโปรเจกต์ ตั้งชื่ออะไรก็ได้ เช่น Move`,`เปิดหน้า ${ext('https://console.cloud.google.com/apis/library/drive.googleapis.com','Google Drive API')} ดูว่าเลือกโปรเจกต์ของคุณไว้ด้านบน แล้วกด <b>Enable</b> (เปิดใช้)`,`เปิด ${ext('https://console.cloud.google.com/auth/overview','Google Auth platform')} แล้วกด <b>Get started</b> (เริ่มต้น) ใส่ชื่อแอปและอีเมลของคุณ และเลือกผู้ใช้แบบ <b>External</b> (ภายนอก)`,`เปิด <b>Audience</b> แล้วกด <b>Publish app</b> (เผยแพร่แอป) เพื่อให้การลงชื่อเข้าใช้ทำงานต่อเนื่อง ไม่ได้เป็นการแชร์ข้อมูลของคุณ`,`เปิด <b>Clients</b> กด <b>Create client</b> แล้วเลือก <b>Web application</b> ในช่อง <b>Authorized JavaScript origins</b> ให้เพิ่มที่อยู่นี้<br><b>${o}</b><br><button type="button" id="dorg">คัดลอกที่อยู่</button>`,`กด <b>Create</b> คัดลอก <b>Client ID</b> มาวางด้านล่าง ไม่ต้องใช้ Client secret จึงไม่ควรนำมาวางที่นี่`],
  d_bad:'ไม่ใช่ Client ID ที่ถูกต้อง ต้องลงท้ายด้วย .apps.googleusercontent.com',d_load:'ติดต่อ Google ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',d_block:'เบราว์เซอร์บล็อกหน้าต่างของ Google อนุญาตป๊อปอัปสำหรับหน้านี้แล้วลองอีกครั้ง',d_closed:'หน้าต่างของ Google ปิดก่อนเสร็จ ถ้ามีข้อผิดพลาดแสดงอยู่ ให้ตรวจสอบ Client ID และที่อยู่ในข้อ 5 ว่าตรงกันทุกตัวอักษร การตั้งค่าใหม่อาจใช้เวลาสองสามนาที',d_perm:'แอปไม่ได้รับสิทธิ์บันทึกไฟล์ ลองอีกครั้งและอนุญาตการเข้าถึง Google Drive',d_api:'โปรเจกต์ของคุณยังไม่ได้เปิดใช้ Google Drive API ทำข้อ 2 รอสองสามนาทีแล้วลองอีกครั้ง',d_file:'อ่านไฟล์ของแอปใน Drive ไม่ได้ จึงไม่ได้เปลี่ยนแปลงอะไร เปลี่ยนชื่อไฟล์หรือย้ายไปถังขยะใน Drive แล้วซิงค์อีกครั้งเพื่อสร้างไฟล์ใหม่',d_new:'ไฟล์ใน Drive บันทึกจากแอปเวอร์ชันใหม่กว่า รีเฟรชหน้านี้แล้วซิงค์อีกครั้ง',d_fail:'Google Drive ตอบกลับไม่ถูกต้อง ข้อมูลยังอยู่ในเบราว์เซอร์นี้ ลองใหม่ภายหลัง',d_store:'เบราว์เซอร์นี้ไม่ให้หน้านี้บันทึกข้อมูล จึงซิงค์ไม่ได้',
  d_busy:'กำลังซิงค์…',d_ok:x=>`ซิงค์แล้วเมื่อ ${x} ไฟล์ชื่อ Move data.json อยู่ใน Google Drive ของคุณ`,d_wait:x=>x?`ซิงค์ล่าสุดเมื่อ ${x} แตะซิงค์ตอนนี้เพื่อซิงค์อีกครั้ง`:'ยังไม่ได้ซิงค์ แตะซิงค์ตอนนี้',d_done:'ซิงค์กับ Google Drive แล้ว',d_bye:'ยกเลิกการเชื่อมต่อแล้ว ข้อมูลยังอยู่ในเบราว์เซอร์นี้ และไฟล์ยังอยู่ใน Drive ของคุณ',
@@ -659,6 +659,7 @@ th:{d_sync:'ซิงค์',d_title:'บันทึกและซิงค์
  noisy:x=>`เสียงดังเกินไป จึงไม่ใช้เมื่อเปิดโหมดเงียบ: ${x}`,plan:'แผนออกกำลังกายประจำสัปดาห์',copied:'คัดลอกแล้ว',manual:'เลือกข้อความด้านล่างแล้วคัดลอก'}};
 const T=()=>L[S.lang],nm=x=>S.lang==='th'?TH[x.n][0]:x.n,how=x=>S.lang==='th'?TH[x.n][1]:x.h,bursts=x=>S.lang==='th'?TH[x.n].slice(1):[x.a,x.b];
 const has=t=>!t||S.tools.includes(t);
+const videos=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent('how to do '+n+' exercise');
 const uses=x=>x.t?T().tools[x.t]:T().none;
 const pick=(list,i)=>list[i%list.length];
 // adj comes from the workout ratings: 1 rep or 5 seconds a step, half as fast for very low reps
@@ -834,7 +835,7 @@ function drawEx(){
  const t=T(),x=exNow,b=BODY[x.n],f=FAM[S.lang][b?b.f:'cardio'],th=S.lang==='th';
  const h=b?how(x):x.a?t.burstHow(bursts(x),...[[30,60],[40,50],[40,30]][S.level-1]):t.steady(S.quiet);
  $('v-ex').innerHTML=`<div><a class="btn" href="#my-${from}">‹ ${t.backPlan}</a></div><div><h2 id="xname" tabindex="-1" style="outline:0">${nm(x)}</h2>${th?`<p class="hint" lang="en">${x.n}</p>`:''}</div>
-<div class="opts"><button type="button" data-copy="${nm(x)}">${t.copyName}</button>${th?`<button type="button" data-copy="${x.n}">${t.copyEn}</button>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('how to do '+x.n+' exercise')}">${t.video}</a></div>
+<div class="opts"><button type="button" data-copy="${nm(x)}">${t.copyName}</button>${th?`<button type="button" data-copy="${x.n}">${t.copyEn}</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${videos(x.n)}">${t.video}</a></div>
 <h3>${t.x_what}</h3><p>${f[0]}</p><h3>${t.x_how}</h3><p>${h}</p><h3>${t.x_wrong}</h3><p>${f[1]}</p><h3>${t.x_easy}</h3><p>${f[2]}</p>
 <h3>${t.x_parts}</h3><p>${b?b.b.map(k=>t.parts[k==='legs'&&b.f!=='calf'?'thighs':k]).join(', '):t.heart}</p><h3>${t.x_need}</h3><p>${x.t?`<a href="#${toolSlug(x.t)}" style="color:inherit">${uses(x)}</a>`:uses(x)}</p>${b&&x.l<=S.level?`<h3>${t.x_amount}</h3><p>${amount(x).filter(Boolean).join(' ')}</p>`:''}<p>${t.x_stop}</p>`;
 }
@@ -1003,17 +1004,17 @@ const runCfg=()=>JSON.stringify(clean(cfgOf(shown,day)||S));
 function steps(){
  const got=view(shown,day).got;
  return as(cfgOf(shown,day),()=>{const t=T(),w=build(day),st=[];
-  if(!w)return[{id:'walk',n:t.walk,h:restText(),s:walkMin()*60}];
+  if(!w)return[{id:'walk',x:WALK.n,n:t.walk,h:restText(),s:walkMin()*60}];
   const q=S.quiet?2:1,todo=w.items.filter(i=>!got.includes(i.k));
   if(!got.includes('warm'))st.push({id:'warm',n:t.warm[0],h:t.warm[1],s:w.warm*60});
   if(todo.length)st.push({n:t.ready,s:10});
-  if(w.type==='S')for(let r=1;r<=w.rounds;r++)todo.forEach((i,j)=>{const x=i.x,o={id:i.k,n:nm(x),h:how(x),r:t.round(r,w.rounds)};
+  if(w.type==='S')for(let r=1;r<=w.rounds;r++)todo.forEach((i,j)=>{const x=i.x,o={id:i.k,x:x.n,n:nm(x),h:how(x),r:t.round(r,w.rounds)};
    if(x.f.includes('s')){if(x.f.includes('e'))st.push({...o,n:o.n+', '+t.sideN(1),s:reps(x)},{n:t.swapSide,s:8,r:o.r},{...o,n:o.n+', '+t.sideN(2),s:reps(x)});else st.push({...o,s:reps(x)})}
    else st.push({...o,a:amount(x).filter(Boolean).join(' ')});
    if(r<w.rounds||j<todo.length-1)st.push({n:t.restN,s:w.rest,r:o.r})});
   else for(const i of todo){const x=i.x;
-   if(w.steady)st.push({id:i.k,n:nm(x),h:t.steady(S.quiet&&!x.t),s:w.min*60});
-   else for(let r=1;r<=w.rounds;r++){const[a,b]=bursts(x),o={id:i.k,r:t.round(r,w.rounds)};st.push({...o,n:nm(x)+': '+t.hard,h:a,s:w.hard},{...o,n:nm(x)+': '+t.easyGo,h:b,s:w.soft})}}
+   if(w.steady)st.push({id:i.k,x:x.n,n:nm(x),h:t.steady(S.quiet&&!x.t),s:w.min*60});
+   else for(let r=1;r<=w.rounds;r++){const[a,b]=bursts(x),o={id:i.k,x:x.n,r:t.round(r,w.rounds)};st.push({...o,n:nm(x)+': '+t.hard,h:a,s:w.hard},{...o,n:nm(x)+': '+t.easyGo,h:b,s:w.soft})}}
   if(w.extra>0&&!got.includes('finish'))st.push({id:'finish',n:t.finish[0],h:t.finish[q],s:w.extra*60});
   if(!got.includes('cool'))st.push({id:'cool',n:t.cool[0],h:t.cool[q],s:w.cool*60});
   return st});
@@ -1042,7 +1043,10 @@ function move(by,skipped){
 }
 // Ticks go to the day the workout was started on, even past midnight
 function tickRun(id){const a=shown,b=day;shown=run.wk;day=run.day;readLog();const g=view(shown,day).got;if(!g.includes(id))setTicks([...g,id]);run.cfg=runCfg();shown=a;day=b}
+// During an exercise the video link is for that exercise, and during a rest for the next one
+const runVideo=()=>{const c=run.st[run.i];return run.over||c.id&&!c.x?null:c.x?c:run.st.slice(run.i+1).find(x=>x.id)};
 function drawRun(){
+ const vid=runVideo();$('rvid').hidden=!vid?.x;if(vid?.x){const own=vid===run.st[run.i];$('rvid').href=videos(vid.x);$('rvid').textContent=T().watch(run.end>0,own)}
  const t=T(),c=run.st[run.i];$('rstop').textContent=run.over?'':t.stop;$('rstop').hidden=run.over;$('ctl').hidden=false;
  $('rbar').style.width=Math.min(run.i,run.st.length)/run.st.length*100+'%';
  if(run.over){const rec=log[run.wk]?.d[run.day],v=view(run.wk,run.day);$('rpos').textContent='';$('rname').textContent=t.over;$('big').className='';$('big').textContent='✓';$('rhow').textContent=run.skip.length?t.overSkip:t.overHow;
@@ -1055,6 +1059,9 @@ function drawRun(){
  $('rback').textContent=t.back;$('rback').disabled=!run.i;$('rskip').textContent=t.skip;$('rmain').textContent=c.s?(run.end?t.pause:t.go):t.done;
 }
 $('rmain').addEventListener('click',()=>{if(run.over)return closeRun();const c=run.st[run.i];if(!c.s)return move(1,false);if(run.end){run.left=leftNow();run.end=0}else run.end=Date.now()+run.left*1000;runSave();drawRun()});
+// Opening a video pauses the timer; Continue picks up where it stopped
+const pauseRun=()=>{if(run&&!run.over&&run.end){run.left=leftNow();run.end=0;runSave();drawRun()}};
+$('rvid').addEventListener('click',pauseRun);$('rvid').addEventListener('auxclick',pauseRun);
 $('rskip').addEventListener('click',()=>move(1,true));$('rback').addEventListener('click',()=>move(-1,false));$('rstop').addEventListener('click',closeRun);
 $('rnext').addEventListener('click',e=>{const f=e.target.dataset.rate;if(f){rate(run.wk,run.day,f);drawRun();$('rnext').querySelector(`[data-rate=${f}]`).focus()}});
 $('player').addEventListener('cancel',e=>{e.preventDefault();closeRun()});
