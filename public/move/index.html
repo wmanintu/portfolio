@@ -492,6 +492,7 @@ const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
 const WEEK={2:{0:'S',3:'S'},3:{0:'S',2:'C',4:'S'},4:{0:'S',1:'C',3:'S',4:'C'},5:{0:'S',1:'C',2:'S',4:'C',5:'S'},6:{0:'S',1:'C',2:'S',3:'C',4:'S',5:'C'}};
 let changed=()=>{}; // set by the Google Drive sync below, called after every save
 let S={tools:[],focus:[],level:1,mins:30,freq:3,easy:0,quiet:1,adj:0,swap:{},look:0,open:1,lang:(navigator.language||'').startsWith('th')?'th':'en'},day=(new Date().getDay()+6)%7;
+const FRESH=JSON.parse(JSON.stringify(S)); // the untouched choices, before anything saved is read
 const MAXADJ=4,MINADJ=-3,adjOk=a=>Number.isInteger(a)?Math.max(MINADJ,Math.min(MAXADJ,a)):0;
 const use=o=>{if(!o||typeof o!=='object')return;
  if(Array.isArray(o.tools))S.tools=o.tools.filter(t=>TOOLS[t]);
@@ -1114,10 +1115,11 @@ const unflat=o=>{const s={},l={},w={w:{}};for(const k in o){const[t,a,b]=k.split
   if(t==='s')s[a]=v;else if(t==='w')w[a]=v;else if(t==='k')w.w[a]=v;else if(t==='d')((l[a]||={d:{}}).d[b]=v)}
  for(const k in l)l[k].c=JSON.parse(o['c.'+k]||'null')||Object.values(l[k].d)[0].c;return{s,l,w}};
 // base is what both sides had after this device last synced. A side that still equals it did not change.
-function merge(base,a,b){const o={};
+function merge(base,a,b){const o={},plain=(k,v)=>k[0]==='s'&&v===JSON.stringify(FRESH[k.slice(2)]);
  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[k],y=b[k];let v;
   if(x===y)v=x;else if(base&&x===base[k])v=y;else if(base&&y===base[k])v=x;
   else if(x===undefined||y===undefined)v=x??y;
+  else if(!base&&plain(k,y))v=x; // on a first connect, a filter someone chose beats one nobody touched
   else if(k[0]==='d')v=JSON.parse(y).t.length>JSON.parse(x).t.length?y:x;
   else v=!base&&k[0]!=='k'?y:x;
   if(v!==undefined)o[k]=v}
@@ -1193,6 +1195,8 @@ $('dsteps').addEventListener('click',e=>{if(e.target.id==='dorg')copyName(locati
 $('dcopy').addEventListener('click',()=>copyName(drive.id));
 $('doff').addEventListener('click',()=>{const id=drive.id;drive=null;token='';writeD(null);$('did').value=OWN_ID?'':id;drawDrive();toast(T().d_bye)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const d=readD();if(!d||!drive||d.id!==drive.id||d.at>drive.at)drive=d;drawDrive();syncDrive()}else if(live()&&drive&&!eq(drive.base||{},mine()))syncDrive()});
+// Pick up changes from other devices while this one stays open
+setInterval(()=>{if(!document.hidden&&!document.activeElement?.matches('input:not([type=checkbox],[type=radio])'))syncDrive()},60000);
 setInterval(()=>{if(drive&&!live()&&!syncing&&$('derr').hidden)drawDrive()},60000);
 $('lang').addEventListener('click',()=>drawDrive());
 const AF=['acm','aft','ain','aage','anow'];
