@@ -138,26 +138,28 @@ const projects = [
   },
   {
     name: "KruaWai",
-    // Thai is the site's main language; English lives under /en/.
+    // The demo opens in Thai unless the address asks for English.
     site: {
-      en: "https://kruawai-site.pages.dev/en/",
-      th: "https://kruawai-site.pages.dev/",
+      en: "https://kruawai-demo.manintu-wut.workers.dev/?lang=en",
+      th: "https://kruawai-demo.manintu-wut.workers.dev/",
     },
     // The source repository is private, so no "Source code" link.
     summary: {
-      en: "A Thai-first restaurant ordering and operations app for small restaurants: owners manage menus and branches, staff take orders at the table, guests order from a QR code, and the kitchen sees tickets instantly.",
-      th: "แอปสั่งอาหารและจัดการร้านสำหรับร้านอาหารไทยขนาดเล็ก เจ้าของร้านจัดการเมนูและสาขา พนักงานสั่งอาหารที่โต๊ะ ลูกค้าสั่งผ่าน QR และออเดอร์ไปถึงครัวทันที",
+      en: "A Thai-first ordering app for small restaurants: guests order from a QR code at the table, the kitchen sees it instantly, and staff take cash or PromptPay. The live demo opens as the owner, manager, waiter, kitchen or a customer with one click.",
+      th: "แอปสั่งอาหารและจัดการร้านสำหรับร้านอาหารไทยขนาดเล็ก ลูกค้าสแกน QR สั่งเองที่โต๊ะ ครัวเห็นออเดอร์ทันที และพนักงานเก็บเงินสดหรือพร้อมเพย์ ลองใช้เดโมได้ทันที เลือกเป็นเจ้าของร้าน ผู้จัดการ พนักงานเสิร์ฟ ครัว หรือลูกค้าได้ด้วยคลิกเดียว",
     },
     detail: {
-      en: "The app covers the full service flow: QR menus, staff table orders, a kitchen display, cash and PromptPay checkout, split payments, tips, reports and multi-branch staff permissions. I built the React and Astro front ends, the Hono API on Cloudflare Workers, and the D1, R2 and Durable Objects data layer.",
-      th: "ครอบคลุมขั้นตอนการทำงานตั้งแต่เมนู QR การสั่งที่โต๊ะ จอครัว การเก็บเงินสดและ PromptPay การแบ่งชำระ ทิป รายงาน ไปจนถึงสิทธิ์พนักงานหลายสาขา ผมสร้างทั้งส่วนหน้า React และ Astro, API ด้วย Hono บน Cloudflare Workers และชั้นข้อมูล D1, R2 และ Durable Objects",
+      en: "The kitchen screen splits orders by station and times every ticket. Checkout works out change, splits bills and totals the cash for each shift. Owners copy menus between branches, set prices for each one, see sales and best sellers, and give staff a PIN that opens only the screens they need. It has light and dark modes and eight color themes. The demo data is made up and starts again every Monday. I built the React app, the manuals in Astro, and the Hono API on Cloudflare Workers, with live updates through Durable Objects.",
+      th: "จอครัวแยกออเดอร์ตามแผนกและจับเวลาทุกบัตร หน้าเก็บเงินคิดเงินทอน แบ่งจ่าย และสรุปเงินสดทุกกะ เจ้าของร้านคัดลอกเมนูระหว่างสาขา ตั้งราคาแยกแต่ละสาขา ดูยอดขายและเมนูขายดี และให้พนักงานเข้างานด้วย PIN ที่เปิดเฉพาะหน้าจอที่ต้องใช้ มีโหมดสว่างและมืด พร้อมธีมสีแปดแบบ ข้อมูลในเดโมเป็นข้อมูลสมมติและเริ่มใหม่ทุกวันจันทร์ ผมสร้างแอปด้วย React คู่มือด้วย Astro และ API ด้วย Hono บน Cloudflare Workers โดยอัปเดตข้อมูลสดผ่าน Durable Objects",
     },
     stack: [
       "React",
       "TypeScript",
+      "Vite",
       "Astro",
       "Hono",
       "Cloudflare Workers",
+      "Durable Objects",
       "D1",
       "R2",
     ],
