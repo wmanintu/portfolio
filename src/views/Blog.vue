@@ -1,17 +1,21 @@
 <template>
-  <main id="main">
-    <h1 class="page-name">{{ t.blog.title }}</h1>
+  <main id="main" class="blog">
+    <h1>{{ t.blog.title }}</h1>
     <ul>
       <li v-for="post in posts" :key="post.slug">
-        <p class="label red">
-          <time :datetime="post.date">{{ formatDate(post.date, locale) }}</time>
-        </p>
-        <h2 class="headline">
-          <RouterLink :to="{ name: 'post', params: { slug: post.slug } }">{{
-            post[locale].title
-          }}</RouterLink>
+        <h2>
+          <RouterLink :to="{ name: 'post', params: { slug: post.slug } }">
+            {{ post[locale].title }}
+          </RouterLink>
         </h2>
-        <p>{{ post[locale].summary }}</p>
+        <div class="about">
+          <p class="summary">{{ post[locale].summary }}</p>
+          <p class="date">
+            <time :datetime="post.date">{{
+              formatDate(post.date, locale)
+            }}</time>
+          </p>
+        </div>
       </li>
     </ul>
   </main>
@@ -25,71 +29,75 @@ const { locale, t } = useLocale();
 </script>
 
 <style scoped>
-.page-name {
-  padding: clamp(0.75rem, 2vw, 2rem) var(--gutter) clamp(0.75rem, 1.5vw, 1.5rem);
-  font-family: var(--display);
-  font-variation-settings: "opsz" 60;
-  font-size: clamp(5rem, 17vw, 17rem);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  text-align: center;
-  text-transform: uppercase;
+.blog {
+  padding: clamp(2rem, 6vw, 5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
 }
 
-:lang(th) .page-name {
-  font-size: clamp(4rem, 12vw, 12rem);
-  line-height: 1.45;
-  letter-spacing: 0;
+h1 {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 1.4rem + 5vw, 5.5rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 130;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.5rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem);
-  margin: 0 var(--gutter);
-  padding: 0 0 var(--space);
-  border-top: 5px solid var(--ink);
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
   list-style: none;
 }
 
+/* Rows like those of the personal projects. */
 li {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--ink);
-}
-
-li > * + * {
-  margin-top: 0.7rem;
-}
-
-/* The latest post is the lead story. */
-li:first-child {
   display: grid;
-  grid-column: 1 / -1;
-  justify-items: center;
-  padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(0.5rem, 2vw, 1.5rem);
-  border-top: 0;
-  text-align: center;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1rem clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border-top: 1px solid var(--rule);
 }
 
-li:first-child .headline {
-  max-width: 18ch;
-  font-size: var(--step-3);
+li:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
-:lang(th) li:first-child .headline {
-  max-width: 26ch;
-  font-size: clamp(2.1rem, 1.3rem + 3vw, 4.2rem);
+h2 {
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  font-variation-settings: "wdth" 120;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-li:first-child > p:last-child {
-  max-width: 34rem;
-  font-size: 1.2em;
+h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+h2 a:hover {
+  color: var(--link);
+}
+
+/* Thai vowels and tone marks need more room between lines. */
+:lang(th) h1,
+:lang(th) h2 {
+  line-height: 1.35;
+}
+
+.summary {
+  max-width: var(--measure);
+}
+
+.date {
+  margin-top: 0.5rem;
+  color: var(--muted);
 }
 
 @media (max-width: 800px) {
-  ul {
-    grid-template-columns: minmax(0, 1fr);
+  li {
+    grid-template-columns: 1fr;
   }
 }
 </style>

@@ -10,7 +10,7 @@ export const messages = {
     skipLink: "Skip to content",
     nav: {
       label: "Sections",
-      projects: "Projects",
+      projects: "Personal projects",
       blog: "Blog",
       contact: "Contact",
     },
@@ -32,7 +32,6 @@ export const messages = {
     projects: {
       title: "Personal projects",
       builtWith: "Built with",
-      picture: (name) => `A screenshot of ${name}`,
       visit: "Visit site",
       article: "How I built it",
       source: "Source code",
@@ -62,7 +61,7 @@ export const messages = {
     skipLink: "ข้ามไปยังเนื้อหา",
     nav: {
       label: "หัวข้อ",
-      projects: "ผลงาน",
+      projects: "ผลงานส่วนตัว",
       blog: "บล็อก",
       contact: "ติดต่อ",
     },
@@ -84,7 +83,6 @@ export const messages = {
     projects: {
       title: "ผลงานส่วนตัว",
       builtWith: "สร้างด้วย",
-      picture: (name) => `ภาพหน้าจอของ ${name}`,
       visit: "เข้าชมเว็บไซต์",
       article: "ผมสร้างอย่างไร",
       source: "ซอร์สโค้ด",
@@ -98,8 +96,7 @@ export const messages = {
     },
     contact: {
       title: "ติดต่อ",
-      invite:
-        "ติดต่อเรื่องงานหรือสอบถามเกี่ยวกับผล\u2060งาน อีเมลเป็นช่องทางที่ติดต่อได้เร็วที่สุด",
+      invite: "ติดต่อเรื่องงานหรือสอบถามเกี่ยวกับผลงาน อีเมลเป็นช่องทางที่ติดต่อได้เร็วที่สุด",
       zoomLabel: "ระดับการซูมแผนที่",
       mapLabel: (place) => `แผนที่กรุงเทพฯ ประเทศไทย ซูมไปที่${place}`,
       zoom: { city: "กรุงเทพฯ", country: "ประเทศไทย", world: "โลก" },
