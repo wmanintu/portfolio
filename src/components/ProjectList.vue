@@ -93,8 +93,8 @@ const projects = [
       th: "แอปวางแผนออกกำลังกายเพื่อลดน้ำหนัก บอกว่าควรทำท่าไหนและกี่ครั้ง ใช้อุปกรณ์ที่มีหรือไม่ใช้เลยก็ได้ มีแบบเงียบสำหรับคนอยู่คอนโดหรืออพาร์ตเมนต์ด้วย",
     },
     detail: {
-      en: "Pick your equipment, level, time and the body parts to focus on, and it writes a weekly plan. A workout mode guides you through each exercise and rest with a silent timer, and your ratings make the next workout easier or harder. It also explains every exercise and tool, logs your weight, suggests a healthy goal and reports your progress. Everything you save stays in your browser. Light and dark themes, and Thai and English.",
-      th: "เลือกอุปกรณ์ ระดับ เวลา และส่วนของร่างกายที่อยากเน้น แล้วแอปจะจัดแผนรายสัปดาห์ให้ มีโหมดออกกำลังกายที่พาทำทีละท่าพร้อมตัวจับเวลาแบบไม่มีเสียง และปรับครั้งต่อไปให้ง่ายขึ้นหรือยากขึ้นตามที่คุณให้คะแนน อธิบายทุกท่าและทุกอุปกรณ์ บันทึกน้ำหนัก แนะนำเป้าหมายที่เหมาะกับสุขภาพ และสรุปความคืบหน้า ข้อมูลทั้งหมดเก็บไว้ในเบราว์เซอร์ของคุณ มีโหมดสว่างและมืด ทั้งภาษาไทยและอังกฤษ",
+      en: "Pick your equipment, level, time and the body parts to focus on, and it writes a weekly plan. A workout mode guides you through each exercise and rest with a silent timer, and your ratings make the next workout easier or harder. It also explains every exercise and tool, logs your weight, suggests a healthy goal and reports your progress. Everything you save stays in your browser, and you can sync it through your own Google Drive. Light and dark themes, and Thai and English.",
+      th: "เลือกอุปกรณ์ ระดับ เวลา และส่วนของร่างกายที่อยากเน้น แล้วแอปจะจัดแผนรายสัปดาห์ให้ มีโหมดออกกำลังกายที่พาทำทีละท่าพร้อมตัวจับเวลาแบบไม่มีเสียง และปรับครั้งต่อไปให้ง่ายขึ้นหรือยากขึ้นตามที่คุณให้คะแนน อธิบายทุกท่าและทุกอุปกรณ์ บันทึกน้ำหนัก แนะนำเป้าหมายที่เหมาะกับสุขภาพ และสรุปความคืบหน้า ข้อมูลทั้งหมดเก็บไว้ในเบราว์เซอร์ของคุณ และซิงค์ผ่าน Google Drive ของคุณเองได้ มีโหมดสว่างและมืด ทั้งภาษาไทยและอังกฤษ",
     },
     stack: ["JavaScript", "HTML", "CSS", "GitHub Pages"],
   },
