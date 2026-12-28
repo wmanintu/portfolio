@@ -112,7 +112,7 @@ li h3 label{cursor:pointer;display:inline}.done h3{text-decoration:line-through}
 <button type="button" id="tog" aria-controls="filters"></button>
 <form id="filters">
 <fieldset><legend data-t="l_tools">What do you have? Leave blank for no tools.</legend><div class="opts" id="tools"></div><div class="links"><a href="#tool-guide" id="toolhelp" data-t="toolHelp">What are these tools?</a></div></fieldset>
-<fieldset><legend data-t="l_focus">Which body parts? Leave blank for full body.</legend><div class="opts" id="focus"></div><p class="hint" data-t="focusHint">Changes your strength days. This makes those muscles stronger, but fat comes off the whole body, not one spot.</p></fieldset>
+<fieldset><legend data-t="l_focus">Which body parts? Leave blank for full body.</legend><div class="opts" id="focus"></div><p class="hint" data-t="focusHint">Changes your strength days. This makes those muscles stronger, but fat comes off the whole body, not one spot. Neck work is kept to two gentle exercises a day.</p></fieldset>
 <fieldset><legend data-t="l_level">Your level</legend><div class="opts" id="level"></div></fieldset>
 <fieldset><legend data-t="l_mins">Minutes per workout</legend><div class="opts" id="mins"></div></fieldset>
 <fieldset><legend data-t="l_freq">Workouts per week</legend><div class="opts" id="freq"></div></fieldset>
@@ -251,7 +251,19 @@ const EX=[
 ["Lying heel tap","",'+',1,[8, 10, 14],"e","On your back with knees bent, lift your shoulders slightly and reach one hand toward your heel."],
 ["Slow bicycle crunch","",'+',2,[6, 8, 12],"e","On your back, bring one knee in and turn the opposite shoulder toward it. Move slowly."],
 ["Lying Y raise","",'+',1,[8, 10, 12],"","Lie face down with your arms in a Y shape. Lift your arms with thumbs up, pause, and lower."],
-["Palm press hold","",'+',1,[15, 20, 30],"s","Press your palms together in front of your chest, elbows out. Keep pressing and breathing."]
+["Palm press hold","",'+',1,[15, 20, 30],"s","Press your palms together in front of your chest, elbows out. Keep pressing and breathing."],
+["Chin tuck","",'+',1,[8, 10, 12],"","Sit tall and look straight ahead. Slide your chin straight back as if making a double chin, pause, then relax."],
+["Slow head turn","",'+',1,[5, 6, 8],"e","Sit tall. Turn your head slowly to look over one shoulder, pause, then come back to the middle."],
+["Side neck stretch","",'+',1,[15, 20, 20],"es","Sit tall and relax your shoulders. Tip one ear toward your shoulder until you feel a light stretch. Do not pull with your hand."],
+["Front neck press hold","",'+',1,[10, 10, 15],"s","Put your palm on your forehead. Press your head gently into your hand while your hand stops it moving. Keep breathing."],
+["Side neck press hold","",'+',1,[10, 10, 15],"es","Put your palm on the side of your head. Press gently into your hand without letting your head tip. Keep breathing."],
+["Back neck press hold","",'+',1,[10, 10, 15],"s","Clasp your hands behind your head. Press your head gently back into your hands without moving. Keep breathing."],
+["Straight leg raise","",'+',1,[8, 10, 15],"e","Lie on your back with one knee bent. Keep the other leg straight, lift it to the height of the bent knee, and lower slowly."],
+["Inner thigh raise","",'+',1,[8, 10, 15],"e","Lie on your side. Cross your top leg in front with the foot on the floor, then lift your straight bottom leg and lower slowly."],
+["Pillow squeeze","",'+',1,[15, 20, 30],"s","Sit or lie with your knees bent and a pillow between them. Squeeze your knees together and keep breathing."],
+["Heel dig hold","",'+',1,[15, 20, 30],"s","Lie on your back with your knees bent. Dig your heels into the floor as if pulling them toward you, without moving them."],
+["Wide-leg squat","",'+',1,[8, 12, 15],"","Stand with your feet wide and toes turned out. Bend your knees in line with your toes, then stand up."],
+["Dumbbell wide squat","db",'+',1,[8, 10, 12],"","Hold one dumbbell with both hands between your legs. Stand wide with your toes turned out, bend your knees, then stand up."]
 ].map(([n,t,p,l,r,f,h])=>({n,t,p,l,r,f,h}));
 // cardio: name, tool, joint-hard, noisy, hard effort, easy effort
 const CA=[
@@ -267,7 +279,7 @@ const CA=[
 ['Jumping jacks','',1,1,'Jump your feet out as your arms go up','step side to side slowly']
 ].map(([n,t,j,q,a,b])=>({n,t,j,q,a,b}));
 // first body part is the main one and decides which filter shows the exercise; last is the explanation family
-const PARTS=['legs','glutes','chest','shoulders','arms','back','core'],BODY={};`Goblet squat|legs glutes core|squat
+const PARTS=['legs','thighs','glutes','chest','neck','shoulders','arms','back','core'],BODY={};`Goblet squat|legs glutes core|squat
 Kettlebell goblet squat|legs glutes core|squat
 Band squat|legs glutes|squat
 Barbell front squat|legs glutes core|squat
@@ -326,7 +338,19 @@ Plank|core shoulders|brace
 Bird dog|core back glutes|brace
 Side plank|core|brace
 Lying heel tap|core|crunch
-Slow bicycle crunch|core|crunch`.split('\n').forEach(l=>{const[n,b,f]=l.split('|');BODY[n]={b:b.split(' '),f}});
+Slow bicycle crunch|core|crunch
+Chin tuck|neck|tuck
+Slow head turn|neck|turn
+Side neck stretch|neck|turn
+Front neck press hold|neck|neckhold
+Side neck press hold|neck|neckhold
+Back neck press hold|neck|neckhold
+Straight leg raise|thighs|thigh
+Inner thigh raise|thighs|thigh
+Pillow squeeze|thighs|thigh
+Heel dig hold|thighs glutes|thigh
+Wide-leg squat|thighs glutes|squat
+Dumbbell wide squat|thighs glutes|squat`.split('\n').forEach(l=>{const[n,b,f]=l.split('|');BODY[n]={b:b.split(' '),f}});
 // Tool guide: what it is and looks like, what to use at home instead, buying or safety tip
 const GEAR={en:{
 db:['A short bar with a weight at each end, held in one hand. Usually used as a pair.','Two full water bottles of the same size.','Good first buy. Start with a weight you can lift 10 to 12 times with good form.'],
@@ -383,6 +407,10 @@ credits:['เครดิต',`<h3>ผู้สร้าง</h3><p>${ext(ME,'ว
 let page='mission';
 const drawInfo=()=>{const[h,b]=INFO[S.lang][page];$('v-info').innerHTML=`<div><a class="btn" href="#my-${from}">‹ ${T().backPlan}</a></div><h2 id="iname" tabindex="-1" style="outline:0">${h}</h2>${b}`};
 const FAM={en:{
+tuck:['A small movement for the muscles at the front of your neck, useful if your head drifts forward over a phone or desk.','Tipping your chin up or down instead of sliding it straight back.','Do it lying down with your head on a thin pillow. Stop if you feel dizzy, or have tingling or pain down an arm.'],
+turn:['A gentle movement that keeps your neck loose. It should feel easy, not like hard work.','Rushing, forcing the last bit, or rolling your head in full circles.','Move only as far as is comfortable. Stop if you feel dizzy, or have tingling or pain down an arm.'],
+neckhold:['A still hold that strengthens your neck without moving it. Use only a light push, about a quarter of your strength.','Pushing hard, holding your breath or clenching your jaw.','Push more lightly or hold for less time. Stop if you feel dizzy, or have tingling or pain down an arm. Skip it if you have a neck injury.'],
+thigh:['A quiet floor or seated movement that works your thighs without putting your weight on your knees.','Holding your breath, or arching your lower back to help.','Make the movement smaller, squeeze or press more lightly, or rest between sides.'],
 wallsit:['A still hold against a wall. It builds endurance in your thighs without any jumping or noise.','Holding your breath, or resting your hands on your thighs.','Slide down less far, or hold for a shorter time.'],
 close:['A push-up with your hands close together, which moves most of the work to the backs of your arms.','Letting your elbows flare out to the sides, which takes the work away from your arms.','Stand closer to the wall, or do the push-up against a wall instead of the floor.'],
 palm:['A silent hold that works your chest by pressing your hands against each other. You decide how hard it is.','Holding your breath, or shrugging your shoulders.','Press more gently, or take a short break halfway.'],
@@ -404,6 +432,10 @@ brace:['A steady hold or slow movement that teaches your middle to stay still wh
 crunch:['A slow floor movement for your stomach muscles. Slow and small works better than fast and big.','Pulling on your neck, or rushing.','Keep your head down and just move your legs or reach your hands.'],
 cardio:['It raises your heart rate and burns energy, which supports weight loss along with how you eat.','Starting too fast, so you have to stop early.','Slow down or make each movement smaller. You should recover during the easy part.']},
 th:{
+tuck:['ท่าเล็ก ๆ สำหรับกล้ามเนื้อคอด้านหน้า เหมาะกับคนที่ศีรษะมักยื่นไปข้างหน้าเวลาใช้มือถือหรือนั่งโต๊ะ','เงยหรือก้มคางแทนการเลื่อนไปด้านหลังตรง ๆ','นอนทำโดยหนุนหมอนบาง ๆ หยุดถ้าเวียนหัว หรือมีอาการชาหรือปวดร้าวลงแขน'],
+turn:['ท่าเบา ๆ ที่ช่วยให้คอไม่ตึง ควรรู้สึกสบาย ไม่ต้องออกแรงมาก','ทำเร็ว ฝืนช่วงสุดท้าย หรือหมุนศีรษะเป็นวงกลม','ขยับเท่าที่สบาย หยุดถ้าเวียนหัว หรือมีอาการชาหรือปวดร้าวลงแขน'],
+neckhold:['ท่าค้างที่ช่วยให้คอแข็งแรงโดยไม่ต้องขยับ ออกแรงแค่เบา ๆ ประมาณหนึ่งในสี่ของแรงทั้งหมด','ดันแรง กลั้นหายใจ หรือกัดฟัน','ดันให้เบาลงหรือค้างให้สั้นลง หยุดถ้าเวียนหัว หรือมีอาการชาหรือปวดร้าวลงแขน ไม่ควรทำถ้าคอบาดเจ็บ'],
+thigh:['ท่านอนหรือนั่งแบบเงียบ ๆ ที่ฝึกต้นขาโดยไม่ลงน้ำหนักที่เข่า','กลั้นหายใจ หรือแอ่นหลังส่วนล่างเพื่อช่วย','ขยับให้น้อยลง บีบหรือกดให้เบาลง หรือพักก่อนสลับข้าง'],
 wallsit:['ท่าค้างพิงกำแพง ฝึกความทนทานของต้นขาโดยไม่ต้องกระโดดและไม่มีเสียงดัง','กลั้นหายใจ หรือใช้มือยันต้นขา','เลื่อนตัวลงให้น้อยลง หรือค้างให้สั้นลง'],
 close:['ท่าดันที่วางมือชิดกัน ทำให้หลังแขนออกแรงเป็นหลัก','กางข้อศอกออกด้านข้าง ทำให้แขนออกแรงน้อยลง','ยืนใกล้กำแพงมากขึ้น หรือดันกำแพงแทนการทำบนพื้น'],
 palm:['ท่าค้างแบบไร้เสียงที่ฝึกหน้าอกด้วยการดันฝ่ามือเข้าหากัน เลือกออกแรงมากน้อยได้เอง','กลั้นหายใจ หรือยักไหล่','ออกแรงดันให้เบาลง หรือพักสั้น ๆ ระหว่างทาง'],
@@ -441,6 +473,18 @@ const use=o=>{if(!o||typeof o!=='object')return;
  S.adj=adjOk(o.adj);S.easy=o.easy?1:0;S.quiet=o.quiet===0?0:1;
  if(o.swap&&typeof o.swap==='object')for(const k in o.swap)if(Number.isInteger(o.swap[k])&&o.swap[k]>=0)S.swap[k]=o.swap[k]};
 const TH={
+"Chin tuck":["ดึงคางไปด้านหลัง","นั่งตัวตรง มองตรงไปข้างหน้า เลื่อนคางไปด้านหลังตรง ๆ เหมือนทำคางสองชั้น ค้างสั้น ๆ แล้วผ่อน"],
+"Slow head turn":["หันศีรษะช้า ๆ","นั่งตัวตรง หันศีรษะช้า ๆ มองข้ามไหล่ข้างหนึ่ง ค้างสั้น ๆ แล้วกลับมาตรงกลาง"],
+"Side neck stretch":["เอียงคอยืดด้านข้าง","นั่งตัวตรง ผ่อนไหล่ เอียงหูเข้าหาไหล่จนรู้สึกตึงเบา ๆ ไม่ต้องใช้มือดึง"],
+"Front neck press hold":["ดันหน้าผากต้านมือ","วางฝ่ามือบนหน้าผาก ดันศีรษะเบา ๆ เข้าหามือโดยให้มือต้านไว้ไม่ให้ขยับ หายใจต่อเนื่อง"],
+"Side neck press hold":["ดันศีรษะด้านข้างต้านมือ","วางฝ่ามือข้างศีรษะ ดันศีรษะเบา ๆ เข้าหามือโดยไม่ให้ศีรษะเอียง หายใจต่อเนื่อง"],
+"Back neck press hold":["ดันท้ายทอยต้านมือ","ประสานมือไว้หลังศีรษะ ดันศีรษะเบา ๆ ไปด้านหลังเข้าหามือโดยไม่ขยับ หายใจต่อเนื่อง"],
+"Straight leg raise":["นอนยกขาตรง","นอนหงาย ชันเข่าข้างหนึ่ง เหยียดขาอีกข้างให้ตรง ยกขึ้นถึงระดับเข่าที่ชันไว้ แล้วลดลงช้า ๆ"],
+"Inner thigh raise":["นอนตะแคงยกขาล่าง","นอนตะแคง ไขว้ขาบนมาวางเท้าไว้ด้านหน้า ยกขาข้างล่างที่เหยียดตรงขึ้น แล้วลดลงช้า ๆ"],
+"Pillow squeeze":["หนีบหมอนระหว่างเข่า","นั่งหรือนอนชันเข่า วางหมอนไว้ระหว่างเข่า บีบเข่าเข้าหากันค้างไว้และหายใจต่อเนื่อง"],
+"Heel dig hold":["กดส้นเท้าค้าง","นอนหงาย ชันเข่า กดส้นเท้าลงพื้นเหมือนจะดึงเข้าหาตัว โดยไม่ให้เท้าขยับ"],
+"Wide-leg squat":["สควอตขากว้าง","ยืนแยกเท้ากว้าง หันปลายเท้าออก ย่อเข่าไปในแนวเดียวกับปลายเท้า แล้วยืนขึ้น"],
+"Dumbbell wide squat":["สควอตขากว้างถือดัมเบล","ใช้สองมือถือดัมเบลหนึ่งอันไว้ระหว่างขา ยืนแยกเท้ากว้าง หันปลายเท้าออก ย่อเข่า แล้วยืนขึ้น"],
 "Arm circles":["หมุนแขน","กางแขนออกด้านข้าง หมุนเป็นวงเล็ก ๆ อย่างควบคุม หมุนไปข้างหน้าครึ่งเวลา แล้วหมุนกลับหลัง"],
 "Kneeling shoulder tap":["คุกเข่าแตะไหล่","คุกเข่าวางมือบนพื้น ยกมือข้างหนึ่งแตะไหล่ฝั่งตรงข้ามโดยไม่โยกตัว"],
 "Pike push-up":["วิดพื้นยกสะโพก","ยกสะโพกสูงเป็นรูปตัววีคว่ำ งอข้อศอกลดศีรษะลงใกล้พื้น แล้วดันกลับ"],
@@ -525,7 +569,7 @@ en:{...EN,a_now:u=>`Weight now in ${u}`,bgs:['General','Asian background'],a_bad
  a_note:'This is a guide, not a diagnosis. It uses body mass index, which cannot tell muscle from fat. Do not use it if you are pregnant, and ask a doctor if you have a health condition or have had an eating disorder.',
  a_use:w=>`Use ${w} as my goal`,g_low:(a,b)=>`This goal is below the healthy range for your height (${a} to ${b}). Please choose a higher one or talk to a doctor.`,
  g_title:'Tool guide',g_intro:'You do not need any of these. If you want to buy one thing, a resistance band or a pair of dumbbells adds the most exercises.',g_is:'What it is',g_home:'At home instead',g_tip:'Good to know',g_have:'I have this',g_not:'Remove from my tools',g_pic:'See pictures',
- parts:{"legs": "Legs", "glutes": "Glutes and hips", "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "back": "Back", "core": "Belly and core"},heart:'Heart and lungs',focusOn:x=>`Focus: ${x}`,howTo:'How to do it',copyName:'Copy name',copyEn:'Copy English name',copiedN:n=>`Copied: ${n}`,backPlan:'Back',video:'Find videos on YouTube',x_what:'What it is',x_how:'How to do it',x_wrong:'Common mistake',x_easy:'Make it easier',x_parts:'Works',x_need:'You need',x_amount:'At your level',x_stop:'Stop if you feel sharp pain. A little muscle effort is fine, joint pain is not.',
+ parts:{"legs": "Legs", "thighs": "Thighs", "neck": "Neck", "glutes": "Glutes and hips", "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "back": "Back", "core": "Belly and core"},heart:'Heart and lungs',focusOn:x=>`Focus: ${x}`,howTo:'How to do it',copyName:'Copy name',copyEn:'Copy English name',copiedN:n=>`Copied: ${n}`,backPlan:'Back',video:'Find videos on YouTube',x_what:'What it is',x_how:'How to do it',x_wrong:'Common mistake',x_easy:'Make it easier',x_parts:'Works',x_need:'You need',x_amount:'At your level',x_stop:'Stop if you feel sharp pain. A little muscle effort is fine, joint pain is not.',
  start:'Start workout',resume:'Resume workout',stop:'Stop',back:'Back',skip:'Skip',pause:'Pause',go:'Continue',done:'Done',finishB:'Finish',restN:'Rest',ready:'Get ready',swapSide:'Switch sides',nextUp:x=>`Next: ${x}`,round:(a,b)=>`Round ${a} of ${b}`,step:(a,b)=>`Step ${a} of ${b}`,sideN:n=>`side ${n}`,over:'Workout finished',overHow:'Everything you completed is ticked off.',overSkip:'What you completed is ticked off. Skipped exercises are not.',hard:'Hard',easyGo:'Easy',
  rateQ:'How was it?',rates:{easy:'Too easy',ok:'Just right',hard:'Too hard'},rated:{easy:'Your next workouts will be a little harder.',ok:'Your next workouts stay at this effort.',hard:'Your next workouts will be a little easier.'},top:'You have reached the top of this level. Try the next level in Filters.',floor:'This is already the gentlest version of this level. Try a lower level or fewer minutes in Filters.',
  swapOut:x=>`To fit your time, left out: ${x}.`,swapIn:x=>`There is now time for: ${x}.`,swapR:n=>`To fit your time, this workout is now ${n} rounds.`,
@@ -558,8 +602,8 @@ th:{f_mission:'พันธกิจ',f_privacy:'ความเป็นส่�
  a_note:'นี่เป็นแนวทาง ไม่ใช่การวินิจฉัย คำนวณจากดัชนีมวลกาย ซึ่งแยกกล้ามเนื้อกับไขมันไม่ได้ ไม่ควรใช้ถ้าตั้งครรภ์ และควรปรึกษาแพทย์ถ้ามีโรคประจำตัวหรือเคยมีความผิดปกติด้านการกิน',
  a_use:w=>`ใช้ ${w} เป็นเป้าหมาย`,g_low:(a,b)=>`เป้าหมายนี้ต่ำกว่าช่วงที่เหมาะกับส่วนสูงของคุณ (${a} ถึง ${b}) ควรเลือกให้สูงขึ้นหรือปรึกษาแพทย์`,
  toolHelp:'อุปกรณ์เหล่านี้คืออะไร',g_title:'คู่มืออุปกรณ์',g_intro:'ไม่จำเป็นต้องมีอุปกรณ์เหล่านี้ ถ้าอยากซื้อสักชิ้น ยางยืดหรือดัมเบลหนึ่งคู่จะเพิ่มท่าได้มากที่สุด',g_is:'คืออะไร',g_home:'ใช้ของในบ้านแทน',g_tip:'ควรรู้',g_have:'ฉันมีอันนี้',g_not:'เอาออกจากอุปกรณ์ของฉัน',g_pic:'ดูรูป',
- parts:{"legs": "ขา", "glutes": "ก้นและสะโพก", "chest": "หน้าอก", "shoulders": "ไหล่", "arms": "แขน", "back": "หลัง", "core": "หน้าท้องและลำตัว"},heart:'หัวใจและปอด',focusOn:x=>`เน้น: ${x}`,howTo:'วิธีทำ',copyName:'คัดลอกชื่อ',copyEn:'คัดลอกชื่อภาษาอังกฤษ',copiedN:n=>`คัดลอกแล้ว: ${n}`,backPlan:'กลับ',video:'ค้นหาวิดีโอในยูทูบ',x_what:'ท่านี้คืออะไร',x_how:'วิธีทำ',x_wrong:'ข้อผิดพลาดที่พบบ่อย',x_easy:'ทำให้ง่ายขึ้น',x_parts:'ส่วนที่ได้ฝึก',x_need:'อุปกรณ์',x_amount:'สำหรับระดับของคุณ',x_stop:'หยุดถ้าเจ็บแปลบ รู้สึกเมื่อยกล้ามเนื้อเล็กน้อยได้ แต่ไม่ควรเจ็บข้อต่อ',
- l_focus:'อยากเน้นส่วนไหน ถ้าอยากฝึกทั้งตัวให้เว้นว่างไว้',focusHint:'มีผลกับวันฝึกกล้ามเนื้อ ช่วยให้กล้ามเนื้อส่วนนั้นแข็งแรงขึ้น แต่ไขมันจะลดทั้งตัว ไม่ได้ลดเฉพาะจุด',
+ parts:{"legs": "ขา", "thighs": "ต้นขา", "neck": "คอ", "glutes": "ก้นและสะโพก", "chest": "หน้าอก", "shoulders": "ไหล่", "arms": "แขน", "back": "หลัง", "core": "หน้าท้องและลำตัว"},heart:'หัวใจและปอด',focusOn:x=>`เน้น: ${x}`,howTo:'วิธีทำ',copyName:'คัดลอกชื่อ',copyEn:'คัดลอกชื่อภาษาอังกฤษ',copiedN:n=>`คัดลอกแล้ว: ${n}`,backPlan:'กลับ',video:'ค้นหาวิดีโอในยูทูบ',x_what:'ท่านี้คืออะไร',x_how:'วิธีทำ',x_wrong:'ข้อผิดพลาดที่พบบ่อย',x_easy:'ทำให้ง่ายขึ้น',x_parts:'ส่วนที่ได้ฝึก',x_need:'อุปกรณ์',x_amount:'สำหรับระดับของคุณ',x_stop:'หยุดถ้าเจ็บแปลบ รู้สึกเมื่อยกล้ามเนื้อเล็กน้อยได้ แต่ไม่ควรเจ็บข้อต่อ',
+ l_focus:'อยากเน้นส่วนไหน ถ้าอยากฝึกทั้งตัวให้เว้นว่างไว้',focusHint:'มีผลกับวันฝึกกล้ามเนื้อ ช่วยให้กล้ามเนื้อส่วนนั้นแข็งแรงขึ้น แต่ไขมันจะลดทั้งตัว ไม่ได้ลดเฉพาะจุด ส่วนคอจะมีท่าเบา ๆ ไม่เกินวันละสองท่า',
  start:'เริ่มออกกำลังกาย',resume:'ออกกำลังกายต่อ',stop:'หยุด',back:'ย้อนกลับ',skip:'ข้าม',pause:'พักจับเวลา',go:'ทำต่อ',done:'เสร็จแล้ว',finishB:'จบ',restN:'พัก',ready:'เตรียมตัว',swapSide:'สลับข้าง',nextUp:x=>`ต่อไป: ${x}`,round:(a,b)=>`รอบที่ ${a} จาก ${b}`,step:(a,b)=>`ขั้นที่ ${a} จาก ${b}`,sideN:n=>`ข้างที่ ${n}`,over:'ออกกำลังกายเสร็จแล้ว',overHow:'บันทึกทุกท่าที่ทำเสร็จแล้ว',overSkip:'บันทึกท่าที่ทำเสร็จแล้ว ส่วนท่าที่ข้ามไม่ได้บันทึก',hard:'หนัก',easyGo:'เบา',
  rateQ:'วันนี้เป็นอย่างไรบ้าง',rates:{easy:'ง่ายไป',ok:'กำลังดี',hard:'หนักไป'},rated:{easy:'ครั้งต่อไปจะยากขึ้นเล็กน้อย',ok:'ครั้งต่อไปจะหนักเท่าเดิม',hard:'ครั้งต่อไปจะเบาลงเล็กน้อย'},top:'คุณมาถึงขั้นสูงสุดของระดับนี้แล้ว ลองเลื่อนระดับในตัวกรอง',floor:'นี่คือแบบที่เบาที่สุดของระดับนี้แล้ว ลองลดระดับหรือลดเวลาในตัวกรอง',
  swapOut:x=>`ตัดออกเพื่อให้พอดีเวลา: ${x}`,swapIn:x=>`มีเวลาเพิ่มสำหรับ: ${x}`,swapR:n=>`ปรับเป็น ${n} รอบเพื่อให้พอดีเวลา`,
@@ -601,11 +645,15 @@ const pick=(list,i)=>list[i%list.length];
 const reps=(x,a=S.adj)=>{const b=x.r[S.level-1];return x.f.includes('s')?Math.max(10,b+a*5):Math.max(2,b+(b<=6?Math.trunc(a/2):a))};
 const secs=(x,a)=>{const r=reps(x,a);return (x.f.includes('s')?r:r*3.5)*(x.f.includes('e')?2:1)};
 const usable=x=>has(x.t)&&x.l<=S.level&&!(S.easy&&x.f.includes('j'))&&!(S.quiet&&x.f.includes('q'));
+// Thigh moves are the leg moves apart from calf raises, plus a few of their own. With thighs picked, legs means the rest.
+const thigh=x=>BODY[x.n].b[0]==='thighs'||BODY[x.n].b[0]==='legs'&&BODY[x.n].f!=='calf';
+const partOf=(x,b)=>b==='thighs'?thigh(x):BODY[x.n].b[0]===b&&!(b==='legs'&&S.focus.includes('thighs')&&thigh(x));
+// The neck needs little work, so it gets two gentle exercises at most and is never added unasked.
 // Body part focus: all but one exercise from the picked parts, the last from another part for balance.
 // Slots that share a part split its list between them, so nothing repeats and a swap never touches its neighbour.
 function focused(nth,n,sw){
- const pool=b=>EX.filter(x=>BODY[x.n].b[0]===b&&usable(x)).sort((a,b)=>(!!b.t-!!a.t)||(b.l-a.l)),F=S.focus,other=PARTS.filter(b=>!F.includes(b)),cnt={},seq=[];
- const add=b=>{if(seq.length<n&&(cnt[b]||0)<pool(b).length){cnt[b]=(cnt[b]||0)+1;seq.push(b)}};
+ const pool=b=>EX.filter(x=>partOf(x,b)&&usable(x)).sort((a,b)=>(!!b.t-!!a.t)||(b.l-a.l)),F=S.focus,other=PARTS.filter(b=>!F.includes(b)&&b!=='neck'&&b!=='thighs'),room=b=>b==='neck'?Math.min(2,pool(b).length):pool(b).length,cnt={},seq=[];
+ const add=b=>{if(seq.length<n&&(cnt[b]||0)<room(b)){cnt[b]=(cnt[b]||0)+1;seq.push(b)}};
  const from=F.length>n-1?nth*(n-1):0;
  for(let j=0;j<20&&seq.length<n-1;j++)add(F[(from+j)%F.length]);
  other.forEach((_,j)=>add(other[(nth+j)%other.length]));
@@ -764,7 +812,7 @@ function drawEx(){
  $('v-ex').innerHTML=`<div><a class="btn" href="#my-${from}">‹ ${t.backPlan}</a></div><div><h2 id="xname" tabindex="-1" style="outline:0">${nm(x)}</h2>${th?`<p class="hint" lang="en">${x.n}</p>`:''}</div>
 <div class="opts"><button type="button" data-copy="${nm(x)}">${t.copyName}</button>${th?`<button type="button" data-copy="${x.n}">${t.copyEn}</button>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('how to do '+x.n+' exercise')}">${t.video}</a></div>
 <h3>${t.x_what}</h3><p>${f[0]}</p><h3>${t.x_how}</h3><p>${h}</p><h3>${t.x_wrong}</h3><p>${f[1]}</p><h3>${t.x_easy}</h3><p>${f[2]}</p>
-<h3>${t.x_parts}</h3><p>${b?b.b.map(k=>t.parts[k]).join(', '):t.heart}</p><h3>${t.x_need}</h3><p>${x.t?`<a href="#${toolSlug(x.t)}" style="color:inherit">${uses(x)}</a>`:uses(x)}</p>${b&&x.l<=S.level?`<h3>${t.x_amount}</h3><p>${amount(x).filter(Boolean).join(' ')}</p>`:''}<p>${t.x_stop}</p>`;
+<h3>${t.x_parts}</h3><p>${b?b.b.map(k=>t.parts[k==='legs'&&b.f!=='calf'?'thighs':k]).join(', '):t.heart}</p><h3>${t.x_need}</h3><p>${x.t?`<a href="#${toolSlug(x.t)}" style="color:inherit">${uses(x)}</a>`:uses(x)}</p>${b&&x.l<=S.level?`<h3>${t.x_amount}</h3><p>${amount(x).filter(Boolean).join(' ')}</p>`:''}<p>${t.x_stop}</p>`;
 }
 // Healthy range: body mass index 18.5 to 24.9, or 18.5 to 22.9 (WHO, Asian populations)
 const isAsian=()=>W.asian===null?S.lang==='th':!!W.asian;
