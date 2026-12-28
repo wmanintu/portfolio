@@ -41,7 +41,8 @@ label input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 button{font:500 16px "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:0;background:none;color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:22px;border-bottom:1px solid var(--line)}
-#days button{border:0;border-radius:0;padding:8px 0;line-height:1.25;color:var(--soft);border-bottom:2px solid transparent}
+#days button{border:0;border-radius:0;padding:8px 0;line-height:1.25;color:var(--soft);border-bottom:3px solid transparent}
+#days b{display:grid;place-items:center;width:32px;height:32px;margin:3px auto 4px;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}#days [aria-current]{color:var(--ink);font-weight:600}#days [aria-current] b{background:var(--ink);color:var(--bg);font-weight:600}
 #days small{display:block;font-size:13px;font-weight:400}
 #days [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .lead{margin-top:8px}
@@ -741,13 +742,17 @@ function setTicks(ids){
  if(!Object.keys(w.d).length)delete log[shown];
  writeLog();
 }
+// If the page stays open past midnight, today's tab moves on with it
+let seen=key(new Date());
+const weekday=k=>(date(k).getDay()+6)%7;
 function draw(){
+ const k=key(new Date());if(k!==seen){if(!wk&&day===weekday(seen))day=weekday(k);seen=k}
  const t=T(),cur=thisWeek();
  if(!wk||wk>=cur)wk='';shown=wk||cur;
  const now=shown===cur?(new Date().getDay()+6)%7:-1,vs=D.map((_,i)=>view(shown,i));
  $('wname').textContent=(wk?'':t.thisWeek+': ')+range(shown);
  $('prog').textContent=t.prog(...tally(shown));$('next').disabled=!wk;$('prev').ariaLabel=t.weekPrev;$('next').ariaLabel=t.weekNext;
- $('days').innerHTML=vs.map((v,i)=>`<button type="button" id="day-${i}" data-d="${i}" aria-pressed="${i===day}" aria-label="${t.days[i]}, ${t[v.type]}, ${v.got.length}/${v.rs.length}">${t.short[i]}<small>${S.lang==='th'&&v.type==='S'?'กล้าม':t[v.type]}</small><small>${v.full?'✓':v.got.length?v.got.length+'/'+v.rs.length:'&nbsp;'}</small></button>`).join('');
+ $('days').innerHTML=vs.map((v,i)=>`<button type="button" id="day-${i}" data-d="${i}" aria-pressed="${i===day}"${i===now?' aria-current="date"':''} aria-label="${t.days[i]} ${date(shown,i).toLocaleDateString(S.lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'long'})}${i===now?` (${t.today})`:''}, ${t[v.type]}, ${v.got.length}/${v.rs.length}">${t.short[i]}<b>${date(shown,i).getDate()}</b><small>${S.lang==='th'&&v.type==='S'?'กล้าม':t[v.type]}</small><small>${v.full?'✓':v.got.length?v.got.length+'/'+v.rs.length:'&nbsp;'}</small></button>`).join('');
  const v=vs[day],rec=log[shown]?.d[day],dot=S.lang==='en'?'.':'';
  const can=shown===cur&&v.rs.length&&!v.full;
  $('plan').innerHTML=`<div class="top"><h2>${t.days[day]}${day===now?` (${t.today})`:''}: ${v.head}</h2>${v.rs.length>1?`<button type="button" id="all">${v.full?t.none_:t.all}</button>`:''}</div>${v.full?`<p class="lead"><b>${t.doneDay}</b></p>`:v.lead?`<p class="lead">${v.lead}</p>`:''}`
@@ -949,6 +954,7 @@ const go=n=>{wk=key(date(shown,n*7));draw()};
 $('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
 addEventListener('storage',e=>{if(e.key===LOG||e.key===WKEY){readLog();readW();draw()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){readLog();readW();draw()}});
+setInterval(()=>{if(key(new Date())!==seen&&tab==='plan'&&!$('player').open)draw()},30000);
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=+b.dataset.d;draw();$('day-'+day).focus()}});
 $('plan').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;
  readLog();const got=view(shown,day).got.filter(x=>x!==id);if(e.target.checked)got.push(id);setTicks(got);draw();$('ck-'+id)?.focus()});
