@@ -12,8 +12,9 @@
   },
   "dependencies": {
     "@fontsource-variable/anuphan": "^5.3.1",
-    "@fontsource-variable/anybody": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
+    "@fontsource-variable/jost": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.1",
     "@fontsource-variable/noto-serif-thai": "^5.3.1",
     "mapbox-gl": "^3.37.1",
     "vue": "^3.5.47",

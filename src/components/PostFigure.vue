@@ -24,12 +24,12 @@ img {
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
-  border-radius: 2px;
 }
 
 figcaption {
   margin-top: 0.6rem;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-family: var(--label);
+  font-size: 0.9rem;
 }
 </style>

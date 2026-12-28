@@ -1,5 +1,8 @@
 <template>
   <header class="site-header">
+    <RouterLink class="brand" :to="{ name: 'home' }"
+      >{{ t.name.first }} {{ t.name.last }}</RouterLink
+    >
     <nav :aria-label="t.nav.label">
       <a :href="`${home}#projects`">{{ t.nav.projects }}</a>
       <RouterLink :to="{ name: 'blog' }">{{ t.nav.blog }}</RouterLink>
@@ -60,70 +63,85 @@ const { locale, t, setLocale } = useLocale();
   position: sticky;
   top: 0;
   z-index: 10;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem var(--gutter);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
+  padding: 0.5rem var(--gutter);
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+  font-family: var(--label);
+}
+
+.brand {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 14;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 nav {
   display: flex;
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 nav a {
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.85rem;
   font-weight: 500;
-  font-variation-settings: "wdth" 110;
+  letter-spacing: 0.12em;
   text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-nav a:hover {
-  text-decoration: underline;
+:lang(th) nav a {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+nav a:hover,
+nav a.router-link-active {
+  border-color: var(--red-ink);
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-self: end;
+  gap: 0.25rem;
 }
 
 .language {
   display: flex;
-  height: 2.75rem;
-  padding: 3px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
 }
 
 .language button {
-  min-width: 2.6rem;
-  padding: 0 0.6rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
   background: transparent;
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  font-variation-settings: "wdth" 110;
+  color: var(--muted);
+  font: 500 0.85rem var(--label);
+  letter-spacing: 0.08em;
   cursor: pointer;
 }
 
 .language button:hover {
-  text-decoration: underline;
+  color: var(--red-ink);
 }
 
 .language button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
 
 .theme-toggle {
@@ -132,15 +150,14 @@ nav a:hover {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
+  border: 0;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
 }
 
 .theme-toggle:hover {
-  border-color: var(--ink);
+  color: var(--red-ink);
 }
 
 .theme-toggle svg {
@@ -148,53 +165,55 @@ nav a:hover {
   height: 1.25rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 860px) {
   .site-header {
-    gap: 0.5rem;
+    grid-template-columns: auto 1fr;
   }
 
-  nav {
-    gap: 0.85rem;
-  }
-
-  nav a {
-    font-size: 0.9rem;
-    font-variation-settings: "wdth" 88;
-  }
-
-  .controls {
-    gap: 0.4rem;
-  }
-
-  .language button {
-    min-width: 2.2rem;
-    padding: 0 0.4rem;
+  .brand {
+    display: none;
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
+  .site-header {
+    gap: 0.25rem;
+  }
+
   nav {
-    gap: 0.7rem;
+    gap: 0.8rem;
   }
 
   nav a {
-    font-size: 0.85rem;
-    font-variation-settings: "wdth" 75;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .language button {
+    min-width: 2.1rem;
+  }
+
+  .theme-toggle {
+    width: 2.2rem;
   }
 }
 
 @media (max-width: 340px) {
   nav {
-    gap: 0.5rem;
+    gap: 0.6rem;
   }
 
   nav a {
-    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+
+  .language button {
+    min-width: 1.9rem;
   }
 }
 </style>

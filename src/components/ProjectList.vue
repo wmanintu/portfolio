@@ -1,49 +1,33 @@
 <template>
   <section id="projects" class="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="section-title">{{ t.projects.title }}</h2>
+    <h2 id="projects-title" class="headline section-name">
+      {{ t.projects.title }}
+    </h2>
 
-    <ul class="project-list">
-      <li v-for="project in localized" :key="project.name" class="project">
-        <h3 class="project-name">
-          <a :href="project.site" target="_blank" rel="noopener">
-            {{ project.name }}
-          </a>
-        </h3>
+    <ul class="pictures">
+      <li v-for="project in withPicture" :key="project.name">
+        <a
+          class="picture"
+          :href="project.site"
+          target="_blank"
+          rel="noopener"
+          tabindex="-1"
+        >
+          <img
+            :src="project.picture[locale]"
+            :width="project.picture.width"
+            :height="project.picture.height"
+            :alt="t.projects.picture(project.name)"
+            loading="lazy"
+          />
+        </a>
+        <ProjectText :project="project" />
+      </li>
+    </ul>
 
-        <div class="project-body">
-          <p class="summary">{{ project.summary }}</p>
-          <p class="detail">{{ project.detail }}</p>
-
-          <p class="stack">
-            <span class="visually-hidden">{{ t.projects.builtWith }} </span>
-            {{ project.stack.join(", ") }}
-          </p>
-
-          <p class="project-links">
-            <a :href="project.site" target="_blank" rel="noopener">
-              {{ t.projects.visit
-              }}<span class="visually-hidden">: {{ project.name }}</span>
-            </a>
-            <RouterLink
-              v-if="project.article"
-              :to="{ name: 'post', params: { slug: project.article } }"
-            >
-              {{ t.projects.article
-              }}<span class="visually-hidden">: {{ project.name }}</span>
-            </RouterLink>
-            <a
-              v-if="project.source"
-              :href="project.source"
-              target="_blank"
-              rel="noopener"
-            >
-              {{ t.projects.source
-              }}<span class="visually-hidden">
-                {{ t.projects.sourceFor }} {{ project.name }}</span
-              >
-            </a>
-          </p>
-        </div>
+    <ul class="others">
+      <li v-for="project in others" :key="project.name">
+        <ProjectText :project="project" />
       </li>
     </ul>
   </section>
@@ -51,10 +35,17 @@
 
 <script setup>
 import { computed } from "vue";
+import ProjectText from "./ProjectText.vue";
 import { useLocale } from "../composables/useLocale.js";
+import erpEn from "../assets/erp-overview-en.webp";
+import erpTh from "../assets/erp-overview-th.webp";
+import subEn from "../assets/sub-sandwich-en.webp";
+import subTh from "../assets/sub-sandwich-th.webp";
+import tv from "../assets/thai-tv.webp";
 
 const { locale, t } = useLocale();
 
+// The first three have a picture and stand first.
 const projects = [
   {
     name: "ERP",
@@ -62,6 +53,7 @@ const projects = [
     // page can take up to a minute.
     site: "https://erp-demo-8xag.onrender.com/",
     article: "erp-ai-factory",
+    picture: { en: erpEn, th: erpTh, width: 1600, height: 1000 },
     // The source repository is private, so no "Source code" link.
     summary: {
       en: "A business management app for small companies: sales, purchasing, stock in several warehouses, invoices and reports in one place. The live demo opens as any of its made-up staff members with one click.",
@@ -85,6 +77,7 @@ const projects = [
   },
   {
     name: "Inside a Sub",
+    picture: { en: subEn, th: subTh, width: 1100, height: 914 },
     // One URL: the page switches between Thai and English itself.
     site: "https://wmanintu.github.io/portfolio/sub-sandwich/",
     source:
@@ -101,6 +94,7 @@ const projects = [
   },
   {
     name: "Thai TV 90s–2000s",
+    picture: { en: tv, th: tv, width: 900, height: 776 },
     // One URL: the site switches between Thai and English itself.
     site: "https://wmanintu.github.io/thai-tv/",
     source: "https://github.com/wmanintu/thai-tv",
@@ -218,83 +212,116 @@ const localized = computed(() =>
     detail: p.detail[locale.value],
   })),
 );
+const withPicture = computed(() => localized.value.filter((p) => p.picture));
+const others = computed(() => localized.value.filter((p) => !p.picture));
 </script>
 
 <style scoped>
 .projects {
-  padding: 0 var(--gutter) clamp(4rem, 9vw, 7rem);
+  margin: 0 var(--gutter);
+  padding-bottom: var(--space);
 }
 
-.project-list {
-  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+/* A thick line over the name of the section, a thin one below. */
+.section-name {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  padding: 0.6rem 0 0.8rem;
+  border-top: 5px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-align: center;
+}
+
+ul {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.project {
+.pictures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The lead story: its picture is twice as wide as its text. */
+.pictures li:first-child {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1rem clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
-  border-top: 1px solid var(--rule);
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
 }
 
-.project:last-child {
-  border-bottom: 1px solid var(--rule);
+.picture {
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.25rem;
+  aspect-ratio: 1.2;
+  overflow: hidden;
+  background: var(--mat);
 }
 
-.project-name {
-  font-family: var(--display);
-  font-size: var(--step-3);
-  font-weight: 700;
-  font-variation-settings: "wdth" 140;
-  line-height: 1;
-  letter-spacing: -0.02em;
+.pictures li:first-child .picture {
+  margin: 0;
+  padding: 7% 7% 0;
+  aspect-ratio: auto;
 }
 
-.project-name a {
-  color: var(--ink);
-  text-decoration: none;
+.pictures li:nth-child(3) .picture {
+  padding: 0 17%;
+  background: var(--red);
 }
 
-.project-name a:hover {
-  color: var(--link);
+.picture img {
+  width: 100%;
+  height: auto;
 }
 
-.project-body {
-  max-width: var(--measure);
+.pictures li:first-child img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 0 0;
 }
 
-.summary {
-  font-size: var(--step-1);
-  line-height: 1.4;
+/* Two stories in the first row, three in the second. */
+.others {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.detail {
-  margin-top: 0.75rem;
-  color: var(--muted);
+.others li {
+  grid-column: span 2;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
 }
 
-.stack {
-  margin-top: 1rem;
-  color: var(--muted);
-  font-style: italic;
+.others li:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 1.25rem;
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 500;
-  font-variation-settings: "wdth" 110;
+@media (max-width: 900px) {
+  .pictures li:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .others li,
+  .others li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .others li:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
-@media (max-width: 800px) {
-  .project {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .pictures,
+  .others {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .others li:nth-child(n) {
+    grid-column: auto;
   }
 }
 </style>
