@@ -61,7 +61,7 @@ import portrait384Jpg from "../assets/portrait-384.jpg";
 const resumeUrl = `${import.meta.env.BASE_URL}wut-manintu-resume.pdf`;
 
 // How wide the portrait is drawn: see the styles below.
-const sizes = "(max-width: 760px) 128px, 272px";
+const sizes = "(max-width: 760px) 27vw, 272px";
 
 const { t } = useLocale();
 </script>
@@ -134,17 +134,28 @@ picture img {
 
 @media (max-width: 760px) {
   .intro {
-    grid-template-columns: minmax(0, 1fr);
+    column-gap: 1rem;
   }
 
+  .role {
+    font-size: clamp(2.4rem, 0.9rem + 8vw, 4rem);
+  }
+
+  :lang(th) .role {
+    font-size: clamp(1.75rem, 0.55rem + 6.2vw, 3.25rem);
+  }
+
+  /* Beside the headline only, so the text below has the full width. */
   picture {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 1.5rem;
+    grid-row: 1;
   }
 
   picture img {
-    width: 8rem;
+    width: clamp(5.5rem, 27vw, 10rem);
+  }
+
+  .about {
+    grid-column: 1 / -1;
   }
 }
 </style>

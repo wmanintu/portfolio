@@ -1,6 +1,8 @@
 <template>
   <figure>
-    <img :src="image" :alt="alt" :width="width" :height="height" />
+    <div class="card">
+      <img :src="image" :alt="alt" :width="width" :height="height" />
+    </div>
     <figcaption>{{ caption }}</figcaption>
   </figure>
 </template>
@@ -21,12 +23,19 @@ figure {
 }
 
 /* A picture stands on the bottom edge of a soft card. */
-img {
-  width: 100%;
-  height: auto;
+.card {
+  overflow: hidden;
   padding: clamp(1rem, 4.5%, 3rem) clamp(1rem, 4.5%, 3rem) 0;
   border-radius: var(--round);
   background: var(--card);
+}
+
+/* The line keeps a pale picture apart from its card. */
+img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-bottom: 0;
 }
 
 figcaption {

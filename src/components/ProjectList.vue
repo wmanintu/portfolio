@@ -61,13 +61,15 @@
           tabindex="-1"
           aria-hidden="true"
         >
-          <img
-            :src="project.picture[locale]"
-            width="1100"
-            height="708"
-            alt=""
-            loading="lazy"
-          />
+          <span class="frame" :style="zoomStyle(project.zoom)">
+            <img
+              :src="project.picture[locale]"
+              width="1100"
+              height="708"
+              alt=""
+              loading="lazy"
+            />
+          </span>
         </a>
       </li>
     </ul>
@@ -84,10 +86,19 @@ import kruaWaiTh from "../assets/kruawai-th.webp";
 
 const { locale, t } = useLocale();
 
+// The part of a picture that phones show, as fractions of the picture.
+// The styles use it on small screens only.
+const zoomStyle = ({ left, top, width }) => ({
+  "--left": `${-100 * left}%`,
+  "--top": `${-100 * top}%`,
+  "--part": width,
+});
+
 const projects = [
   {
     name: "ERP",
     picture: { en: erp, th: erp },
+    zoom: { left: 0.323, top: 0.055, width: 0.43 },
     // The demo sleeps when nobody visits, so the first
     // page can take up to a minute.
     site: "https://erp-demo-8xag.onrender.com/",
@@ -116,6 +127,7 @@ const projects = [
   {
     name: "Move",
     picture: { en: move, th: move },
+    zoom: { left: 0.092, top: 0.205, width: 0.62 },
     // One URL: the page switches between Thai and English itself.
     site: "https://wmanintu.github.io/portfolio/move/",
     source: "https://github.com/wmanintu/portfolio/tree/master/public/move",
@@ -170,6 +182,7 @@ const projects = [
   {
     name: "KruaWai",
     picture: { en: kruaWaiEn, th: kruaWaiTh },
+    zoom: { left: 0.01, top: 0.07, width: 0.62 },
     // The demo opens in Thai unless the address asks for English.
     site: {
       en: "https://kruawai-demo.manintu-wut.workers.dev/?lang=en",
@@ -274,9 +287,6 @@ const localized = computed(() =>
   padding-top: var(--space);
 }
 
-.projects > .title {
-}
-
 /* Cards. Those with a picture are as wide as the page. */
 .project-list {
   display: grid;
@@ -324,13 +334,14 @@ const localized = computed(() =>
   padding-top: clamp(1.75rem, 3.2vw, 2.75rem);
 }
 
-.picture img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1100 / 708;
+/* The line keeps a pale picture apart from its card. */
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-bottom: 0;
   border-radius: calc(var(--round) * 0.6) calc(var(--round) * 0.6) 0 0;
-  object-fit: cover;
-  object-position: 50% 0;
 }
 
 @media (min-width: 901px) {
@@ -354,12 +365,17 @@ const localized = computed(() =>
   }
 
   /* The text sets the height of the card, and the picture fills it. */
-  .wide img {
+  .frame {
     position: absolute;
     inset: 0;
-    height: 100%;
-    aspect-ratio: auto;
+    border-right: 0;
     border-radius: calc(var(--round) * 0.6) 0 0 0;
+  }
+
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     object-position: 0 0;
   }
 }
@@ -367,6 +383,19 @@ const localized = computed(() =>
 @media (max-width: 900px) {
   .project-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .frame {
+    aspect-ratio: 5 / 4;
+  }
+
+  /* A whole screen is too small to read here, so only a part is shown:
+     see "zoom" above. */
+  .frame img {
+    width: calc(100% / var(--part));
+    max-width: none;
+    height: auto;
+    transform: translate(var(--left), var(--top));
   }
 }
 </style>

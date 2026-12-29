@@ -102,12 +102,6 @@ const content = computed(() => loadedPost(props.slug)?.[locale.value]);
 </script>
 
 <style scoped>
-.post-header {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-
 .post-header h1 {
   max-width: 17ch;
 }
@@ -122,7 +116,7 @@ const content = computed(() => loadedPost(props.slug)?.[locale.value]);
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
   color: var(--muted);
   font-size: var(--step-1);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .published {
@@ -136,7 +130,6 @@ const content = computed(() => loadedPost(props.slug)?.[locale.value]);
 
 .part {
   max-width: 44rem;
-  margin: 0 auto;
   padding-top: clamp(3rem, 6vw, 5rem);
 }
 
@@ -257,11 +250,9 @@ dd {
 
 .after {
   padding-top: var(--space);
-  text-align: center;
 }
 
 .after .pills {
-  justify-content: center;
   margin-top: 1.75rem;
 }
 

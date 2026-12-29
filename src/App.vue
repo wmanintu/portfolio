@@ -43,6 +43,5 @@ const year = new Date().getFullYear();
   background: var(--footer);
   color: #ffffff;
   font-weight: 600;
-  text-align: center;
 }
 </style>

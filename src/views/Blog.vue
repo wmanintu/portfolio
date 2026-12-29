@@ -29,10 +29,6 @@ const { locale, t } = useLocale();
 </script>
 
 <style scoped>
-h1 {
-  text-align: center;
-}
-
 ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

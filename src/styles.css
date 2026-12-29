@@ -10,6 +10,7 @@
   --card: #f3f3f3;
   --soft: rgb(64 64 64 / 9%);
   --rule: #dedede;
+  --edge: rgb(20 20 20 / 16%);
   --footer: #141414;
 
   /* Host Grotesk has no Thai letters, so Thai falls through to Anuphan. */
@@ -37,6 +38,7 @@
   --card: #222222;
   --soft: rgb(255 255 255 / 11%);
   --rule: #3a3a3a;
+  --edge: rgb(255 255 255 / 16%);
   --footer: #000000;
   color-scheme: dark;
 }

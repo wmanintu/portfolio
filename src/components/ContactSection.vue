@@ -96,10 +96,7 @@ watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
 
 <style scoped>
 .contact {
-  display: grid;
-  justify-items: center;
   padding-top: var(--space);
-  text-align: center;
 }
 
 .contact h2 {
@@ -133,7 +130,6 @@ watch(isDark, (dark) => map?.setStyle(styleFor(dark)));
 .zoom {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.5rem;
   margin-top: 1rem;
 }
