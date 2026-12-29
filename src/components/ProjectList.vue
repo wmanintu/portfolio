@@ -93,8 +93,8 @@ const projects = [
       th: "แอปวางแผนออกกำลังกายเพื่อลดน้ำหนัก บอกว่าควรทำท่าไหนและกี่ครั้ง ใช้อุปกรณ์ที่มีหรือไม่ใช้เลยก็ได้ มีแบบเงียบสำหรับคนอยู่คอนโดหรืออพาร์ตเมนต์ด้วย",
     },
     detail: {
-      en: "Pick your equipment, level, time and the body parts to focus on, and it writes a weekly plan. A workout mode guides you through each exercise and rest with a silent timer, and your ratings make the next workout easier or harder. It also explains every exercise and tool, logs your weight, suggests a healthy goal and reports your progress. Everything you save stays in your browser. Light and dark themes, and Thai and English.",
-      th: "เลือกอุปกรณ์ ระดับ เวลา และส่วนของร่างกายที่อยากเน้น แล้วแอปจะจัดแผนรายสัปดาห์ให้ มีโหมดออกกำลังกายที่พาทำทีละท่าพร้อมตัวจับเวลาแบบไม่มีเสียง และปรับครั้งต่อไปให้ง่ายขึ้นหรือยากขึ้นตามที่คุณให้คะแนน อธิบายทุกท่าและทุกอุปกรณ์ บันทึกน้ำหนัก แนะนำเป้าหมายที่เหมาะกับสุขภาพ และสรุปความคืบหน้า ข้อมูลทั้งหมดเก็บไว้ในเบราว์เซอร์ของคุณ มีโหมดสว่างและมืด ทั้งภาษาไทยและอังกฤษ",
+      en: "Pick your equipment, level, time and the body parts to focus on, and it writes a weekly plan. A workout mode guides you through each exercise and rest with a silent timer, and your ratings make the next workout easier or harder. It also explains every exercise and tool, logs your weight, suggests a healthy goal and reports your progress. Everything you save stays in your browser, and you can sync it through your own Google Drive. Light and dark themes, and Thai and English.",
+      th: "เลือกอุปกรณ์ ระดับ เวลา และส่วนของร่างกายที่อยากเน้น แล้วแอปจะจัดแผนรายสัปดาห์ให้ มีโหมดออกกำลังกายที่พาทำทีละท่าพร้อมตัวจับเวลาแบบไม่มีเสียง และปรับครั้งต่อไปให้ง่ายขึ้นหรือยากขึ้นตามที่คุณให้คะแนน อธิบายทุกท่าและทุกอุปกรณ์ บันทึกน้ำหนัก แนะนำเป้าหมายที่เหมาะกับสุขภาพ และสรุปความคืบหน้า ข้อมูลทั้งหมดเก็บไว้ในเบราว์เซอร์ของคุณ และซิงค์ผ่าน Google Drive ของคุณเองได้ มีโหมดสว่างและมืด ทั้งภาษาไทยและอังกฤษ",
     },
     stack: ["JavaScript", "HTML", "CSS", "GitHub Pages"],
   },
@@ -138,26 +138,28 @@ const projects = [
   },
   {
     name: "KruaWai",
-    // Thai is the site's main language; English lives under /en/.
+    // The demo opens in Thai unless the address asks for English.
     site: {
-      en: "https://kruawai-site.pages.dev/en/",
-      th: "https://kruawai-site.pages.dev/",
+      en: "https://kruawai-demo.manintu-wut.workers.dev/?lang=en",
+      th: "https://kruawai-demo.manintu-wut.workers.dev/",
     },
     // The source repository is private, so no "Source code" link.
     summary: {
-      en: "A Thai-first restaurant ordering and operations app for small restaurants: owners manage menus and branches, staff take orders at the table, guests order from a QR code, and the kitchen sees tickets instantly.",
-      th: "แอปสั่งอาหารและจัดการร้านสำหรับร้านอาหารไทยขนาดเล็ก เจ้าของร้านจัดการเมนูและสาขา พนักงานสั่งอาหารที่โต๊ะ ลูกค้าสั่งผ่าน QR และออเดอร์ไปถึงครัวทันที",
+      en: "A Thai-first ordering app for small restaurants: guests order from a QR code at the table, the kitchen sees it instantly, and staff take cash or PromptPay. The live demo opens as the owner, manager, waiter, kitchen or a customer with one click.",
+      th: "แอปสั่งอาหารและจัดการร้านสำหรับร้านอาหารไทยขนาดเล็ก ลูกค้าสแกน QR สั่งเองที่โต๊ะ ครัวเห็นออเดอร์ทันที และพนักงานเก็บเงินสดหรือพร้อมเพย์ ลองใช้เดโมได้ทันที เลือกเป็นเจ้าของร้าน ผู้จัดการ พนักงานเสิร์ฟ ครัว หรือลูกค้าได้ด้วยคลิกเดียว",
     },
     detail: {
-      en: "The app covers the full service flow: QR menus, staff table orders, a kitchen display, cash and PromptPay checkout, split payments, tips, reports and multi-branch staff permissions. I built the React and Astro front ends, the Hono API on Cloudflare Workers, and the D1, R2 and Durable Objects data layer.",
-      th: "ครอบคลุมขั้นตอนการทำงานตั้งแต่เมนู QR การสั่งที่โต๊ะ จอครัว การเก็บเงินสดและ PromptPay การแบ่งชำระ ทิป รายงาน ไปจนถึงสิทธิ์พนักงานหลายสาขา ผมสร้างทั้งส่วนหน้า React และ Astro, API ด้วย Hono บน Cloudflare Workers และชั้นข้อมูล D1, R2 และ Durable Objects",
+      en: "The kitchen screen splits orders by station and times every ticket. Checkout works out change, splits bills and totals the cash for each shift. Owners copy menus between branches, set prices for each one, see sales and best sellers, and give staff a PIN that opens only the screens they need. It has light and dark modes and eight color themes. The demo data is made up and starts again every Monday. I built the React app, the manuals in Astro, and the Hono API on Cloudflare Workers, with live updates through Durable Objects.",
+      th: "จอครัวแยกออเดอร์ตามแผนกและจับเวลาทุกบัตร หน้าเก็บเงินคิดเงินทอน แบ่งจ่าย และสรุปเงินสดทุกกะ เจ้าของร้านคัดลอกเมนูระหว่างสาขา ตั้งราคาแยกแต่ละสาขา ดูยอดขายและเมนูขายดี และให้พนักงานเข้างานด้วย PIN ที่เปิดเฉพาะหน้าจอที่ต้องใช้ มีโหมดสว่างและมืด พร้อมธีมสีแปดแบบ ข้อมูลในเดโมเป็นข้อมูลสมมติและเริ่มใหม่ทุกวันจันทร์ ผมสร้างแอปด้วย React คู่มือด้วย Astro และ API ด้วย Hono บน Cloudflare Workers โดยอัปเดตข้อมูลสดผ่าน Durable Objects",
     },
     stack: [
       "React",
       "TypeScript",
+      "Vite",
       "Astro",
       "Hono",
       "Cloudflare Workers",
+      "Durable Objects",
       "D1",
       "R2",
     ],

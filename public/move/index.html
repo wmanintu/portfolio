@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Move</title>
-<meta name="description" content="Tells you which exercises to do for weight loss and how many, with the equipment you have or none. Free, in English and Thai, and everything you save stays in your browser.">
+<meta name="description" content="Tells you which exercises to do for weight loss and how many, with the equipment you have or none. Free, in English and Thai, and everything you save stays in your browser, or in your own Google Drive if you choose.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Move">
-<meta property="og:description" content="Tells you which exercises to do for weight loss and how many, with the equipment you have or none. Free, in English and Thai, and everything you save stays in your browser.">
+<meta property="og:description" content="Tells you which exercises to do for weight loss and how many, with the equipment you have or none. Free, in English and Thai, and everything you save stays in your browser, or in your own Google Drive if you choose.">
 <meta property="og:url" content="https://wmanintu.github.io/portfolio/move/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><path d='M7 23V9h3.6l5.4 8 5.4-8H25v14h-3.6v-8.2L16 22.6l-5.4-7.8V23z' fill='%23fff'/></svg>">
 <meta name="claude:search" content="A text-first workout planner and tracker for losing weight, in English and Thai. Pick body parts to focus on, equipment or none, level, minutes and days, and it writes a weekly exercise plan with reps and rounds to tick off. Every exercise has its own page explaining it, and its name can be copied, and a tool guide describes each piece of equipment. Start a workout to be guided through each exercise and rest with a silent countdown, then rate it so the next ones adjust. Back up and restore by copying text. Log your weight daily, find a healthy target from your height and age, see it as a line chart, and read a report of workouts finished and weight change by week. Minimal black and white design with four tabs, light and dark. Also: weight log, fitness tracker, home workout generator.">
@@ -41,7 +41,8 @@ label input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 button{font:500 16px "Inter Tight","IBM Plex Sans Thai","Helvetica Neue",Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:0;background:none;color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:22px;border-bottom:1px solid var(--line)}
-#days button{border:0;border-radius:0;padding:8px 0;line-height:1.25;color:var(--soft);border-bottom:2px solid transparent}
+#days button{border:0;border-radius:0;padding:8px 0;line-height:1.25;color:var(--soft);border-bottom:3px solid transparent}
+#days b{display:grid;place-items:center;width:32px;height:32px;margin:3px auto 4px;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}#days [aria-current]{color:var(--ink);font-weight:600}#days [aria-current] b{background:var(--ink);color:var(--bg);font-weight:600}
 #days small{display:block;font-size:13px;font-weight:400}
 #days [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .lead{margin-top:8px}
@@ -91,6 +92,7 @@ h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
 a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;font-weight:500}a.btn:hover{border-color:var(--ink)}
 .hint{color:var(--soft);font-size:15px;margin-top:8px}#v-ex h3{margin-top:12px}article{border-top:1px solid var(--line);padding:22px 0 10px;display:grid;gap:10px;scroll-margin-top:60px}
 details{border:1px solid var(--line);padding:0 16px}summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px}details[open] summary::after{content:"−"}summary:focus-visible{outline:3px solid var(--ink)}
+#dform,#don,#dsteps{display:grid;gap:14px}#dbody{display:grid;gap:14px;padding-bottom:18px}#dsteps{counter-reset:s;margin:0}#dsteps li{display:block;counter-increment:s;padding:0 0 0 32px;border:0;position:relative}#dsteps li::before{content:counter(s) ".";position:absolute;left:0;font-weight:600}#dsteps button{display:inline-flex;margin-top:8px}#dbody a{color:var(--ink)}#dform input{width:100%;height:48px;margin:4px 0 12px;padding:8px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:0}#dform input:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 #aform,#aout{display:grid;gap:16px;padding-bottom:18px}#aout dd{font-size:23px}#aout dl{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}#aout{border-top:1px solid var(--line);padding-top:18px}
 #toast{position:fixed;inset:auto 0 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);padding:6px 8px 6px 16px;border-radius:0;z-index:3}#toast button{color:var(--bg);border-color:var(--bg)}
 #week{display:flex;gap:8px;align-items:center;margin-bottom:14px}#week div{flex:1}#week p{color:var(--soft);font-size:16px;line-height:1.35}
@@ -104,7 +106,7 @@ li h3 label{cursor:pointer;display:inline}.done h3{text-decoration:line-through}
 [hidden]{display:none!important}
 </style></head><body>
 <div class="app">
-<header><div><h1 data-t="h1">Move</h1><button type="button" id="look"></button><button type="button" id="lang"></button></div></header>
+<header><div><h1 data-t="h1">Move</h1><button type="button" id="hsync" hidden></button><button type="button" id="look"></button><button type="button" id="lang"></button></div></header>
 <main>
 <nav id="tabs"><button type="button" id="tab-plan" data-t="t_plan">Plan</button><button type="button" id="tab-weight" data-t="t_weight">Weight</button><button type="button" id="tab-report" data-t="t_report">Report</button><button type="button" id="tab-tips" data-t="t_tips">More</button></nav>
 <p id="fail" class="err" role="alert" hidden data-t="fail">This browser is not letting the page save, so your ticks and weights will be lost when you close it.</p>
@@ -112,7 +114,7 @@ li h3 label{cursor:pointer;display:inline}.done h3{text-decoration:line-through}
 <button type="button" id="tog" aria-controls="filters"></button>
 <form id="filters">
 <fieldset><legend data-t="l_tools">What do you have? Leave blank for no tools.</legend><div class="opts" id="tools"></div><div class="links"><a href="#tool-guide" id="toolhelp" data-t="toolHelp">What are these tools?</a></div></fieldset>
-<fieldset><legend data-t="l_focus">Which body parts? Leave blank for full body.</legend><div class="opts" id="focus"></div><p class="hint" data-t="focusHint">Changes your strength days. This makes those muscles stronger, but fat comes off the whole body, not one spot.</p></fieldset>
+<fieldset><legend data-t="l_focus">Which body parts? Leave blank for full body.</legend><div class="opts" id="focus"></div><p class="hint" data-t="focusHint">Changes your strength days. This makes those muscles stronger, but fat comes off the whole body, not one spot. Neck work is kept to two gentle exercises a day.</p></fieldset>
 <fieldset><legend data-t="l_level">Your level</legend><div class="opts" id="level"></div></fieldset>
 <fieldset><legend data-t="l_mins">Minutes per workout</legend><div class="opts" id="mins"></div></fieldset>
 <fieldset><legend data-t="l_freq">Workouts per week</legend><div class="opts" id="freq"></div></fieldset>
@@ -168,19 +170,27 @@ li h3 label{cursor:pointer;display:inline}.done h3{text-decoration:line-through}
 <p data-t="p4"><b>Food matters most:</b> exercise helps, but weight comes off when you eat a little less than you burn. About 1 to 2 lb (0.5 to 1 kg) a week is a steady, safe pace.</p>
 <p data-t="p5"><b>Safety:</b> stop if you feel chest pain, faintness or sharp joint pain. Ask a doctor before starting if you are pregnant, have a heart condition or an injury, or have been inactive for a long time.</p>
 <h2 data-t="b_title">Your data</h2>
-<p data-t="kept">Ticks, weights and settings are saved only in this browser on this device. Clearing the browser's data erases them, so make a backup now and then.</p>
+<p data-t="kept">Ticks, weights and settings are saved in this browser on this device. Clearing the browser's data erases them, so save them to your Google Drive or make a backup now and then.</p>
+<details id="drive"><summary data-t="d_title">Save and sync with Google Drive</summary><div id="dbody">
+<p data-t="d_intro">Keep your data in a file in your own Google Drive and use it on more than one device. It is free, and it is your choice.</p>
+<div id="dform"><p id="donce" data-t="d_once">Google needs a one-time setup, about 10 minutes and easiest on a computer. You only do it once. On your other devices, paste the same client ID.</p>
+<ol id="dsteps"></ol>
+<form id="dset" novalidate><p id="dlab"><label for="did" data-t="d_id"><b>Your client ID</b></label></p><p id="dbox"><input type="text" id="did" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1234-abc.apps.googleusercontent.com" aria-describedby="derr"></p><button class="go" data-t="d_go">Connect Google Drive</button></form></div>
+<div id="don" hidden><p id="dstat" role="status"></p><p data-t="d_how">Sync gets changes from your other devices, combines them with this one and saves the result. It does not replace everything.</p><div class="opts"><button type="button" class="go" id="dnow" data-t="d_now">Sync now</button><button type="button" id="dcopy" data-t="d_copy">Copy client ID</button><button type="button" id="doff" data-t="d_off">Disconnect</button></div>
+<p class="hint" data-t="d_tap">While Move is open, changes save to Drive by themselves for about an hour. After that, or when you open Move again, tap Sync at the top.</p></div>
+<p id="derr" class="err" role="alert" hidden></p></div></details>
 <p data-t="b_how"><b>Back up:</b> copy the backup and paste it somewhere safe, such as a note or an email to yourself.</p>
 <div><button type="button" id="bcopy" data-t="b_copy">Copy backup</button></div>
 <form id="bform"><p><label for="bval" data-t="b_lab"><b>Restore:</b> paste a backup here</label></p><textarea id="bval" autocomplete="off" spellcheck="false" aria-describedby="berr"></textarea><p id="berr" class="err" role="alert" hidden></p><button data-t="b_go">Restore backup</button></form>
 </section>
 <textarea id="out" readonly hidden></textarea>
 </main>
-<footer><div class="foot"><nav class="links" aria-label="Move"><a href="#mission" data-t="f_mission">Mission</a><a href="#privacy" data-t="f_privacy">Privacy</a><a href="#credits" data-t="f_credits">Credits</a></nav>
+<footer><div class="foot"><nav class="links" aria-label="Move"><a href="#mission" data-t="f_mission">Mission</a><a href="#privacy" data-t="f_privacy">Privacy</a><a href="#terms" data-t="f_terms">Terms</a><a href="#credits" data-t="f_credits">Credits</a></nav>
 <p data-t="f_by">Made by Wut Manintu. General fitness guidance, not medical advice.</p></div></footer>
 <dialog id="player" aria-labelledby="rname"><div id="run">
 <div class="top"><span id="rpos"></span><button type="button" id="rstop"></button></div>
 <i><u id="rbar"></u></i>
-<div id="mid"><h2 id="rname" role="status"></h2><div id="big"></div><p id="rhow"></p><p id="rnext"></p></div>
+<div id="mid"><h2 id="rname" role="status"></h2><div id="big"></div><p id="rhow"></p><a class="btn" id="rvid" target="_blank" rel="noopener" hidden></a><p id="rnext"></p></div>
 <div id="ctl"><button type="button" id="rback"></button><button type="button" id="rmain" class="go"></button><button type="button" id="rskip"></button></div>
 </div></dialog>
 <div id="toast" hidden><span id="msg" role="status"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
@@ -251,7 +261,19 @@ const EX=[
 ["Lying heel tap","",'+',1,[8, 10, 14],"e","On your back with knees bent, lift your shoulders slightly and reach one hand toward your heel."],
 ["Slow bicycle crunch","",'+',2,[6, 8, 12],"e","On your back, bring one knee in and turn the opposite shoulder toward it. Move slowly."],
 ["Lying Y raise","",'+',1,[8, 10, 12],"","Lie face down with your arms in a Y shape. Lift your arms with thumbs up, pause, and lower."],
-["Palm press hold","",'+',1,[15, 20, 30],"s","Press your palms together in front of your chest, elbows out. Keep pressing and breathing."]
+["Palm press hold","",'+',1,[15, 20, 30],"s","Press your palms together in front of your chest, elbows out. Keep pressing and breathing."],
+["Chin tuck","",'+',1,[8, 10, 12],"","Sit tall and look straight ahead. Slide your chin straight back as if making a double chin, pause, then relax."],
+["Slow head turn","",'+',1,[5, 6, 8],"e","Sit tall. Turn your head slowly to look over one shoulder, pause, then come back to the middle."],
+["Side neck stretch","",'+',1,[15, 20, 20],"es","Sit tall and relax your shoulders. Tip one ear toward your shoulder until you feel a light stretch. Do not pull with your hand."],
+["Front neck press hold","",'+',1,[10, 10, 15],"s","Put your palm on your forehead. Press your head gently into your hand while your hand stops it moving. Keep breathing."],
+["Side neck press hold","",'+',1,[10, 10, 15],"es","Put your palm on the side of your head. Press gently into your hand without letting your head tip. Keep breathing."],
+["Back neck press hold","",'+',1,[10, 10, 15],"s","Clasp your hands behind your head. Press your head gently back into your hands without moving. Keep breathing."],
+["Straight leg raise","",'+',1,[8, 10, 15],"e","Lie on your back with one knee bent. Keep the other leg straight, lift it to the height of the bent knee, and lower slowly."],
+["Inner thigh raise","",'+',1,[8, 10, 15],"e","Lie on your side. Cross your top leg in front with the foot on the floor, then lift your straight bottom leg and lower slowly."],
+["Pillow squeeze","",'+',1,[15, 20, 30],"s","Sit or lie with your knees bent and a pillow between them. Squeeze your knees together and keep breathing."],
+["Heel dig hold","",'+',1,[15, 20, 30],"s","Lie on your back with your knees bent. Dig your heels into the floor as if pulling them toward you, without moving them."],
+["Wide-leg squat","",'+',1,[8, 12, 15],"","Stand with your feet wide and toes turned out. Bend your knees in line with your toes, then stand up."],
+["Dumbbell wide squat","db",'+',1,[8, 10, 12],"","Hold one dumbbell with both hands between your legs. Stand wide with your toes turned out, bend your knees, then stand up."]
 ].map(([n,t,p,l,r,f,h])=>({n,t,p,l,r,f,h}));
 // cardio: name, tool, joint-hard, noisy, hard effort, easy effort
 const CA=[
@@ -267,7 +289,7 @@ const CA=[
 ['Jumping jacks','',1,1,'Jump your feet out as your arms go up','step side to side slowly']
 ].map(([n,t,j,q,a,b])=>({n,t,j,q,a,b}));
 // first body part is the main one and decides which filter shows the exercise; last is the explanation family
-const PARTS=['legs','glutes','chest','shoulders','arms','back','core'],BODY={};`Goblet squat|legs glutes core|squat
+const PARTS=['legs','thighs','glutes','chest','neck','shoulders','arms','back','core'],BODY={};`Goblet squat|legs glutes core|squat
 Kettlebell goblet squat|legs glutes core|squat
 Band squat|legs glutes|squat
 Barbell front squat|legs glutes core|squat
@@ -326,7 +348,19 @@ Plank|core shoulders|brace
 Bird dog|core back glutes|brace
 Side plank|core|brace
 Lying heel tap|core|crunch
-Slow bicycle crunch|core|crunch`.split('\n').forEach(l=>{const[n,b,f]=l.split('|');BODY[n]={b:b.split(' '),f}});
+Slow bicycle crunch|core|crunch
+Chin tuck|neck|tuck
+Slow head turn|neck|turn
+Side neck stretch|neck|turn
+Front neck press hold|neck|neckhold
+Side neck press hold|neck|neckhold
+Back neck press hold|neck|neckhold
+Straight leg raise|thighs|thigh
+Inner thigh raise|thighs|thigh
+Pillow squeeze|thighs|thigh
+Heel dig hold|thighs glutes|thigh
+Wide-leg squat|thighs glutes|squat
+Dumbbell wide squat|thighs glutes|squat`.split('\n').forEach(l=>{const[n,b,f]=l.split('|');BODY[n]={b:b.split(' '),f}});
 // Tool guide: what it is and looks like, what to use at home instead, buying or safety tip
 const GEAR={en:{
 db:['A short bar with a weight at each end, held in one hand. Usually used as a pair.','Two full water bottles of the same size.','Good first buy. Start with a weight you can lift 10 to 12 times with good form.'],
@@ -356,11 +390,21 @@ const INFO={en:{
 mission:['Mission',`<p>Move helps you lose weight in a healthy way by answering one question each day: what exercise should I do, and how many times?</p>
 <h3>What I believe</h3><p>You should be able to start today, at home, with no equipment and without disturbing the neighbours.</p><p>Instructions should be short and plain, in your own language.</p><p>Steady progress is better than fast results. Move never suggests a goal below the healthy range for your height.</p><p>Your health information belongs to you.</p>
 <h3>What Move is not</h3><p>It is not a doctor or a personal trainer. It gives general guidance, so ask a professional if you have a health condition, an injury or any doubt.</p>`],
-privacy:['Privacy',`<p><b>In short:</b> what you enter stays in your browser. I cannot see it.</p>
-<h3>What is saved</h3><p>Your settings, ticks, workout ratings, weights, goal, height and age are saved in this browser on this device. They are not sent to me or anyone else.</p>
+privacy:['Privacy',`<p><b>In short:</b> what you enter stays in your browser, or in your own Google Drive if you turn that on. I cannot see it.</p>
+<h3>What is saved</h3><p>Your settings, ticks, workout ratings, weights, goal, height and age are saved in this browser on this device. They are not sent to me or anyone else, unless you connect Google Drive yourself.</p>
+<h3>If you connect Google Drive</h3><p>Move saves the same data in one file, Move data.json, in your own Google Drive. It goes straight from your browser to Google. Move uses it only to save and sync your data.</p><p>Move asks for access only to files it created, so it cannot see anything else in your Drive. Your browser keeps a copy of what was last synced. It does not keep your Google password or sign-in.</p><p>To stop, choose Disconnect under More. You can delete the file in Google Drive at any time.</p>
 <h3>What Move does not do</h3><p>It has no accounts, no cookies, no ads and no visitor tracking.</p>
-<h3>Other companies</h3><p>The site is hosted on GitHub Pages. Like any web host, GitHub receives your internet address when you open the page and may keep it in its logs. See the ${ext('https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement','GitHub privacy statement')}.</p><p>The video and picture links open YouTube and Google, which have their own privacy rules. Nothing is loaded from them until you tap a link.</p>
+<h3>Other companies</h3><p>The site is hosted on GitHub Pages. Like any web host, GitHub receives your internet address when you open the page and may keep it in its logs. See the ${ext('https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement','GitHub privacy statement')}.</p><p>The video and picture links open YouTube and Google, which have their own privacy rules. Nothing is loaded from them until you tap a link or open the Google Drive section under More. After you connect Drive, Google's sign-in code loads each time you open Move.</p>
 <h3>Deleting your data</h3><p>Clear this site's data in your browser settings. That also clears settings saved by my other projects at wmanintu.github.io. A backup you copied stays wherever you pasted it, and it contains your weights, so keep it somewhere private.</p>
+<h3>Questions</h3><p>Contact me through ${ext(ME,'my portfolio')}.</p><p>Last updated 28 December 2026.</p>`],
+terms:['Terms of service',`<p><b>In short:</b> Move is free, gives general guidance only, and you use it at your own risk. By using Move, you agree to these terms.</p>
+<h3>Your health comes first</h3><p>Move is not medical advice and does not replace a doctor, physiotherapist or trainer. Ask a doctor before you start if you are pregnant or gave birth recently, have a health condition or an injury, have had an eating disorder, or have not exercised for a long time.</p><p>Stop if you feel chest pain, faintness, dizziness or sharp pain. In an emergency, call your local emergency number.</p>
+<h3>Who it is for</h3><p>Move is made for adults. If you are under 18, use it only with a parent or guardian, and do not use it to set a weight goal.</p>
+<h3>Using it safely</h3><p>You are responsible for choosing exercises that suit you, checking that your equipment and space are safe, and stopping when you need to.</p>
+<h3>Your data</h3><p>Your data is yours, and you are responsible for keeping a backup. I cannot recover it if it is lost. The <a href="#privacy">Privacy</a> page explains what is saved and where.</p>
+<h3>Other services</h3><p>YouTube, Google Drive and other linked sites have their own terms. I do not choose or check the videos and pictures you find there.</p>
+<h3>No guarantees</h3><p>Move is provided as it is. I do not promise any result, such as losing a certain amount of weight, or that it will always be available or free of mistakes. As far as the law allows, I am not responsible for injury, loss of data or other harm from using it. Nothing here removes rights that the law gives you.</p>
+<h3>Changes</h3><p>I may change or stop Move, or update these terms. The date below shows the latest version.</p>
 <h3>Questions</h3><p>Contact me through ${ext(ME,'my portfolio')}.</p><p>Last updated 28 December 2026.</p>`],
 credits:['Credits',`<h3>Made by</h3><p>${ext(ME,'Wut Manintu')}, web application developer in Bangkok. Built with help from Claude, an AI assistant by Anthropic.</p>
 <h3>Fonts</h3><p>${ext('https://github.com/rsms/inter-tight','Inter Tight')} by The Inter Project Authors, and ${ext('https://github.com/IBM/plex','IBM Plex Sans Thai')} by IBM. Both are free under the SIL Open Font License.</p>
@@ -370,11 +414,21 @@ th:{
 mission:['พันธกิจ',`<p>ขยับช่วยให้คุณลดน้ำหนักอย่างดีต่อสุขภาพ ด้วยการตอบคำถามเดียวในแต่ละวัน: วันนี้ควรออกกำลังกายท่าไหน และกี่ครั้ง</p>
 <h3>สิ่งที่ผมเชื่อ</h3><p>ทุกคนควรเริ่มได้วันนี้ ที่บ้าน โดยไม่ต้องมีอุปกรณ์และไม่รบกวนเพื่อนบ้าน</p><p>คำแนะนำควรสั้น เข้าใจง่าย และเป็นภาษาของคุณ</p><p>ค่อย ๆ ก้าวหน้าอย่างสม่ำเสมอดีกว่าเห็นผลเร็ว แอปจะไม่แนะนำเป้าหมายที่ต่ำกว่าช่วงที่เหมาะกับส่วนสูงของคุณ</p><p>ข้อมูลสุขภาพของคุณเป็นของคุณ</p>
 <h3>สิ่งที่แอปนี้ไม่ใช่</h3><p>แอปนี้ไม่ใช่แพทย์หรือเทรนเนอร์ส่วนตัว เป็นเพียงคำแนะนำทั่วไป ถ้ามีโรคประจำตัว บาดเจ็บ หรือไม่แน่ใจ ควรปรึกษาผู้เชี่ยวชาญ</p>`],
-privacy:['ความเป็นส่วนตัว',`<p><b>สรุปสั้น ๆ:</b> ข้อมูลที่คุณกรอกอยู่ในเบราว์เซอร์ของคุณ ผมมองไม่เห็น</p>
-<h3>ข้อมูลที่บันทึก</h3><p>การตั้งค่า รายการที่ติ๊ก คะแนนการออกกำลังกาย น้ำหนัก เป้าหมาย ส่วนสูง และอายุ จะบันทึกไว้ในเบราว์เซอร์นี้บนอุปกรณ์นี้ ไม่ได้ส่งให้ผมหรือใคร</p>
+privacy:['ความเป็นส่วนตัว',`<p><b>สรุปสั้น ๆ:</b> ข้อมูลที่คุณกรอกอยู่ในเบราว์เซอร์ของคุณ หรือใน Google Drive ของคุณเองถ้าคุณเปิดใช้ ผมมองไม่เห็น</p>
+<h3>ข้อมูลที่บันทึก</h3><p>การตั้งค่า รายการที่ติ๊ก คะแนนการออกกำลังกาย น้ำหนัก เป้าหมาย ส่วนสูง และอายุ จะบันทึกไว้ในเบราว์เซอร์นี้บนอุปกรณ์นี้ ไม่ได้ส่งให้ผมหรือใคร เว้นแต่คุณจะเชื่อมต่อ Google Drive เอง</p>
+<h3>ถ้าคุณเชื่อมต่อ Google Drive</h3><p>แอปจะบันทึกข้อมูลเดียวกันนี้ไว้ในไฟล์เดียวชื่อ Move data.json ใน Google Drive ของคุณเอง โดยส่งจากเบราว์เซอร์ของคุณไปที่ Google โดยตรง และใช้เพื่อบันทึกและซิงค์ข้อมูลของคุณเท่านั้น</p><p>แอปขอเข้าถึงเฉพาะไฟล์ที่แอปสร้างเอง จึงมองไม่เห็นไฟล์อื่นใน Drive เบราว์เซอร์จะเก็บสำเนาข้อมูลที่ซิงค์ล่าสุด แต่ไม่เก็บรหัสผ่านหรือการลงชื่อเข้าใช้ Google</p><p>ถ้าต้องการหยุด ให้กดยกเลิกการเชื่อมต่อในแท็บเพิ่มเติม และลบไฟล์ใน Google Drive ได้ทุกเมื่อ</p>
 <h3>สิ่งที่แอปไม่ทำ</h3><p>ไม่มีบัญชีผู้ใช้ ไม่ใช้คุกกี้ ไม่มีโฆษณา และไม่ติดตามผู้เข้าชม</p>
-<h3>บริษัทอื่น</h3><p>เว็บนี้อยู่บน GitHub Pages เช่นเดียวกับผู้ให้บริการเว็บทั่วไป GitHub จะได้รับที่อยู่ IP เมื่อคุณเปิดหน้าเว็บ และอาจเก็บไว้ในบันทึกของระบบ อ่าน${ext('https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement','คำชี้แจงความเป็นส่วนตัวของ GitHub')}</p><p>ลิงก์วิดีโอและรูปภาพจะเปิด YouTube และ Google ซึ่งมีนโยบายความเป็นส่วนตัวของตัวเอง ไม่มีการโหลดอะไรจากเว็บเหล่านั้นจนกว่าคุณจะแตะลิงก์</p>
+<h3>บริษัทอื่น</h3><p>เว็บนี้อยู่บน GitHub Pages เช่นเดียวกับผู้ให้บริการเว็บทั่วไป GitHub จะได้รับที่อยู่ IP เมื่อคุณเปิดหน้าเว็บ และอาจเก็บไว้ในบันทึกของระบบ อ่าน${ext('https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement','คำชี้แจงความเป็นส่วนตัวของ GitHub')}</p><p>ลิงก์วิดีโอและรูปภาพจะเปิด YouTube และ Google ซึ่งมีนโยบายความเป็นส่วนตัวของตัวเอง ไม่มีการโหลดอะไรจากเว็บเหล่านั้นจนกว่าคุณจะแตะลิงก์หรือเปิดส่วน Google Drive ในแท็บเพิ่มเติม หลังจากเชื่อมต่อ Drive แล้ว โค้ดลงชื่อเข้าใช้ของ Google จะโหลดทุกครั้งที่เปิดแอป</p>
 <h3>การลบข้อมูล</h3><p>ล้างข้อมูลของเว็บนี้ในการตั้งค่าเบราว์เซอร์ การทำแบบนี้จะล้างการตั้งค่าของผลงานอื่นของผมที่ wmanintu.github.io ด้วย ส่วนข้อมูลสำรองที่คุณคัดลอกไว้จะยังอยู่ในที่ที่คุณวาง และมีน้ำหนักของคุณอยู่ จึงควรเก็บไว้ในที่ส่วนตัว</p>
+<h3>คำถาม</h3><p>ติดต่อผมได้ผ่าน${ext(ME,'เว็บผลงานของผม')}</p><p>ปรับปรุงล่าสุด 28 ธันวาคม 2569</p>`],
+terms:['ข้อกำหนดการใช้งาน',`<p><b>สรุปสั้น ๆ:</b> แอปนี้ใช้ฟรี ให้คำแนะนำทั่วไปเท่านั้น และคุณรับความเสี่ยงจากการใช้งานเอง การใช้แอปถือว่าคุณยอมรับข้อกำหนดนี้</p>
+<h3>สุขภาพของคุณมาก่อน</h3><p>แอปนี้ไม่ใช่คำแนะนำทางการแพทย์ และใช้แทนแพทย์ นักกายภาพบำบัด หรือเทรนเนอร์ไม่ได้ ควรปรึกษาแพทย์ก่อนเริ่มถ้าตั้งครรภ์หรือเพิ่งคลอด มีโรคประจำตัวหรือบาดเจ็บ เคยมีความผิดปกติด้านการกิน หรือไม่ได้ออกกำลังกายมานาน</p><p>หยุดทันทีถ้าเจ็บหน้าอก จะเป็นลม เวียนหัว หรือเจ็บแปลบ ถ้าฉุกเฉินให้โทรหาหมายเลขฉุกเฉินในพื้นที่ของคุณ</p>
+<h3>เหมาะกับใคร</h3><p>แอปนี้ทำสำหรับผู้ใหญ่ ถ้าอายุต่ำกว่า 18 ปี ควรใช้โดยมีพ่อแม่หรือผู้ปกครองดูแล และไม่ควรใช้ตั้งเป้าหมายน้ำหนัก</p>
+<h3>การใช้อย่างปลอดภัย</h3><p>คุณเป็นผู้รับผิดชอบในการเลือกท่าที่เหมาะกับตัวเอง ตรวจดูว่าอุปกรณ์และพื้นที่ปลอดภัย และหยุดเมื่อจำเป็น</p>
+<h3>ข้อมูลของคุณ</h3><p>ข้อมูลเป็นของคุณ และคุณเป็นผู้รับผิดชอบในการสำรองข้อมูล ถ้าข้อมูลหาย ผมกู้คืนให้ไม่ได้ หน้า<a href="#privacy">ความเป็นส่วนตัว</a>อธิบายว่าบันทึกอะไรไว้ที่ไหน</p>
+<h3>บริการอื่น</h3><p>YouTube, Google Drive และเว็บอื่นที่ลิงก์ไปมีข้อกำหนดของตัวเอง ผมไม่ได้เลือกหรือตรวจสอบวิดีโอและรูปภาพที่คุณพบในเว็บเหล่านั้น</p>
+<h3>ไม่มีการรับประกัน</h3><p>แอปนี้ให้ใช้ตามสภาพที่เป็นอยู่ ผมไม่รับประกันผลลัพธ์ เช่น น้ำหนักที่จะลดได้ และไม่รับประกันว่าแอปจะใช้ได้ตลอดเวลาหรือไม่มีข้อผิดพลาด ผมไม่รับผิดชอบต่อการบาดเจ็บ ข้อมูลสูญหาย หรือความเสียหายอื่นจากการใช้แอป เท่าที่กฎหมายอนุญาต ข้อกำหนดนี้ไม่ได้ตัดสิทธิ์ที่กฎหมายให้คุณไว้</p>
+<h3>การเปลี่ยนแปลง</h3><p>ผมอาจเปลี่ยนหรือหยุดให้บริการแอป หรือปรับปรุงข้อกำหนดนี้ วันที่ด้านล่างแสดงฉบับล่าสุด</p>
 <h3>คำถาม</h3><p>ติดต่อผมได้ผ่าน${ext(ME,'เว็บผลงานของผม')}</p><p>ปรับปรุงล่าสุด 28 ธันวาคม 2569</p>`],
 credits:['เครดิต',`<h3>ผู้สร้าง</h3><p>${ext(ME,'วุฒิ มณินทุ')} นักพัฒนาเว็บแอปพลิเคชันที่กรุงเทพฯ สร้างโดยมี Claude ผู้ช่วย AI ของ Anthropic ช่วย</p>
 <h3>แบบอักษร</h3><p>${ext('https://github.com/rsms/inter-tight','Inter Tight')} โดย The Inter Project Authors และ ${ext('https://github.com/IBM/plex','IBM Plex Sans Thai')} โดย IBM ทั้งสองแบบใช้ได้ฟรีภายใต้สัญญาอนุญาต SIL Open Font License</p>
@@ -383,6 +437,10 @@ credits:['เครดิต',`<h3>ผู้สร้าง</h3><p>${ext(ME,'ว
 let page='mission';
 const drawInfo=()=>{const[h,b]=INFO[S.lang][page];$('v-info').innerHTML=`<div><a class="btn" href="#my-${from}">‹ ${T().backPlan}</a></div><h2 id="iname" tabindex="-1" style="outline:0">${h}</h2>${b}`};
 const FAM={en:{
+tuck:['A small movement for the muscles at the front of your neck, useful if your head drifts forward over a phone or desk.','Tipping your chin up or down instead of sliding it straight back.','Do it lying down with your head on a thin pillow. Stop if you feel dizzy, or have tingling or pain down an arm.'],
+turn:['A gentle movement that keeps your neck loose. It should feel easy, not like hard work.','Rushing, forcing the last bit, or rolling your head in full circles.','Move only as far as is comfortable. Stop if you feel dizzy, or have tingling or pain down an arm.'],
+neckhold:['A still hold that strengthens your neck without moving it. Use only a light push, about a quarter of your strength.','Pushing hard, holding your breath or clenching your jaw.','Push more lightly or hold for less time. Stop if you feel dizzy, or have tingling or pain down an arm. Skip it if you have a neck injury.'],
+thigh:['A quiet floor or seated movement that works your thighs without putting your weight on your knees.','Holding your breath, or arching your lower back to help.','Make the movement smaller, squeeze or press more lightly, or rest between sides.'],
 wallsit:['A still hold against a wall. It builds endurance in your thighs without any jumping or noise.','Holding your breath, or resting your hands on your thighs.','Slide down less far, or hold for a shorter time.'],
 close:['A push-up with your hands close together, which moves most of the work to the backs of your arms.','Letting your elbows flare out to the sides, which takes the work away from your arms.','Stand closer to the wall, or do the push-up against a wall instead of the floor.'],
 palm:['A silent hold that works your chest by pressing your hands against each other. You decide how hard it is.','Holding your breath, or shrugging your shoulders.','Press more gently, or take a short break halfway.'],
@@ -404,6 +462,10 @@ brace:['A steady hold or slow movement that teaches your middle to stay still wh
 crunch:['A slow floor movement for your stomach muscles. Slow and small works better than fast and big.','Pulling on your neck, or rushing.','Keep your head down and just move your legs or reach your hands.'],
 cardio:['It raises your heart rate and burns energy, which supports weight loss along with how you eat.','Starting too fast, so you have to stop early.','Slow down or make each movement smaller. You should recover during the easy part.']},
 th:{
+tuck:['ท่าเล็ก ๆ สำหรับกล้ามเนื้อคอด้านหน้า เหมาะกับคนที่ศีรษะมักยื่นไปข้างหน้าเวลาใช้มือถือหรือนั่งโต๊ะ','เงยหรือก้มคางแทนการเลื่อนไปด้านหลังตรง ๆ','นอนทำโดยหนุนหมอนบาง ๆ หยุดถ้าเวียนหัว หรือมีอาการชาหรือปวดร้าวลงแขน'],
+turn:['ท่าเบา ๆ ที่ช่วยให้คอไม่ตึง ควรรู้สึกสบาย ไม่ต้องออกแรงมาก','ทำเร็ว ฝืนช่วงสุดท้าย หรือหมุนศีรษะเป็นวงกลม','ขยับเท่าที่สบาย หยุดถ้าเวียนหัว หรือมีอาการชาหรือปวดร้าวลงแขน'],
+neckhold:['ท่าค้างที่ช่วยให้คอแข็งแรงโดยไม่ต้องขยับ ออกแรงแค่เบา ๆ ประมาณหนึ่งในสี่ของแรงทั้งหมด','ดันแรง กลั้นหายใจ หรือกัดฟัน','ดันให้เบาลงหรือค้างให้สั้นลง หยุดถ้าเวียนหัว หรือมีอาการชาหรือปวดร้าวลงแขน ไม่ควรทำถ้าคอบาดเจ็บ'],
+thigh:['ท่านอนหรือนั่งแบบเงียบ ๆ ที่ฝึกต้นขาโดยไม่ลงน้ำหนักที่เข่า','กลั้นหายใจ หรือแอ่นหลังส่วนล่างเพื่อช่วย','ขยับให้น้อยลง บีบหรือกดให้เบาลง หรือพักก่อนสลับข้าง'],
 wallsit:['ท่าค้างพิงกำแพง ฝึกความทนทานของต้นขาโดยไม่ต้องกระโดดและไม่มีเสียงดัง','กลั้นหายใจ หรือใช้มือยันต้นขา','เลื่อนตัวลงให้น้อยลง หรือค้างให้สั้นลง'],
 close:['ท่าดันที่วางมือชิดกัน ทำให้หลังแขนออกแรงเป็นหลัก','กางข้อศอกออกด้านข้าง ทำให้แขนออกแรงน้อยลง','ยืนใกล้กำแพงมากขึ้น หรือดันกำแพงแทนการทำบนพื้น'],
 palm:['ท่าค้างแบบไร้เสียงที่ฝึกหน้าอกด้วยการดันฝ่ามือเข้าหากัน เลือกออกแรงมากน้อยได้เอง','กลั้นหายใจ หรือยักไหล่','ออกแรงดันให้เบาลง หรือพักสั้น ๆ ระหว่างทาง'],
@@ -428,7 +490,9 @@ const WALK={n:'Brisk walk',t:''},INDOOR=[{n:'Walk on the spot',t:''},{n:'Side st
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-'),ALL={};[...EX,...CA,WALK,...INDOOR].forEach(x=>ALL[slug(x.n)]=x);
 const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const WEEK={2:{0:'S',3:'S'},3:{0:'S',2:'C',4:'S'},4:{0:'S',1:'C',3:'S',4:'C'},5:{0:'S',1:'C',2:'S',4:'C',5:'S'},6:{0:'S',1:'C',2:'S',3:'C',4:'S',5:'C'}};
+let changed=()=>{}; // set by the Google Drive sync below, called after every save
 let S={tools:[],focus:[],level:1,mins:30,freq:3,easy:0,quiet:1,adj:0,swap:{},look:0,open:1,lang:(navigator.language||'').startsWith('th')?'th':'en'},day=(new Date().getDay()+6)%7;
+const FRESH=JSON.parse(JSON.stringify(S)); // the untouched choices, before anything saved is read
 const MAXADJ=4,MINADJ=-3,adjOk=a=>Number.isInteger(a)?Math.max(MINADJ,Math.min(MAXADJ,a)):0;
 const use=o=>{if(!o||typeof o!=='object')return;
  if(Array.isArray(o.tools))S.tools=o.tools.filter(t=>TOOLS[t]);
@@ -441,6 +505,18 @@ const use=o=>{if(!o||typeof o!=='object')return;
  S.adj=adjOk(o.adj);S.easy=o.easy?1:0;S.quiet=o.quiet===0?0:1;
  if(o.swap&&typeof o.swap==='object')for(const k in o.swap)if(Number.isInteger(o.swap[k])&&o.swap[k]>=0)S.swap[k]=o.swap[k]};
 const TH={
+"Chin tuck":["ดึงคางไปด้านหลัง","นั่งตัวตรง มองตรงไปข้างหน้า เลื่อนคางไปด้านหลังตรง ๆ เหมือนทำคางสองชั้น ค้างสั้น ๆ แล้วผ่อน"],
+"Slow head turn":["หันศีรษะช้า ๆ","นั่งตัวตรง หันศีรษะช้า ๆ มองข้ามไหล่ข้างหนึ่ง ค้างสั้น ๆ แล้วกลับมาตรงกลาง"],
+"Side neck stretch":["เอียงคอยืดด้านข้าง","นั่งตัวตรง ผ่อนไหล่ เอียงหูเข้าหาไหล่จนรู้สึกตึงเบา ๆ ไม่ต้องใช้มือดึง"],
+"Front neck press hold":["ดันหน้าผากต้านมือ","วางฝ่ามือบนหน้าผาก ดันศีรษะเบา ๆ เข้าหามือโดยให้มือต้านไว้ไม่ให้ขยับ หายใจต่อเนื่อง"],
+"Side neck press hold":["ดันศีรษะด้านข้างต้านมือ","วางฝ่ามือข้างศีรษะ ดันศีรษะเบา ๆ เข้าหามือโดยไม่ให้ศีรษะเอียง หายใจต่อเนื่อง"],
+"Back neck press hold":["ดันท้ายทอยต้านมือ","ประสานมือไว้หลังศีรษะ ดันศีรษะเบา ๆ ไปด้านหลังเข้าหามือโดยไม่ขยับ หายใจต่อเนื่อง"],
+"Straight leg raise":["นอนยกขาตรง","นอนหงาย ชันเข่าข้างหนึ่ง เหยียดขาอีกข้างให้ตรง ยกขึ้นถึงระดับเข่าที่ชันไว้ แล้วลดลงช้า ๆ"],
+"Inner thigh raise":["นอนตะแคงยกขาล่าง","นอนตะแคง ไขว้ขาบนมาวางเท้าไว้ด้านหน้า ยกขาข้างล่างที่เหยียดตรงขึ้น แล้วลดลงช้า ๆ"],
+"Pillow squeeze":["หนีบหมอนระหว่างเข่า","นั่งหรือนอนชันเข่า วางหมอนไว้ระหว่างเข่า บีบเข่าเข้าหากันค้างไว้และหายใจต่อเนื่อง"],
+"Heel dig hold":["กดส้นเท้าค้าง","นอนหงาย ชันเข่า กดส้นเท้าลงพื้นเหมือนจะดึงเข้าหาตัว โดยไม่ให้เท้าขยับ"],
+"Wide-leg squat":["สควอตขากว้าง","ยืนแยกเท้ากว้าง หันปลายเท้าออก ย่อเข่าไปในแนวเดียวกับปลายเท้า แล้วยืนขึ้น"],
+"Dumbbell wide squat":["สควอตขากว้างถือดัมเบล","ใช้สองมือถือดัมเบลหนึ่งอันไว้ระหว่างขา ยืนแยกเท้ากว้าง หันปลายเท้าออก ย่อเข่า แล้วยืนขึ้น"],
 "Arm circles":["หมุนแขน","กางแขนออกด้านข้าง หมุนเป็นวงเล็ก ๆ อย่างควบคุม หมุนไปข้างหน้าครึ่งเวลา แล้วหมุนกลับหลัง"],
 "Kneeling shoulder tap":["คุกเข่าแตะไหล่","คุกเข่าวางมือบนพื้น ยกมือข้างหนึ่งแตะไหล่ฝั่งตรงข้ามโดยไม่โยกตัว"],
 "Pike push-up":["วิดพื้นยกสะโพก","ยกสะโพกสูงเป็นรูปตัววีคว่ำ งอข้อศอกลดศีรษะลงใกล้พื้น แล้วดันกลับ"],
@@ -515,7 +591,10 @@ const TH={
 };
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 const L={
-en:{...EN,a_now:u=>`Weight now in ${u}`,bgs:['General','Asian background'],a_bad:'Check your height. It should be between 120 and 230 cm (about 4 ft to 7 ft 6 in).',a_badAge:'Enter your age in years, for example 35.',
+en:{...EN,watch:(p,own)=>(p?'Pause and watch ':'Watch ')+(own?'a video':'the next exercise'),d_steps:o=>[`Open ${ext('https://console.cloud.google.com/projectcreate','Google Cloud')}, sign in and create a project. Any name works, such as Move.`,`Open the ${ext('https://console.cloud.google.com/apis/library/drive.googleapis.com','Google Drive API')} page, check that your project is selected at the top, and choose <b>Enable</b>.`,`Open ${ext('https://console.cloud.google.com/auth/overview','Google Auth platform')} and choose <b>Get started</b>. Enter an app name and your email, and choose <b>External</b> for the audience.`,`Open <b>Audience</b> and choose <b>Publish app</b>. This only lets your sign-in keep working. It does not share your data.`,`Open <b>Clients</b>, choose <b>Create client</b>, then <b>Web application</b>. Under <b>Authorized JavaScript origins</b>, add this address:<br><b>${o}</b><br><button type="button" id="dorg">Copy address</button>`,`Choose <b>Create</b>, copy the <b>client ID</b> and paste it below. You do not need the client secret, so do not paste it here.`],
+ d_bad:'That is not a client ID. It ends with .apps.googleusercontent.com.',d_load:'Could not reach Google. Check your internet connection and try again.',d_block:'Your browser blocked the Google window. Allow pop-ups for this page, then try again.',d_closed:'The Google window closed before it finished. If it showed an error, check the client ID, and check that the address in step 5 matches exactly. New settings can take a few minutes to start working.',d_perm:'Move was not given permission to save its file. Try again and allow Google Drive access.',d_api:'The Google Drive API is not on for your project. Do step 2, wait a few minutes and try again.',d_file:'The Move file in your Drive cannot be read, so nothing was changed. Rename it or move it to the trash in Drive, then sync again to make a new one.',d_new:'The Move file in your Drive was saved by a newer version. Refresh this page and sync again.',d_fail:'Google Drive did not answer properly. Your data is still safe in this browser. Try again later.',d_store:'This browser is not letting the page save, so sync is off.',
+ d_closed1:'The Google window closed before it finished. Try again, and choose Allow or Continue when Google asks.',d_sync:'Sync',d_synced:'Synced',d_more:'Sync, you have changes that are not synced yet',d_pend:'You have changes that are not synced yet.',d_busy:'Syncing…',d_ok:x=>`Synced ${x}. The file is called Move data.json in your Google Drive.`,d_wait:x=>x?`Last synced ${x}. Tap Sync now to sync again.`:'Not synced yet. Tap Sync now.',d_done:'Synced with Google Drive.',d_bye:'Disconnected. Your data stays in this browser, and the file stays in your Drive.',
+ a_now:u=>`Weight now in ${u}`,bgs:['General','Asian background'],a_bad:'Check your height. It should be between 120 and 230 cm (about 4 ft to 7 ft 6 in).',a_badAge:'Enter your age in years, for example 35.',
  a_range:'Healthy range for your height',a_first:'Good first goal',a_time:'Time at a safe pace',a_waist:'Waist to aim for',weeks:(a,b)=>a===b?`${a} ${a===1?'week':'weeks'}`:`${a} to ${b} weeks`,under:w=>`under ${w}`,cmu:'cm',inu:'in',
  a_kid:'This tool is only for adults. Children and teenagers are still growing, so a doctor should help set any weight goal.',
  a_low:'Your weight is below the healthy range for your height, so losing weight is not a good idea. Please talk to a doctor. Strength workouts and eating enough matter more now.',
@@ -525,7 +604,7 @@ en:{...EN,a_now:u=>`Weight now in ${u}`,bgs:['General','Asian background'],a_bad
  a_note:'This is a guide, not a diagnosis. It uses body mass index, which cannot tell muscle from fat. Do not use it if you are pregnant, and ask a doctor if you have a health condition or have had an eating disorder.',
  a_use:w=>`Use ${w} as my goal`,g_low:(a,b)=>`This goal is below the healthy range for your height (${a} to ${b}). Please choose a higher one or talk to a doctor.`,
  g_title:'Tool guide',g_intro:'You do not need any of these. If you want to buy one thing, a resistance band or a pair of dumbbells adds the most exercises.',g_is:'What it is',g_home:'At home instead',g_tip:'Good to know',g_have:'I have this',g_not:'Remove from my tools',g_pic:'See pictures',
- parts:{"legs": "Legs", "glutes": "Glutes and hips", "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "back": "Back", "core": "Belly and core"},heart:'Heart and lungs',focusOn:x=>`Focus: ${x}`,howTo:'How to do it',copyName:'Copy name',copyEn:'Copy English name',copiedN:n=>`Copied: ${n}`,backPlan:'Back',video:'Find videos on YouTube',x_what:'What it is',x_how:'How to do it',x_wrong:'Common mistake',x_easy:'Make it easier',x_parts:'Works',x_need:'You need',x_amount:'At your level',x_stop:'Stop if you feel sharp pain. A little muscle effort is fine, joint pain is not.',
+ parts:{"legs": "Legs", "thighs": "Thighs", "neck": "Neck", "glutes": "Glutes and hips", "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "back": "Back", "core": "Belly and core"},heart:'Heart and lungs',focusOn:x=>`Focus: ${x}`,howTo:'How to do it',copyName:'Copy name',copyEn:'Copy English name',copiedN:n=>`Copied: ${n}`,backPlan:'Back',video:'Find videos on YouTube',x_what:'What it is',x_how:'How to do it',x_wrong:'Common mistake',x_easy:'Make it easier',x_parts:'Works',x_need:'You need',x_amount:'At your level',x_stop:'Stop if you feel sharp pain. A little muscle effort is fine, joint pain is not.',
  start:'Start workout',resume:'Resume workout',stop:'Stop',back:'Back',skip:'Skip',pause:'Pause',go:'Continue',done:'Done',finishB:'Finish',restN:'Rest',ready:'Get ready',swapSide:'Switch sides',nextUp:x=>`Next: ${x}`,round:(a,b)=>`Round ${a} of ${b}`,step:(a,b)=>`Step ${a} of ${b}`,sideN:n=>`side ${n}`,over:'Workout finished',overHow:'Everything you completed is ticked off.',overSkip:'What you completed is ticked off. Skipped exercises are not.',hard:'Hard',easyGo:'Easy',
  rateQ:'How was it?',rates:{easy:'Too easy',ok:'Just right',hard:'Too hard'},rated:{easy:'Your next workouts will be a little harder.',ok:'Your next workouts stay at this effort.',hard:'Your next workouts will be a little easier.'},top:'You have reached the top of this level. Try the next level in Filters.',floor:'This is already the gentlest version of this level. Try a lower level or fewer minutes in Filters.',
  swapOut:x=>`To fit your time, left out: ${x}.`,swapIn:x=>`There is now time for: ${x}.`,swapR:n=>`To fit your time, this workout is now ${n} rounds.`,
@@ -548,7 +627,11 @@ en:{...EN,a_now:u=>`Weight now in ${u}`,bgs:['General','Asian background'],a_bad
  restWalk:(m,q)=>q?`Rest from training, and do ${m} minutes of brisk walking, outside or softly on the spot indoors. Split it up if that is easier.`:`Rest from training, and take a brisk ${m}-minute walk. Split it into shorter walks if that is easier.`,restFree:'Rest from training. An easy walk is fine if you feel like it.',
  total:(f,m,v)=>`<b>Your week:</b> ${f} workouts make ${m} minutes. `+(v?`Health guidelines suggest at least 150 minutes of activity a week, so walk ${v} minutes on each rest day to get there.`:'That meets the 150 minutes of activity a week that health guidelines suggest.'),
  noisy:x=>`Too noisy, so left out while quiet is on: ${x.toLowerCase()}.`,plan:'Weekly workout plan',copied:'Copied.',manual:'Select the text below and copy it.'},
-th:{f_mission:'พันธกิจ',f_privacy:'ความเป็นส่วนตัว',f_credits:'เครดิต',f_by:'สร้างโดย วุฒิ มณินทุ เป็นคำแนะนำทั่วไป ไม่ใช่คำแนะนำทางการแพทย์',a_open:'ช่วยเลือกเป้าหมายให้ฉัน',a_intro:'กรอกข้อมูลเพื่อดูช่วงน้ำหนักที่เหมาะกับส่วนสูงและเป้าหมายแรก สำหรับผู้ใหญ่เท่านั้น',a_cm:'ส่วนสูง (ซม.)',a_ft:'ส่วนสูง (ฟุต)',a_in:'นิ้ว',a_age:'อายุ (ปี)',a_bg:'ใช้เกณฑ์แบบไหน',a_why:'คนเชื้อสายเอเชียจำนวนมากเริ่มมีความเสี่ยงต่อสุขภาพที่น้ำหนักต่ำกว่า องค์การอนามัยโลกจึงแนะนำช่วงที่ต่ำกว่า',a_go:'ดูช่วงน้ำหนักของฉัน',a_now:u=>`น้ำหนักตอนนี้ (${u})`,bgs:['ทั่วไป','เชื้อสายเอเชีย'],a_bad:'ตรวจสอบส่วนสูงอีกครั้ง ควรอยู่ระหว่าง 120 ถึง 230 ซม. (ประมาณ 4 ฟุต ถึง 7 ฟุต 6 นิ้ว)',a_badAge:'ใส่อายุเป็นปี เช่น 35',
+th:{d_synced:'ซิงค์แล้ว',d_more:'ซิงค์ มีข้อมูลที่ยังไม่ได้ซิงค์',d_pend:'มีข้อมูลที่ยังไม่ได้ซิงค์',d_how:'การซิงค์จะดึงข้อมูลจากอุปกรณ์อื่นมารวมกับเครื่องนี้ แล้วบันทึกผลลัพธ์ ไม่ได้เขียนทับทั้งหมด',watch:(p,own)=>(p?'พักแล้วดูวิดีโอ':'ดูวิดีโอ')+(own?'ท่านี้':'ท่าถัดไป'),d_sync:'ซิงค์',d_title:'บันทึกและซิงค์กับ Google Drive',d_intro:'เก็บข้อมูลเป็นไฟล์ใน Google Drive ของคุณเองและใช้ได้หลายอุปกรณ์ ฟรี และจะใช้หรือไม่ก็ได้',d_once:'Google ต้องให้ตั้งค่าครั้งแรก ใช้เวลาประมาณ 10 นาที ทำบนคอมพิวเตอร์จะง่ายที่สุด ทำเพียงครั้งเดียว ส่วนอุปกรณ์อื่นให้วาง Client ID เดียวกัน',d_id:'<b>Client ID ของคุณ</b>',d_go:'เชื่อมต่อ Google Drive',d_now:'ซิงค์ตอนนี้',d_copy:'คัดลอก Client ID',d_off:'ยกเลิกการเชื่อมต่อ',d_tap:'ขณะเปิดแอปอยู่ ข้อมูลที่เปลี่ยนจะบันทึกลง Drive เองประมาณหนึ่งชั่วโมง หลังจากนั้น หรือเมื่อเปิดแอปใหม่ ให้แตะซิงค์ที่ด้านบน',
+ d_steps:o=>[`เปิด ${ext('https://console.cloud.google.com/projectcreate','Google Cloud')} ลงชื่อเข้าใช้แล้วสร้างโปรเจกต์ ตั้งชื่ออะไรก็ได้ เช่น Move`,`เปิดหน้า ${ext('https://console.cloud.google.com/apis/library/drive.googleapis.com','Google Drive API')} ดูว่าเลือกโปรเจกต์ของคุณไว้ด้านบน แล้วกด <b>Enable</b> (เปิดใช้)`,`เปิด ${ext('https://console.cloud.google.com/auth/overview','Google Auth platform')} แล้วกด <b>Get started</b> (เริ่มต้น) ใส่ชื่อแอปและอีเมลของคุณ และเลือกผู้ใช้แบบ <b>External</b> (ภายนอก)`,`เปิด <b>Audience</b> แล้วกด <b>Publish app</b> (เผยแพร่แอป) เพื่อให้การลงชื่อเข้าใช้ทำงานต่อเนื่อง ไม่ได้เป็นการแชร์ข้อมูลของคุณ`,`เปิด <b>Clients</b> กด <b>Create client</b> แล้วเลือก <b>Web application</b> ในช่อง <b>Authorized JavaScript origins</b> ให้เพิ่มที่อยู่นี้<br><b>${o}</b><br><button type="button" id="dorg">คัดลอกที่อยู่</button>`,`กด <b>Create</b> คัดลอก <b>Client ID</b> มาวางด้านล่าง ไม่ต้องใช้ Client secret จึงไม่ควรนำมาวางที่นี่`],
+ d_bad:'ไม่ใช่ Client ID ที่ถูกต้อง ต้องลงท้ายด้วย .apps.googleusercontent.com',d_load:'ติดต่อ Google ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',d_block:'เบราว์เซอร์บล็อกหน้าต่างของ Google อนุญาตป๊อปอัปสำหรับหน้านี้แล้วลองอีกครั้ง',d_closed:'หน้าต่างของ Google ปิดก่อนเสร็จ ถ้ามีข้อผิดพลาดแสดงอยู่ ให้ตรวจสอบ Client ID และที่อยู่ในข้อ 5 ว่าตรงกันทุกตัวอักษร การตั้งค่าใหม่อาจใช้เวลาสองสามนาที',d_perm:'แอปไม่ได้รับสิทธิ์บันทึกไฟล์ ลองอีกครั้งและอนุญาตการเข้าถึง Google Drive',d_api:'โปรเจกต์ของคุณยังไม่ได้เปิดใช้ Google Drive API ทำข้อ 2 รอสองสามนาทีแล้วลองอีกครั้ง',d_file:'อ่านไฟล์ของแอปใน Drive ไม่ได้ จึงไม่ได้เปลี่ยนแปลงอะไร เปลี่ยนชื่อไฟล์หรือย้ายไปถังขยะใน Drive แล้วซิงค์อีกครั้งเพื่อสร้างไฟล์ใหม่',d_new:'ไฟล์ใน Drive บันทึกจากแอปเวอร์ชันใหม่กว่า รีเฟรชหน้านี้แล้วซิงค์อีกครั้ง',d_fail:'Google Drive ตอบกลับไม่ถูกต้อง ข้อมูลยังอยู่ในเบราว์เซอร์นี้ ลองใหม่ภายหลัง',d_store:'เบราว์เซอร์นี้ไม่ให้หน้านี้บันทึกข้อมูล จึงซิงค์ไม่ได้',
+ d_closed1:'หน้าต่างของ Google ปิดก่อนเสร็จ ลองอีกครั้ง แล้วกดอนุญาตหรือดำเนินการต่อเมื่อ Google ถาม',d_busy:'กำลังซิงค์…',d_ok:x=>`ซิงค์แล้วเมื่อ ${x} ไฟล์ชื่อ Move data.json อยู่ใน Google Drive ของคุณ`,d_wait:x=>x?`ซิงค์ล่าสุดเมื่อ ${x} แตะซิงค์ตอนนี้เพื่อซิงค์อีกครั้ง`:'ยังไม่ได้ซิงค์ แตะซิงค์ตอนนี้',d_done:'ซิงค์กับ Google Drive แล้ว',d_bye:'ยกเลิกการเชื่อมต่อแล้ว ข้อมูลยังอยู่ในเบราว์เซอร์นี้ และไฟล์ยังอยู่ใน Drive ของคุณ',
+ f_mission:'พันธกิจ',f_privacy:'ความเป็นส่วนตัว',f_terms:'ข้อกำหนด',f_credits:'เครดิต',f_by:'สร้างโดย วุฒิ มณินทุ เป็นคำแนะนำทั่วไป ไม่ใช่คำแนะนำทางการแพทย์',a_open:'ช่วยเลือกเป้าหมายให้ฉัน',a_intro:'กรอกข้อมูลเพื่อดูช่วงน้ำหนักที่เหมาะกับส่วนสูงและเป้าหมายแรก สำหรับผู้ใหญ่เท่านั้น',a_cm:'ส่วนสูง (ซม.)',a_ft:'ส่วนสูง (ฟุต)',a_in:'นิ้ว',a_age:'อายุ (ปี)',a_bg:'ใช้เกณฑ์แบบไหน',a_why:'คนเชื้อสายเอเชียจำนวนมากเริ่มมีความเสี่ยงต่อสุขภาพที่น้ำหนักต่ำกว่า องค์การอนามัยโลกจึงแนะนำช่วงที่ต่ำกว่า',a_go:'ดูช่วงน้ำหนักของฉัน',a_now:u=>`น้ำหนักตอนนี้ (${u})`,bgs:['ทั่วไป','เชื้อสายเอเชีย'],a_bad:'ตรวจสอบส่วนสูงอีกครั้ง ควรอยู่ระหว่าง 120 ถึง 230 ซม. (ประมาณ 4 ฟุต ถึง 7 ฟุต 6 นิ้ว)',a_badAge:'ใส่อายุเป็นปี เช่น 35',
  a_range:'ช่วงที่เหมาะกับส่วนสูง',a_first:'เป้าหมายแรกที่ดี',a_time:'เวลาโดยประมาณ',a_waist:'รอบเอวที่ควรมี',weeks:(a,b)=>a===b?`${a} สัปดาห์`:`${a} ถึง ${b} สัปดาห์`,under:w=>`ไม่ถึง ${w}`,cmu:'ซม.',inu:'นิ้ว',
  a_kid:'เครื่องมือนี้สำหรับผู้ใหญ่เท่านั้น เด็กและวัยรุ่นยังเติบโตอยู่ จึงควรให้แพทย์ช่วยตั้งเป้าหมายน้ำหนัก',
  a_low:'น้ำหนักของคุณต่ำกว่าช่วงที่เหมาะกับส่วนสูง จึงไม่ควรลดน้ำหนัก ควรปรึกษาแพทย์ ตอนนี้การฝึกกล้ามเนื้อและกินให้เพียงพอสำคัญกว่า',
@@ -558,8 +641,8 @@ th:{f_mission:'พันธกิจ',f_privacy:'ความเป็นส่�
  a_note:'นี่เป็นแนวทาง ไม่ใช่การวินิจฉัย คำนวณจากดัชนีมวลกาย ซึ่งแยกกล้ามเนื้อกับไขมันไม่ได้ ไม่ควรใช้ถ้าตั้งครรภ์ และควรปรึกษาแพทย์ถ้ามีโรคประจำตัวหรือเคยมีความผิดปกติด้านการกิน',
  a_use:w=>`ใช้ ${w} เป็นเป้าหมาย`,g_low:(a,b)=>`เป้าหมายนี้ต่ำกว่าช่วงที่เหมาะกับส่วนสูงของคุณ (${a} ถึง ${b}) ควรเลือกให้สูงขึ้นหรือปรึกษาแพทย์`,
  toolHelp:'อุปกรณ์เหล่านี้คืออะไร',g_title:'คู่มืออุปกรณ์',g_intro:'ไม่จำเป็นต้องมีอุปกรณ์เหล่านี้ ถ้าอยากซื้อสักชิ้น ยางยืดหรือดัมเบลหนึ่งคู่จะเพิ่มท่าได้มากที่สุด',g_is:'คืออะไร',g_home:'ใช้ของในบ้านแทน',g_tip:'ควรรู้',g_have:'ฉันมีอันนี้',g_not:'เอาออกจากอุปกรณ์ของฉัน',g_pic:'ดูรูป',
- parts:{"legs": "ขา", "glutes": "ก้นและสะโพก", "chest": "หน้าอก", "shoulders": "ไหล่", "arms": "แขน", "back": "หลัง", "core": "หน้าท้องและลำตัว"},heart:'หัวใจและปอด',focusOn:x=>`เน้น: ${x}`,howTo:'วิธีทำ',copyName:'คัดลอกชื่อ',copyEn:'คัดลอกชื่อภาษาอังกฤษ',copiedN:n=>`คัดลอกแล้ว: ${n}`,backPlan:'กลับ',video:'ค้นหาวิดีโอในยูทูบ',x_what:'ท่านี้คืออะไร',x_how:'วิธีทำ',x_wrong:'ข้อผิดพลาดที่พบบ่อย',x_easy:'ทำให้ง่ายขึ้น',x_parts:'ส่วนที่ได้ฝึก',x_need:'อุปกรณ์',x_amount:'สำหรับระดับของคุณ',x_stop:'หยุดถ้าเจ็บแปลบ รู้สึกเมื่อยกล้ามเนื้อเล็กน้อยได้ แต่ไม่ควรเจ็บข้อต่อ',
- l_focus:'อยากเน้นส่วนไหน ถ้าอยากฝึกทั้งตัวให้เว้นว่างไว้',focusHint:'มีผลกับวันฝึกกล้ามเนื้อ ช่วยให้กล้ามเนื้อส่วนนั้นแข็งแรงขึ้น แต่ไขมันจะลดทั้งตัว ไม่ได้ลดเฉพาะจุด',
+ parts:{"legs": "ขา", "thighs": "ต้นขา", "neck": "คอ", "glutes": "ก้นและสะโพก", "chest": "หน้าอก", "shoulders": "ไหล่", "arms": "แขน", "back": "หลัง", "core": "หน้าท้องและลำตัว"},heart:'หัวใจและปอด',focusOn:x=>`เน้น: ${x}`,howTo:'วิธีทำ',copyName:'คัดลอกชื่อ',copyEn:'คัดลอกชื่อภาษาอังกฤษ',copiedN:n=>`คัดลอกแล้ว: ${n}`,backPlan:'กลับ',video:'ค้นหาวิดีโอในยูทูบ',x_what:'ท่านี้คืออะไร',x_how:'วิธีทำ',x_wrong:'ข้อผิดพลาดที่พบบ่อย',x_easy:'ทำให้ง่ายขึ้น',x_parts:'ส่วนที่ได้ฝึก',x_need:'อุปกรณ์',x_amount:'สำหรับระดับของคุณ',x_stop:'หยุดถ้าเจ็บแปลบ รู้สึกเมื่อยกล้ามเนื้อเล็กน้อยได้ แต่ไม่ควรเจ็บข้อต่อ',
+ l_focus:'อยากเน้นส่วนไหน ถ้าอยากฝึกทั้งตัวให้เว้นว่างไว้',focusHint:'มีผลกับวันฝึกกล้ามเนื้อ ช่วยให้กล้ามเนื้อส่วนนั้นแข็งแรงขึ้น แต่ไขมันจะลดทั้งตัว ไม่ได้ลดเฉพาะจุด ส่วนคอจะมีท่าเบา ๆ ไม่เกินวันละสองท่า',
  start:'เริ่มออกกำลังกาย',resume:'ออกกำลังกายต่อ',stop:'หยุด',back:'ย้อนกลับ',skip:'ข้าม',pause:'พักจับเวลา',go:'ทำต่อ',done:'เสร็จแล้ว',finishB:'จบ',restN:'พัก',ready:'เตรียมตัว',swapSide:'สลับข้าง',nextUp:x=>`ต่อไป: ${x}`,round:(a,b)=>`รอบที่ ${a} จาก ${b}`,step:(a,b)=>`ขั้นที่ ${a} จาก ${b}`,sideN:n=>`ข้างที่ ${n}`,over:'ออกกำลังกายเสร็จแล้ว',overHow:'บันทึกทุกท่าที่ทำเสร็จแล้ว',overSkip:'บันทึกท่าที่ทำเสร็จแล้ว ส่วนท่าที่ข้ามไม่ได้บันทึก',hard:'หนัก',easyGo:'เบา',
  rateQ:'วันนี้เป็นอย่างไรบ้าง',rates:{easy:'ง่ายไป',ok:'กำลังดี',hard:'หนักไป'},rated:{easy:'ครั้งต่อไปจะยากขึ้นเล็กน้อย',ok:'ครั้งต่อไปจะหนักเท่าเดิม',hard:'ครั้งต่อไปจะเบาลงเล็กน้อย'},top:'คุณมาถึงขั้นสูงสุดของระดับนี้แล้ว ลองเลื่อนระดับในตัวกรอง',floor:'นี่คือแบบที่เบาที่สุดของระดับนี้แล้ว ลองลดระดับหรือลดเวลาในตัวกรอง',
  swapOut:x=>`ตัดออกเพื่อให้พอดีเวลา: ${x}`,swapIn:x=>`มีเวลาเพิ่มสำหรับ: ${x}`,swapR:n=>`ปรับเป็น ${n} รอบเพื่อให้พอดีเวลา`,
@@ -573,7 +656,7 @@ th:{f_mission:'พันธกิจ',f_privacy:'ความเป็นส่�
  periods:{4:'4 สัปดาห์',12:'12 สัปดาห์',0:'ทั้งหมด'},r_empty:'ยังไม่มีข้อมูลสำหรับรายงาน เมื่อทำเครื่องหมายท่าที่ทำแล้วหรือบันทึกน้ำหนัก ข้อมูลจะแสดงที่นี่',
  rsum:(a,b,n)=>`คุณออกกำลังกายครบ ${a} จาก ${b} วันตามแผน ใน ${n} สัปดาห์ นับรวมสัปดาห์นี้`,rw:(x,w)=>x===0?' น้ำหนักเท่าเดิม':` น้ำหนัก${x<0?'ลดลง':'เพิ่มขึ้น'} ${w}`,
  r_done:'วันที่ทำครบ',r_min:'นาทีที่ทำครบ',r_days:'วันที่ได้ขยับ',r_wt:'น้ำหนักเปลี่ยน',r_full:'สัปดาห์ที่ทำครบ',wk:(a,b)=>`${a} จาก ${b} วัน`,av:w=>`เฉลี่ย ${w}`,minsEach:n=>`ครั้งละ ${n} นาที`,perWeek:n=>`${n} วันต่อสัปดาห์`,thisWeek:'สัปดาห์นี้',to:'ถึง',prog:(a,b,c,d)=>`ออกกำลังกายครบ ${a} จาก ${b} วัน ทำแล้ว ${c} จาก ${d} รายการ`,all:'เลือกทั้งหมด',none_:'ยกเลิกทั้งหมด',frozen:'วันที่เลือกมีรายการที่ทำแล้ว จึงยังใช้ตัวกรองเดิมที่ใช้ตอนนั้น',redo:'ยกเลิกทั้งหมดแล้วใช้ตัวกรองปัจจุบัน',empty:'เมื่อทำเครื่องหมายรายการที่ทำแล้ว สัปดาห์นั้นจะแสดงที่นี่',walk:'เดินเร็ว',
- kept:'รายการที่ทำแล้ว น้ำหนัก และการตั้งค่าเก็บไว้ในเบราว์เซอร์นี้บนเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลจะหายไป จึงควรสำรองข้อมูลเป็นระยะ',fail:'เบราว์เซอร์นี้ไม่ยอมให้บันทึกข้อมูล รายการที่ทำแล้วและน้ำหนักจะหายไปเมื่อปิดหน้านี้',
+ kept:'รายการที่ทำแล้ว น้ำหนัก และการตั้งค่าเก็บไว้ในเบราว์เซอร์นี้บนเครื่องนี้ ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลจะหายไป จึงควรบันทึกไว้ใน Google Drive ของคุณหรือสำรองข้อมูลเป็นระยะ',fail:'เบราว์เซอร์นี้ไม่ยอมให้บันทึกข้อมูล รายการที่ทำแล้วและน้ำหนักจะหายไปเมื่อปิดหน้านี้',
  h1:'ขยับ',l_tools:'คุณมีอุปกรณ์อะไรบ้าง ถ้าไม่มีให้เว้นว่างไว้',l_level:'ระดับของคุณ',l_mins:'กี่นาทีต่อครั้ง',l_freq:'กี่วันต่อสัปดาห์',l_keep:'เงื่อนไข',l_look:'ธีม',copy:'คัดลอกแผนสัปดาห์นี้',work:'ทำให้ได้ผล',
  p1:'<b>เพิ่มความยาก:</b> หลังออกกำลังกายแต่ละครั้ง ให้เลือกว่าง่ายไป กำลังดี หรือหนักไป แล้วครั้งต่อไปจะปรับจำนวนครั้ง เวลาค้างท่า และเวลาพักให้เหมาะกับคุณ',
  p2:'<b>ออกแรงแค่ไหนดี:</b> เมื่อจบแต่ละเซ็ต ควรรู้สึกว่ายังทำท่าถูกต้องต่อได้อีก 2 ถึง 3 ครั้ง ถ้าไม่ไหวให้ลดจำนวนลง',
@@ -595,17 +678,22 @@ th:{f_mission:'พันธกิจ',f_privacy:'ความเป็นส่�
  noisy:x=>`เสียงดังเกินไป จึงไม่ใช้เมื่อเปิดโหมดเงียบ: ${x}`,plan:'แผนออกกำลังกายประจำสัปดาห์',copied:'คัดลอกแล้ว',manual:'เลือกข้อความด้านล่างแล้วคัดลอก'}};
 const T=()=>L[S.lang],nm=x=>S.lang==='th'?TH[x.n][0]:x.n,how=x=>S.lang==='th'?TH[x.n][1]:x.h,bursts=x=>S.lang==='th'?TH[x.n].slice(1):[x.a,x.b];
 const has=t=>!t||S.tools.includes(t);
+const videos=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent('how to do '+n+' exercise');
 const uses=x=>x.t?T().tools[x.t]:T().none;
 const pick=(list,i)=>list[i%list.length];
 // adj comes from the workout ratings: 1 rep or 5 seconds a step, half as fast for very low reps
 const reps=(x,a=S.adj)=>{const b=x.r[S.level-1];return x.f.includes('s')?Math.max(10,b+a*5):Math.max(2,b+(b<=6?Math.trunc(a/2):a))};
 const secs=(x,a)=>{const r=reps(x,a);return (x.f.includes('s')?r:r*3.5)*(x.f.includes('e')?2:1)};
 const usable=x=>has(x.t)&&x.l<=S.level&&!(S.easy&&x.f.includes('j'))&&!(S.quiet&&x.f.includes('q'));
+// Thigh moves are the leg moves apart from calf raises, plus a few of their own. With thighs picked, legs means the rest.
+const thigh=x=>BODY[x.n].b[0]==='thighs'||BODY[x.n].b[0]==='legs'&&BODY[x.n].f!=='calf';
+const partOf=(x,b)=>b==='thighs'?thigh(x):BODY[x.n].b[0]===b&&!(b==='legs'&&S.focus.includes('thighs')&&thigh(x));
+// The neck needs little work, so it gets two gentle exercises at most and is never added unasked.
 // Body part focus: all but one exercise from the picked parts, the last from another part for balance.
 // Slots that share a part split its list between them, so nothing repeats and a swap never touches its neighbour.
 function focused(nth,n,sw){
- const pool=b=>EX.filter(x=>BODY[x.n].b[0]===b&&usable(x)).sort((a,b)=>(!!b.t-!!a.t)||(b.l-a.l)),F=S.focus,other=PARTS.filter(b=>!F.includes(b)),cnt={},seq=[];
- const add=b=>{if(seq.length<n&&(cnt[b]||0)<pool(b).length){cnt[b]=(cnt[b]||0)+1;seq.push(b)}};
+ const pool=b=>EX.filter(x=>partOf(x,b)&&usable(x)).sort((a,b)=>(!!b.t-!!a.t)||(b.l-a.l)),F=S.focus,other=PARTS.filter(b=>!F.includes(b)&&b!=='neck'&&b!=='thighs'),room=b=>b==='neck'?Math.min(2,pool(b).length):pool(b).length,cnt={},seq=[];
+ const add=b=>{if(seq.length<n&&(cnt[b]||0)<room(b)){cnt[b]=(cnt[b]||0)+1;seq.push(b)}};
  const from=F.length>n-1?nth*(n-1):0;
  for(let j=0;j<20&&seq.length<n-1;j++)add(F[(from+j)%F.length]);
  other.forEach((_,j)=>add(other[(nth+j)%other.length]));
@@ -669,7 +757,7 @@ const clean=c=>{c=obj(c)?c:{};const w={};if(obj(c.swap))for(const k in c.swap)if
  return{tools:Array.isArray(c.tools)?c.tools.filter(t=>TOOLS[t]):[],focus:Array.isArray(c.focus)?PARTS.filter(x=>c.focus.includes(x)):[],level:[1,2,3].includes(c.level)?c.level:1,mins:[15,20,30,45].includes(c.mins)?c.mins:30,freq:WEEK[c.freq]?+c.freq:3,easy:c.easy?1:0,quiet:c.quiet===0?0:1,adj:adjOk(c.adj),swap:w}};
 const cleanLog=o=>{const l={};if(obj(o))for(const k in o)if(/^\d{4}-\d\d-\d\d$/.test(k)&&obj(o[k])&&obj(o[k].d)){const d={};for(const i in o[k].d)if(D[i]&&Array.isArray(o[k].d[i]?.t)&&o[k].d[i].t.length)d[i]={c:clean(o[k].d[i].c),t:o[k].d[i].t.filter(x=>typeof x==='string'),...(['easy','ok','hard'].includes(o[k].d[i].f)?{f:o[k].d[i].f,a:[-1,0,1].includes(o[k].d[i].a)?o[k].d[i].a:0}:{})};if(Object.keys(d).length)l[k]={c:clean(o[k].c),d}}return l};
 const readLog=()=>{if(fail)return;try{const v=localStorage.getItem(LOG);log=cleanLog(JSON.parse(v))}catch{}};
-const writeLog=()=>{try{localStorage.setItem(LOG,JSON.stringify(log));fail=false}catch{fail=true}};
+const writeLog=()=>{try{localStorage.setItem(LOG,JSON.stringify(log));fail=false}catch{fail=true}changed()};
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const date=(k,add=0)=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d+add)};
 const thisWeek=()=>{const n=new Date();return key(new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7))};
@@ -693,13 +781,17 @@ function setTicks(ids){
  if(!Object.keys(w.d).length)delete log[shown];
  writeLog();
 }
+// If the page stays open past midnight, today's tab moves on with it
+let seen=key(new Date());
+const weekday=k=>(date(k).getDay()+6)%7;
 function draw(){
+ const k=key(new Date());if(k!==seen){if(!wk&&day===weekday(seen))day=weekday(k);seen=k}
  const t=T(),cur=thisWeek();
  if(!wk||wk>=cur)wk='';shown=wk||cur;
  const now=shown===cur?(new Date().getDay()+6)%7:-1,vs=D.map((_,i)=>view(shown,i));
  $('wname').textContent=(wk?'':t.thisWeek+': ')+range(shown);
  $('prog').textContent=t.prog(...tally(shown));$('next').disabled=!wk;$('prev').ariaLabel=t.weekPrev;$('next').ariaLabel=t.weekNext;
- $('days').innerHTML=vs.map((v,i)=>`<button type="button" id="day-${i}" data-d="${i}" aria-pressed="${i===day}" aria-label="${t.days[i]}, ${t[v.type]}, ${v.got.length}/${v.rs.length}">${t.short[i]}<small>${S.lang==='th'&&v.type==='S'?'กล้าม':t[v.type]}</small><small>${v.full?'✓':v.got.length?v.got.length+'/'+v.rs.length:'&nbsp;'}</small></button>`).join('');
+ $('days').innerHTML=vs.map((v,i)=>`<button type="button" id="day-${i}" data-d="${i}" aria-pressed="${i===day}"${i===now?' aria-current="date"':''} aria-label="${t.days[i]} ${date(shown,i).toLocaleDateString(S.lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'long'})}${i===now?` (${t.today})`:''}, ${t[v.type]}, ${v.got.length}/${v.rs.length}">${t.short[i]}<b>${date(shown,i).getDate()}</b><small>${S.lang==='th'&&v.type==='S'?'กล้าม':t[v.type]}</small><small>${v.full?'✓':v.got.length?v.got.length+'/'+v.rs.length:'&nbsp;'}</small></button>`).join('');
  const v=vs[day],rec=log[shown]?.d[day],dot=S.lang==='en'?'.':'';
  const can=shown===cur&&v.rs.length&&!v.full;
  $('plan').innerHTML=`<div class="top"><h2>${t.days[day]}${day===now?` (${t.today})`:''}: ${v.head}</h2>${v.rs.length>1?`<button type="button" id="all">${v.full?t.none_:t.all}</button>`:''}</div>${v.full?`<p class="lead"><b>${t.doneDay}</b></p>`:v.lead?`<p class="lead">${v.lead}</p>`:''}`
@@ -724,7 +816,7 @@ let W={unit:'kg',goal:null,h:null,age:null,asian:null,w:{}},tab='plan',weeksBack
 const okKg=x=>typeof x==='number'&&x>=20&&x<=400;
 const cleanW=o=>{o=obj(o)?o:{};const w={};if(obj(o.w))for(const k in o.w)if(/^\d{4}-\d\d-\d\d$/.test(k)&&okKg(o.w[k]))w[k]=o.w[k];return{unit:o.unit==='lb'?'lb':'kg',goal:okKg(o.goal)?o.goal:null,h:o.h>=120&&o.h<=230?+o.h:null,age:Number.isInteger(o.age)&&o.age>0&&o.age<=110?o.age:null,asian:[0,1].includes(o.asian)?o.asian:null,w}};
 const readW=()=>{if(fail)return;try{W=cleanW(JSON.parse(localStorage.getItem(WKEY)))}catch{}};
-const writeW=()=>{try{localStorage.setItem(WKEY,JSON.stringify(W))}catch{fail=true}};
+const writeW=()=>{try{localStorage.setItem(WKEY,JSON.stringify(W))}catch{fail=true}changed()};
 const LB=.45359237,conv=kg=>W.unit==='lb'?kg/LB:kg,uname=()=>W.unit==='lb'?(S.lang==='th'?'ปอนด์':'lb'):(S.lang==='th'?'กก.':'kg');
 const num=kg=>conv(kg).toFixed(1),wt=kg=>num(kg)+' '+uname(),diff=kg=>{const n=+conv(kg).toFixed(1);return(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(1)+' '+uname()};
 const dayName=k=>date(k).toLocaleDateString(S.lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -762,9 +854,9 @@ function drawEx(){
  const t=T(),x=exNow,b=BODY[x.n],f=FAM[S.lang][b?b.f:'cardio'],th=S.lang==='th';
  const h=b?how(x):x.a?t.burstHow(bursts(x),...[[30,60],[40,50],[40,30]][S.level-1]):t.steady(S.quiet);
  $('v-ex').innerHTML=`<div><a class="btn" href="#my-${from}">‹ ${t.backPlan}</a></div><div><h2 id="xname" tabindex="-1" style="outline:0">${nm(x)}</h2>${th?`<p class="hint" lang="en">${x.n}</p>`:''}</div>
-<div class="opts"><button type="button" data-copy="${nm(x)}">${t.copyName}</button>${th?`<button type="button" data-copy="${x.n}">${t.copyEn}</button>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('how to do '+x.n+' exercise')}">${t.video}</a></div>
+<div class="opts"><button type="button" data-copy="${nm(x)}">${t.copyName}</button>${th?`<button type="button" data-copy="${x.n}">${t.copyEn}</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${videos(x.n)}">${t.video}</a></div>
 <h3>${t.x_what}</h3><p>${f[0]}</p><h3>${t.x_how}</h3><p>${h}</p><h3>${t.x_wrong}</h3><p>${f[1]}</p><h3>${t.x_easy}</h3><p>${f[2]}</p>
-<h3>${t.x_parts}</h3><p>${b?b.b.map(k=>t.parts[k]).join(', '):t.heart}</p><h3>${t.x_need}</h3><p>${x.t?`<a href="#${toolSlug(x.t)}" style="color:inherit">${uses(x)}</a>`:uses(x)}</p>${b&&x.l<=S.level?`<h3>${t.x_amount}</h3><p>${amount(x).filter(Boolean).join(' ')}</p>`:''}<p>${t.x_stop}</p>`;
+<h3>${t.x_parts}</h3><p>${b?b.b.map(k=>t.parts[k==='legs'&&b.f!=='calf'?'thighs':k]).join(', '):t.heart}</p><h3>${t.x_need}</h3><p>${x.t?`<a href="#${toolSlug(x.t)}" style="color:inherit">${uses(x)}</a>`:uses(x)}</p>${b&&x.l<=S.level?`<h3>${t.x_amount}</h3><p>${amount(x).filter(Boolean).join(' ')}</p>`:''}<p>${t.x_stop}</p>`;
 }
 // Healthy range: body mass index 18.5 to 24.9, or 18.5 to 22.9 (WHO, Asian populations)
 const isAsian=()=>W.asian===null?S.lang==='th':!!W.asian;
@@ -784,7 +876,9 @@ function drawAim(){
  o.innerHTML=`<dl>${st.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl><p>${over?t.a_high(goal,far):aimKg<a?t.a_low:t.a_in_}</p>${W.age>65?`<p>${t.a_old}</p>`:''}${over?`<div><button type="button" class="go" id="ause" data-kg="${goal}">${t.a_use(wt(goal))}</button></div>`:''}<p class="hint">${t.a_note}</p>`;
 }
 let pts=[],at=-1;
+let chartW=0;
 function drawChart(){
+ chartW=$('chart').clientWidth;
  const t=T(),ks=days(),box=$('chart'),w=box.clientWidth,h=240;pts=[];at=-1;
  if(ks.length<2){box.innerHTML=`<p>${ks.length?t.oneW:t.noW}</p>`;return}if(!w)return;
  const v=ks.map(k=>conv(W.w[k])),g=W.goal?conv(W.goal):null,all=g===null?v:[...v,g];
@@ -822,7 +916,7 @@ function drawReport(){
  $('weeks').innerHTML=r.wks.map(x=>`<button type="button" data-w="${x.k}">${x.k===thisWeek()?t.thisWeek:range(x.k)}<span>${t.wk(x.done,x.all)}${x.avg?', '+t.av(wt(x.avg)):''}</span><i><u style="width:${x.all?x.done/x.all*100:0}%"></u></i></button>`).join('');
 }
 const reportText=()=>{const t=T(),r=report();return[$('rsum').textContent,...rStats(r).map(([a,b])=>`${a}: ${b}`),'',...r.wks.map(x=>`${range(x.k)}: ${t.wk(x.done,x.all)}${x.avg?', '+t.av(wt(x.avg)):''}`)].join('\n')};
-const save=()=>{try{localStorage.setItem('workout-picker',JSON.stringify(S))}catch{fail=true}};
+const save=()=>{try{localStorage.setItem('workout-picker',JSON.stringify(S))}catch{fail=true}changed()};
 const opt=(type,name,v,l,on)=>`<label><input type="${type}" name="${name}" id="${name}-${v}" value="${v}"${on?' checked':''}><span>${l}</span></label>`;
 // look: 1 light, 2 dark, 0 not chosen yet, so match the viewer or device
 const dim=matchMedia('(prefers-color-scheme: dark)'),isDark=()=>{const h=document.documentElement.dataset.theme;return S.look?S.look===2:h?h==='dark':dim.matches};
@@ -842,12 +936,12 @@ function controls(){
 $('lang').addEventListener('click',()=>{S.lang=S.lang==='th'?'en':'th';$('werr').hidden=$('gerr').hidden=$('toast').hidden=true;save();controls();draw()});
 $('look').addEventListener('click',()=>{S.look=isDark()?1:2;save();controls();draw()});
 dim.addEventListener('change',()=>controls());const mo=new MutationObserver(()=>controls());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-const show=k=>{tab=k;draw();scrollTo(0,0);if(/^#((ex|tool)-|mission$|privacy$|credits$)/.test(location.hash))location.hash='my-'+k};
+const show=k=>{tab=k;draw();scrollTo(0,0);if(/^#((ex|tool)-|mission$|privacy$|terms$|credits$)/.test(location.hash))location.hash='my-'+k};
 const copyName=async n=>{try{await navigator.clipboard.writeText(n);toast(T().copiedN(n))}catch{copy(n)}};
 // Each exercise has its own page at #ex-name, so the browser's Back button works
 let scrollAt=0;
 function route(){
- if(/^#(mission|privacy|credits)$/.test(location.hash)){if(TABS.includes(tab)){from=tab;scrollAt=scrollY}page=location.hash.slice(1);tab='info';draw();scrollTo(0,0);$('iname').focus({preventScroll:true});return}
+ if(/^#(mission|privacy|terms|credits)$/.test(location.hash)){if(TABS.includes(tab)){from=tab;scrollAt=scrollY}page=location.hash.slice(1);tab='info';draw();scrollTo(0,0);$('iname').focus({preventScroll:true});return}
  if(/^#tool-/.test(location.hash)){
   const k=Object.keys(TOOLS).find(k=>'#'+toolSlug(k)===location.hash);
   if(TABS.includes(tab)){from=tab;scrollAt=scrollY;guideBack='my-'+tab}else if(tab==='ex')guideBack='ex-'+slug(exNow.n);
@@ -887,7 +981,7 @@ $('chart').addEventListener('pointermove',e=>{if(!pts.length)return;const x=e.cl
 $('chart').addEventListener('pointerdown',e=>{if(pts.length){const x=e.clientX-$('chart').getBoundingClientRect().left;point(pts.reduce((b,p,i)=>Math.abs(p.x-x)<Math.abs(pts[b].x-x)?i:b,0))}});
 $('chart').addEventListener('pointerleave',()=>point(-1));
 $('chart').addEventListener('keydown',e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m&&pts.length){e.preventDefault();point(at<0?pts.length-1:Math.max(0,Math.min(pts.length-1,at+m)))}});
-const ro=new ResizeObserver(()=>{if(tab==='weight')drawChart()});ro.observe($('chart'));
+const ro=new ResizeObserver(()=>{if(tab==='weight'&&$('chart').clientWidth!==chartW)drawChart()});ro.observe($('chart'));
 $('period').addEventListener('change',e=>{weeksBack=+e.target.value;draw();$('period-'+weeksBack).focus()});
 $('weeks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wk=b.dataset.w;show('plan')}});
 for(const f of['filters','period','uform'])$(f).addEventListener('submit',e=>e.preventDefault());
@@ -901,6 +995,7 @@ const go=n=>{wk=key(date(shown,n*7));draw()};
 $('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
 addEventListener('storage',e=>{if(e.key===LOG||e.key===WKEY){readLog();readW();draw()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){readLog();readW();draw()}});
+setInterval(()=>{if(key(new Date())!==seen&&tab==='plan'&&!$('player').open)draw()},30000);
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=+b.dataset.d;draw();$('day-'+day).focus()}});
 $('plan').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;
  readLog();const got=view(shown,day).got.filter(x=>x!==id);if(e.target.checked)got.push(id);setTicks(got);draw();$('ck-'+id)?.focus()});
@@ -930,17 +1025,17 @@ const runCfg=()=>JSON.stringify(clean(cfgOf(shown,day)||S));
 function steps(){
  const got=view(shown,day).got;
  return as(cfgOf(shown,day),()=>{const t=T(),w=build(day),st=[];
-  if(!w)return[{id:'walk',n:t.walk,h:restText(),s:walkMin()*60}];
+  if(!w)return[{id:'walk',x:WALK.n,n:t.walk,h:restText(),s:walkMin()*60}];
   const q=S.quiet?2:1,todo=w.items.filter(i=>!got.includes(i.k));
   if(!got.includes('warm'))st.push({id:'warm',n:t.warm[0],h:t.warm[1],s:w.warm*60});
   if(todo.length)st.push({n:t.ready,s:10});
-  if(w.type==='S')for(let r=1;r<=w.rounds;r++)todo.forEach((i,j)=>{const x=i.x,o={id:i.k,n:nm(x),h:how(x),r:t.round(r,w.rounds)};
+  if(w.type==='S')for(let r=1;r<=w.rounds;r++)todo.forEach((i,j)=>{const x=i.x,o={id:i.k,x:x.n,n:nm(x),h:how(x),r:t.round(r,w.rounds)};
    if(x.f.includes('s')){if(x.f.includes('e'))st.push({...o,n:o.n+', '+t.sideN(1),s:reps(x)},{n:t.swapSide,s:8,r:o.r},{...o,n:o.n+', '+t.sideN(2),s:reps(x)});else st.push({...o,s:reps(x)})}
    else st.push({...o,a:amount(x).filter(Boolean).join(' ')});
    if(r<w.rounds||j<todo.length-1)st.push({n:t.restN,s:w.rest,r:o.r})});
   else for(const i of todo){const x=i.x;
-   if(w.steady)st.push({id:i.k,n:nm(x),h:t.steady(S.quiet&&!x.t),s:w.min*60});
-   else for(let r=1;r<=w.rounds;r++){const[a,b]=bursts(x),o={id:i.k,r:t.round(r,w.rounds)};st.push({...o,n:nm(x)+': '+t.hard,h:a,s:w.hard},{...o,n:nm(x)+': '+t.easyGo,h:b,s:w.soft})}}
+   if(w.steady)st.push({id:i.k,x:x.n,n:nm(x),h:t.steady(S.quiet&&!x.t),s:w.min*60});
+   else for(let r=1;r<=w.rounds;r++){const[a,b]=bursts(x),o={id:i.k,x:x.n,r:t.round(r,w.rounds)};st.push({...o,n:nm(x)+': '+t.hard,h:a,s:w.hard},{...o,n:nm(x)+': '+t.easyGo,h:b,s:w.soft})}}
   if(w.extra>0&&!got.includes('finish'))st.push({id:'finish',n:t.finish[0],h:t.finish[q],s:w.extra*60});
   if(!got.includes('cool'))st.push({id:'cool',n:t.cool[0],h:t.cool[q],s:w.cool*60});
   return st});
@@ -969,7 +1064,10 @@ function move(by,skipped){
 }
 // Ticks go to the day the workout was started on, even past midnight
 function tickRun(id){const a=shown,b=day;shown=run.wk;day=run.day;readLog();const g=view(shown,day).got;if(!g.includes(id))setTicks([...g,id]);run.cfg=runCfg();shown=a;day=b}
+// During an exercise the video link is for that exercise, and during a rest for the next one
+const runVideo=()=>{const c=run.st[run.i];return run.over||c.id&&!c.x?null:c.x?c:run.st.slice(run.i+1).find(x=>x.id)};
 function drawRun(){
+ const vid=runVideo();$('rvid').hidden=!vid?.x;if(vid?.x){const own=vid===run.st[run.i];$('rvid').href=videos(vid.x);$('rvid').textContent=T().watch(run.end>0,own)}
  const t=T(),c=run.st[run.i];$('rstop').textContent=run.over?'':t.stop;$('rstop').hidden=run.over;$('ctl').hidden=false;
  $('rbar').style.width=Math.min(run.i,run.st.length)/run.st.length*100+'%';
  if(run.over){const rec=log[run.wk]?.d[run.day],v=view(run.wk,run.day);$('rpos').textContent='';$('rname').textContent=t.over;$('big').className='';$('big').textContent='✓';$('rhow').textContent=run.skip.length?t.overSkip:t.overHow;
@@ -982,6 +1080,9 @@ function drawRun(){
  $('rback').textContent=t.back;$('rback').disabled=!run.i;$('rskip').textContent=t.skip;$('rmain').textContent=c.s?(run.end?t.pause:t.go):t.done;
 }
 $('rmain').addEventListener('click',()=>{if(run.over)return closeRun();const c=run.st[run.i];if(!c.s)return move(1,false);if(run.end){run.left=leftNow();run.end=0}else run.end=Date.now()+run.left*1000;runSave();drawRun()});
+// Opening a video pauses the timer; Continue picks up where it stopped
+const pauseRun=()=>{if(run&&!run.over&&run.end){run.left=leftNow();run.end=0;runSave();drawRun()}};
+$('rvid').addEventListener('click',pauseRun);$('rvid').addEventListener('auxclick',pauseRun);
 $('rskip').addEventListener('click',()=>move(1,true));$('rback').addEventListener('click',()=>move(-1,false));$('rstop').addEventListener('click',closeRun);
 $('rnext').addEventListener('click',e=>{const f=e.target.dataset.rate;if(f){rate(run.wk,run.day,f);drawRun();$('rnext').querySelector(`[data-rate=${f}]`).focus()}});
 $('player').addEventListener('cancel',e=>{e.preventDefault();closeRun()});
@@ -996,9 +1097,116 @@ $('bform').addEventListener('submit',e=>{e.preventDefault();let o;try{o=JSON.par
  const put=()=>{writeLog();writeW();save();controls()};
  S.swap={};use(o.settings);log=cleanLog(o.log);W=cleanW(o.weight);put();$('bval').value='';aimKg=null;fillAim();draw();
  toast(T().bDone(Object.keys(W.w).length,Object.keys(log).length),()=>{const x=JSON.parse(old);S=x.S;log=x.log;W=x.W;put()})});
+
+// ---- Google Drive sync. Each person signs in and uses their own Drive.
+// OWN_ID is this site's Google client ID. It is public, not a secret. If it is empty, each person is shown how to make their own.
+const OWN_ID='762948999290-ismcpj68q15t3461pk04sui33qke43bl.apps.googleusercontent.com',DKEY='workout-picker-drive',SCOPE='https://www.googleapis.com/auth/drive.file',API='https://www.googleapis.com/';
+const SKEYS=['tools','focus','level','mins','freq','easy','quiet','adj','swap']; // language, look and folded filters stay per device
+const readD=()=>{try{const o=JSON.parse(localStorage.getItem(DKEY));return obj(o)&&typeof o.id==='string'?o:null}catch{return null}};
+const writeD=o=>{try{o?localStorage.setItem(DKEY,JSON.stringify(o)):localStorage.removeItem(DKEY)}catch{}};
+let drive=readD(),token='',tokenEnd=0,syncing=false,dtimer,gload,client,clientFor='';
+const live=()=>!!token&&Date.now()<tokenEnd;
+// The data as a flat list of small pieces, so two devices can be merged piece by piece
+const flat=(s,l,w)=>{const o={},put=(k,v)=>{if(v!==undefined&&v!==null)o[k]=JSON.stringify(v)};
+ SKEYS.forEach(k=>put('s.'+k,s[k]));['unit','goal','h','age','asian'].forEach(k=>put('w.'+k,w[k]));
+ for(const k in w.w)put('k.'+k,w.w[k]);for(const k in l){put('c.'+k,l[k].c);for(const d in l[k].d)put('d.'+k+'.'+d,l[k].d[d])}return o};
+const mine=()=>flat(S,log,W);
+const unflat=o=>{const s={},l={},w={w:{}};for(const k in o){const[t,a,b]=k.split('.'),v=JSON.parse(o[k]);
+  if(t==='s')s[a]=v;else if(t==='w')w[a]=v;else if(t==='k')w.w[a]=v;else if(t==='d')((l[a]||={d:{}}).d[b]=v)}
+ for(const k in l)l[k].c=JSON.parse(o['c.'+k]||'null')||Object.values(l[k].d)[0].c;return{s,l,w}};
+// base is what both sides had after this device last synced. A side that still equals it did not change.
+function merge(base,a,b){const o={},plain=(k,v)=>k[0]==='s'&&v===JSON.stringify(FRESH[k.slice(2)]);
+ for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[k],y=b[k];let v;
+  if(x===y)v=x;else if(base&&x===base[k])v=y;else if(base&&y===base[k])v=x;
+  else if(x===undefined||y===undefined)v=x??y;
+  else if(!base&&plain(k,y))v=x; // on a first connect, a filter someone chose beats one nobody touched
+  else if(k[0]==='d')v=JSON.parse(y).t.length>JSON.parse(x).t.length?y:x;
+  else v=!base&&k[0]!=='k'?y:x;
+  if(v!==undefined)o[k]=v}
+ return o}
+const eq=(a,b)=>{const k=Object.keys(a);return k.length===Object.keys(b).length&&k.every(x=>a[x]===b[x])};
+const oops=m=>Object.assign(new Error(m),{say:m});
+async function api(path,opt={}){
+ let r;try{r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token,...opt.headers}})}catch{throw oops('d_load')}
+ if(r.ok)return r;
+ const e=await r.text().catch(()=>'');
+ if(r.status===401){token='';throw oops('')}
+ throw oops(r.status===403&&/accessNotConfigured|SERVICE_DISABLED/.test(e)?'d_api':r.status===403&&/insufficient/i.test(e)?'d_perm':'d_fail');
+}
+async function syncDrive(loud){
+ if(!drive||!live()||syncing||(!loud&&$('player').open))return;
+ if(fail)return drawDrive('d_store');
+ syncing=true;clearTimeout(dtimer);drawDrive();let bad='',again=false;
+ try{
+  const q=encodeURIComponent("appProperties has { key='app' and value='move' } and trashed=false");
+  let id=(await(await api(`drive/v3/files?q=${q}&orderBy=createdTime&pageSize=10&fields=files(id)`)).json()).files?.[0]?.id;
+  let far=null;
+  if(id){let o;const tx=await(await api(`drive/v3/files/${id}?alt=media`)).text();try{o=JSON.parse(tx)}catch{}
+   if(obj(o)&&o.app==='workout-picker'&&o.v>1)throw oops('d_new');
+   if(!obj(o)||o.app!=='workout-picker'||!obj(o.settings)||!obj(o.log)||!obj(o.weight))throw oops('d_file');
+   const keep=S;S={...S,tools:[],focus:[],swap:{}};let s;try{use(o.settings);s=S}finally{S=keep}
+   far=flat(s,cleanLog(o.log),cleanW(o.weight))}
+  if(!drive)return;
+  readLog();readW();const a=mine(),m=far?merge(drive.file===id&&drive.base||null,a,far):a; // another file (another Google account) has no shared past, so nothing counts as deleted
+  if(!eq(m,a)){const x=unflat(m),open=S.open;S.swap={};use(x.s);S.open=open;log=cleanLog(x.l);W=cleanW(x.w);writeLog();writeW();save();undoing=null;$('undo').hidden=true;controls();draw()}
+  const now=mine();
+  if(!far||!eq(now,far)){
+   const o=JSON.stringify({app:'workout-picker',v:1,saved:new Date().toISOString(),settings:Object.fromEntries(SKEYS.map(k=>[k,S[k]])),log,weight:W});
+   if(id)await api(`upload/drive/v3/files/${id}?uploadType=media&fields=id`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:o});
+   else{const z='move-part-7f3a91c2';id=(await(await api('upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+z},
+    body:`--${z}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:'Move data.json',mimeType:'application/json',appProperties:{app:'move'}})}\r\n--${z}\r\nContent-Type: application/json\r\n\r\n${o}\r\n--${z}--`})).json()).id}
+  }
+  if(!drive)return;
+  drive.base=now;drive.file=id;drive.at=Date.now();writeD(drive);again=!eq(now,mine());
+  if(loud)toast(T().d_done);
+ }catch(e){bad=e.say??'d_fail';if(loud&&bad)toast(T()[bad])}
+ finally{syncing=false;drawDrive(bad)}
+ if(again)changed();
+}
+changed=()=>{if(!drive)return;if(!syncing){drawSync();if(unsynced())$('dstat').textContent=T().d_pend}clearTimeout(dtimer);dtimer=setTimeout(()=>{if(live()&&!eq(drive?.base||{},mine()))syncDrive();else drawDrive()},2500)};
+// Google's own sign-in code, loaded only for people who open this section or have connected
+const loadG=()=>gload||=new Promise((ok,no)=>{if(window.google?.accounts?.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>window.google?.accounts?.oauth2?ok():no();s.onerror=()=>{s.remove();no()};document.head.append(s)}).catch(()=>{gload=null;throw oops('d_load')});
+let wantId='';
+async function signIn(id){
+ wantId=id;drawDrive();
+ try{if(!window.google?.accounts?.oauth2)await loadG();
+  if(clientFor!==id){clientFor=id;client=google.accounts.oauth2.initTokenClient({client_id:id,scope:SCOPE,
+   callback:x=>{if(x.error||!x.access_token||!google.accounts.oauth2.hasGrantedAllScopes(x,SCOPE))return drawDrive('d_perm',true);
+    token=x.access_token;tokenEnd=Date.now()+(Number(x.expires_in||3600)-60)*1000;
+    if(drive?.id!==wantId)drive={id:wantId,base:null,at:0};writeD(drive);syncDrive(true)},
+   error_callback:x=>drawDrive(x.type==='popup_failed_to_open'?'d_block':'d_closed',true)})}
+  client.requestAccessToken({prompt:''});
+ }catch(e){drawDrive(e.say||'d_fail',true)}
+}
+// The button at the top: Syncing…, Synced, Sync, or Sync with a dot when this device has changes that are not in Drive
+const unsynced=()=>!!drive&&!eq(drive.base||{},mine());
+function drawSync(bad){const b=$('hsync'),t=T(),wait=unsynced();b.hidden=!drive;if(!drive)return;
+ const x=syncing?t.d_busy:live()&&!bad&&!wait?t.d_synced:t.d_sync+(wait?' •':'');if(b.textContent!==x)b.textContent=x;
+ if(wait&&!syncing)b.setAttribute('aria-label',t.d_more);else b.removeAttribute('aria-label')}
+function drawDrive(bad='',loud){
+ if(OWN_ID)bad={d_closed:'d_closed1',d_api:'d_fail'}[bad]||bad; // the setup hints are not for people who had no setup
+ const t=T(),on=!!drive;if(!$('dorg')||$('dsteps').lang!==S.lang){$('dsteps').lang=S.lang;$('dsteps').innerHTML=t.d_steps(location.origin).map(x=>`<li><p>${x}</p></li>`).join('')}
+ $('dform').hidden=on;['dsteps','donce','dlab','dbox','dcopy'].forEach(i=>$(i).hidden=!!OWN_ID);$('don').hidden=!on;drawSync(bad);
+ $('derr').hidden=!bad;$('derr').textContent=bad?t[bad]:'';if(bad&&loud&&(tab!=='tips'||!$('drive').open))toast(t[bad]);
+ const at=drive?.at?new Date(drive.at).toLocaleString(S.lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+ $('dstat').textContent=on?(syncing?t.d_busy:unsynced()&&at?t.d_pend:live()&&at&&!bad?t.d_ok(at):t.d_wait(at)):'';$('dnow').disabled=syncing;
+}
+const syncTap=()=>live()?syncDrive(true):signIn(drive.id);
+$('hsync').addEventListener('click',syncTap);$('dnow').addEventListener('click',syncTap);
+$('drive').addEventListener('toggle',()=>{if($('drive').open)loadG().catch(()=>{})});
+$('did').addEventListener('input',()=>$('derr').hidden=true);
+$('dset').addEventListener('submit',e=>{e.preventDefault();const id=OWN_ID||$('did').value.trim();if(!/^\d+-[\w-]+\.apps\.googleusercontent\.com$/.test(id))return err('derr',T().d_bad,'did');signIn(id)});
+$('dsteps').addEventListener('click',e=>{if(e.target.id==='dorg')copyName(location.origin)});
+$('dcopy').addEventListener('click',()=>copyName(drive.id));
+$('doff').addEventListener('click',()=>{const id=drive.id;drive=null;token='';writeD(null);$('did').value=OWN_ID?'':id;drawDrive();toast(T().d_bye)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const d=readD();if(!d||!drive||d.id!==drive.id||d.at>drive.at)drive=d;drawDrive();syncDrive()}else if(live()&&drive&&!eq(drive.base||{},mine()))syncDrive()});
+// Pick up changes from other devices while this one stays open
+setInterval(()=>{if(!document.hidden&&!document.activeElement?.matches('input:not([type=checkbox],[type=radio])'))syncDrive()},60000);
+setInterval(()=>{if(drive&&!live()&&!syncing&&$('derr').hidden)drawDrive()},60000);
+$('lang').addEventListener('click',()=>drawDrive());
 const AF=['acm','aft','ain','aage','anow'];
 const start=d=>{try{use(JSON.parse(localStorage.getItem('workout-picker')))}catch{}
- if(d?.S){use(d.S);if(D[d.day])day=d.day}readLog();readW();if(d?.fail&&d.log){fail=true;log=cleanLog(d.log);W=cleanW(d.W)}if(TABS.includes(d?.tab))tab=d.tab;if([4,12,0].includes(d?.weeksBack))weeksBack=d.weeksBack;if(d?.wd){dated=true;$('wdate').value=d.wd}if(d?.wv)$('wval').value=d.wv;if(d?.bv)$('bval').value=d.bv;if(Array.isArray(d?.af))AF.forEach((i,j)=>$(i).value=d.af[j]||'');if(okKg(d?.aimKg)&&W.h&&W.age)aimKg=d.aimKg;if(d?.ao)$('aim').open=true;if(typeof d?.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.wk))wk=d.wk;controls();draw();route()};
+ if(d?.S){use(d.S);if(D[d.day])day=d.day}readLog();readW();if(d?.fail&&d.log){fail=true;log=cleanLog(d.log);W=cleanW(d.W)}if(TABS.includes(d?.tab))tab=d.tab;if([4,12,0].includes(d?.weeksBack))weeksBack=d.weeksBack;if(d?.wd){dated=true;$('wdate').value=d.wd}if(d?.wv)$('wval').value=d.wv;if(d?.bv)$('bval').value=d.bv;if(Array.isArray(d?.af))AF.forEach((i,j)=>$(i).value=d.af[j]||'');if(okKg(d?.aimKg)&&W.h&&W.age)aimKg=d.aimKg;if(d?.ao)$('aim').open=true;if(typeof d?.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.wk))wk=d.wk;controls();draw();route();drawDrive();if(drive)loadG().catch(()=>{})};
 const hot=window.claude?.hot;hot?.snapshot(()=>({S,day,wk,fail,log:fail?log:null,W:fail?W:null,tab,weeksBack,wd:dated?$('wdate').value:'',wv:$('wval').value,bv:$('bval').value,af:AF.map(i=>$(i).value),ao:$('aim').open,aimKg}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }</script></body></html>
