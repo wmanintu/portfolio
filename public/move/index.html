@@ -86,6 +86,8 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 #mid{overflow-y:auto;display:grid;align-content:center;gap:14px;text-align:center;justify-items:center}#mid p{color:var(--soft)}
 #big{font-size:clamp(56px,19vw,120px);line-height:1.1;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}#big.reps{font-size:clamp(40px,12vw,76px);letter-spacing:-.03em}
 #ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}#ctl button{min-height:60px;padding-inline:4px}
+#party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){#big.yay{animation:yay .7s cubic-bezier(.2,1.6,.4,1) both}}@keyframes yay{from{transform:scale(.4);opacity:0}}
 #rtop{display:flex;gap:8px;flex:none}
 dialog.flash{background:var(--ink);color:var(--bg)}
 #bval{width:100%;min-height:96px;font:16px/1.5 "Inter Tight","IBM Plex Sans Thai",Arial,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:0;padding:12px}
@@ -193,7 +195,7 @@ li h3 label{cursor:pointer;display:inline}.done h3{text-decoration:line-through}
 <i><u id="rbar"></u></i>
 <div id="mid"><h2 id="rname" role="status"></h2><div id="big"></div><p id="rhow"></p><a class="btn" id="rvid" target="_blank" rel="noopener" hidden></a><p id="rnext"></p></div>
 <div id="ctl"><button type="button" id="rback"></button><button type="button" id="rmain" class="go"></button><button type="button" id="rskip"></button></div>
-</div></dialog>
+</div><canvas id="party" aria-hidden="true" hidden></canvas></dialog>
 <div id="toast" hidden><span id="msg" role="status"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
 </div>
 <script>{
@@ -606,7 +608,7 @@ en:{...EN,watch:(p,own)=>(p?'Pause and watch ':'Watch ')+(own?'a video':'the nex
  a_use:w=>`Use ${w} as my goal`,g_low:(a,b)=>`This goal is below the healthy range for your height (${a} to ${b}). Please choose a higher one or talk to a doctor.`,
  g_title:'Tool guide',g_intro:'You do not need any of these. If you want to buy one thing, a resistance band or a pair of dumbbells adds the most exercises.',g_is:'What it is',g_home:'At home instead',g_tip:'Good to know',g_have:'I have this',g_not:'Remove from my tools',g_pic:'See pictures',
  parts:{"legs": "Legs", "thighs": "Thighs", "neck": "Neck", "glutes": "Glutes and hips", "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "back": "Back", "core": "Belly and core"},heart:'Heart and lungs',focusOn:x=>`Focus: ${x}`,howTo:'How to do it',copyName:'Copy name',copyEn:'Copy English name',copiedN:n=>`Copied: ${n}`,backPlan:'Back',video:'Find videos on YouTube',x_what:'What it is',x_how:'How to do it',x_wrong:'Common mistake',x_easy:'Make it easier',x_parts:'Works',x_need:'You need',x_amount:'At your level',x_stop:'Stop if you feel sharp pain. A little muscle effort is fine, joint pain is not.',
- sound:on=>on?'Sound on':'Sound off',start:'Start workout',resume:'Resume workout',stop:'Stop',back:'Back',skip:'Skip',pause:'Pause',go:'Continue',done:'Done',finishB:'Finish',restN:'Rest',ready:'Get ready',swapSide:'Switch sides',nextUp:x=>`Next: ${x}`,round:(a,b)=>`Round ${a} of ${b}`,step:(a,b)=>`Step ${a} of ${b}`,sideN:n=>`side ${n}`,over:'Workout finished',overHow:'Everything you completed is ticked off.',overSkip:'What you completed is ticked off. Skipped exercises are not.',hard:'Hard',easyGo:'Easy',
+ sound:on=>on?'Sound on':'Sound off',start:'Start workout',resume:'Resume workout',stop:'Stop',back:'Back',skip:'Skip',pause:'Pause',go:'Continue',done:'Done',finishB:'Finish',restN:'Rest',ready:'Get ready',swapSide:'Switch sides',nextUp:x=>`Next: ${x}`,round:(a,b)=>`Round ${a} of ${b}`,step:(a,b)=>`Step ${a} of ${b}`,sideN:n=>`side ${n}`,over:'Workout finished',yay:'Well done!',cheer:(a,b)=>a>=b?`You finished every workout this week, ${a} of ${b}.`:`That is workout ${a} of ${b} this week.`,overHow:'Everything you completed is ticked off.',overSkip:'What you completed is ticked off. Skipped exercises are not.',hard:'Hard',easyGo:'Easy',
  rateQ:'How was it?',rates:{easy:'Too easy',ok:'Just right',hard:'Too hard'},rated:{easy:'Your next workouts will be a little harder.',ok:'Your next workouts stay at this effort.',hard:'Your next workouts will be a little easier.'},top:'You have reached the top of this level. Try the next level in Filters.',floor:'This is already the gentlest version of this level. Try a lower level or fewer minutes in Filters.',
  swapOut:x=>`To fit your time, left out: ${x}.`,swapIn:x=>`There is now time for: ${x}.`,swapR:n=>`To fit your time, this workout is now ${n} rounds.`,
  bBad:'That does not look like a full backup. Copy the whole text and paste it again.',bDone:(a,b)=>`Restored ${a} ${a===1?'weight':'weights'} and ${b} ${b===1?'week':'weeks'} of ticks.`,
@@ -644,7 +646,7 @@ th:{sound:on=>on?'เสียง: เปิด':'เสียง: ปิด',d_
  toolHelp:'อุปกรณ์เหล่านี้คืออะไร',g_title:'คู่มืออุปกรณ์',g_intro:'ไม่จำเป็นต้องมีอุปกรณ์เหล่านี้ ถ้าอยากซื้อสักชิ้น ยางยืดหรือดัมเบลหนึ่งคู่จะเพิ่มท่าได้มากที่สุด',g_is:'คืออะไร',g_home:'ใช้ของในบ้านแทน',g_tip:'ควรรู้',g_have:'ฉันมีอันนี้',g_not:'เอาออกจากอุปกรณ์ของฉัน',g_pic:'ดูรูป',
  parts:{"legs": "ขา", "thighs": "ต้นขา", "neck": "คอ", "glutes": "ก้นและสะโพก", "chest": "หน้าอก", "shoulders": "ไหล่", "arms": "แขน", "back": "หลัง", "core": "หน้าท้องและลำตัว"},heart:'หัวใจและปอด',focusOn:x=>`เน้น: ${x}`,howTo:'วิธีทำ',copyName:'คัดลอกชื่อ',copyEn:'คัดลอกชื่อภาษาอังกฤษ',copiedN:n=>`คัดลอกแล้ว: ${n}`,backPlan:'กลับ',video:'ค้นหาวิดีโอในยูทูบ',x_what:'ท่านี้คืออะไร',x_how:'วิธีทำ',x_wrong:'ข้อผิดพลาดที่พบบ่อย',x_easy:'ทำให้ง่ายขึ้น',x_parts:'ส่วนที่ได้ฝึก',x_need:'อุปกรณ์',x_amount:'สำหรับระดับของคุณ',x_stop:'หยุดถ้าเจ็บแปลบ รู้สึกเมื่อยกล้ามเนื้อเล็กน้อยได้ แต่ไม่ควรเจ็บข้อต่อ',
  l_focus:'อยากเน้นส่วนไหน ถ้าอยากฝึกทั้งตัวให้เว้นว่างไว้',focusHint:'มีผลกับวันฝึกกล้ามเนื้อ ช่วยให้กล้ามเนื้อส่วนนั้นแข็งแรงขึ้น แต่ไขมันจะลดทั้งตัว ไม่ได้ลดเฉพาะจุด ส่วนคอจะมีท่าเบา ๆ ไม่เกินวันละสองท่า',
- start:'เริ่มออกกำลังกาย',resume:'ออกกำลังกายต่อ',stop:'หยุด',back:'ย้อนกลับ',skip:'ข้าม',pause:'พักจับเวลา',go:'ทำต่อ',done:'เสร็จแล้ว',finishB:'จบ',restN:'พัก',ready:'เตรียมตัว',swapSide:'สลับข้าง',nextUp:x=>`ต่อไป: ${x}`,round:(a,b)=>`รอบที่ ${a} จาก ${b}`,step:(a,b)=>`ขั้นที่ ${a} จาก ${b}`,sideN:n=>`ข้างที่ ${n}`,over:'ออกกำลังกายเสร็จแล้ว',overHow:'บันทึกทุกท่าที่ทำเสร็จแล้ว',overSkip:'บันทึกท่าที่ทำเสร็จแล้ว ส่วนท่าที่ข้ามไม่ได้บันทึก',hard:'หนัก',easyGo:'เบา',
+ start:'เริ่มออกกำลังกาย',resume:'ออกกำลังกายต่อ',stop:'หยุด',back:'ย้อนกลับ',skip:'ข้าม',pause:'พักจับเวลา',go:'ทำต่อ',done:'เสร็จแล้ว',finishB:'จบ',restN:'พัก',ready:'เตรียมตัว',swapSide:'สลับข้าง',nextUp:x=>`ต่อไป: ${x}`,round:(a,b)=>`รอบที่ ${a} จาก ${b}`,step:(a,b)=>`ขั้นที่ ${a} จาก ${b}`,sideN:n=>`ข้างที่ ${n}`,over:'ออกกำลังกายเสร็จแล้ว',yay:'เก่งมาก!',cheer:(a,b)=>a>=b?`สัปดาห์นี้คุณออกกำลังกายครบแล้ว ${a} จาก ${b} ครั้ง`:`สัปดาห์นี้ทำไปแล้ว ${a} จาก ${b} ครั้ง`,overHow:'บันทึกทุกท่าที่ทำเสร็จแล้ว',overSkip:'บันทึกท่าที่ทำเสร็จแล้ว ส่วนท่าที่ข้ามไม่ได้บันทึก',hard:'หนัก',easyGo:'เบา',
  rateQ:'วันนี้เป็นอย่างไรบ้าง',rates:{easy:'ง่ายไป',ok:'กำลังดี',hard:'หนักไป'},rated:{easy:'ครั้งต่อไปจะยากขึ้นเล็กน้อย',ok:'ครั้งต่อไปจะหนักเท่าเดิม',hard:'ครั้งต่อไปจะเบาลงเล็กน้อย'},top:'คุณมาถึงขั้นสูงสุดของระดับนี้แล้ว ลองเลื่อนระดับในตัวกรอง',floor:'นี่คือแบบที่เบาที่สุดของระดับนี้แล้ว ลองลดระดับหรือลดเวลาในตัวกรอง',
  swapOut:x=>`ตัดออกเพื่อให้พอดีเวลา: ${x}`,swapIn:x=>`มีเวลาเพิ่มสำหรับ: ${x}`,swapR:n=>`ปรับเป็น ${n} รอบเพื่อให้พอดีเวลา`,
  bBad:'ข้อความนี้ไม่ใช่ข้อมูลสำรองที่ครบถ้วน คัดลอกทั้งหมดแล้ววางอีกครั้ง',bDone:(a,b)=>`กู้คืนน้ำหนัก ${a} วัน และรายการที่ทำแล้ว ${b} สัปดาห์`,
@@ -1041,6 +1043,19 @@ function steps(){
   if(!got.includes('cool'))st.push({id:'cool',n:t.cool[0],h:t.cool[q],s:w.cool*60});
   return st});
 }
+// Confetti at the end of a workout. People who asked their device for less motion get only the words and the sound
+let partyOn=0;
+function stopParty(){cancelAnimationFrame(partyOn);$('party').hidden=true}
+function party(){stopParty();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const c=$('party'),x=c.getContext('2d'),k=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight,ink=getComputedStyle(document.documentElement).getPropertyValue('--ink');
+ c.hidden=false;c.width=w*k;c.height=h*k;x.scale(k,k);
+ const bits=Array.from({length:130},(_,i)=>{const side=i%2;return{x:side?w:0,y:h*.7,vx:(side?-1:1)*(.15+Math.random()*.85)*Math.max(w,420)*.95,vy:-(.6+Math.random()*.75)*h,r:Math.random()*6,s:5+Math.random()*7,c:['#f2b705','#e4572e','#2e9e6b','#3a7bd5',ink][i%5]}});
+ const from=performance.now(),LAST=3800;let was=from;
+ (function step(now){const dt=Math.min(.05,(now-was)/1000),age=now-from;was=now;if(age>LAST)return stopParty();
+  x.clearRect(0,0,w,h);x.globalAlpha=Math.min(1,(LAST-age)/800);
+  for(const b of bits){b.vy+=h*1.15*dt;b.vx*=1-1.1*dt;b.x+=b.vx*dt;b.y+=Math.min(b.vy,h*.4)*dt;b.r+=dt*5;x.save();x.translate(b.x,b.y);x.rotate(b.r);x.scale(1,Math.cos(b.r*1.7));x.fillStyle=b.c;x.fillRect(-b.s/2,-b.s/3,b.s,b.s*.66);x.restore()}
+  partyOn=requestAnimationFrame(step)})(from);
+}
 const clock=n=>n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):String(n);
 const leftNow=()=>run.end?Math.max(0,Math.ceil((run.end-Date.now())/1000)):run.left;
 async function wake(on){try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock)await lock.release()}catch{}}
@@ -1050,7 +1065,7 @@ function openRun(){
  wakeSound();ticked=0;$('player').showModal();if(run.st[run.i].s)run.end=Date.now()+run.left*1000;
  clearInterval(tick);tick=setInterval(beat,200);wake(true);runSave();drawRun();$('rmain').focus();
 }
-function closeRun(){clearInterval(tick);wake(false);if(run&&!run.over){run.left=leftNow();run.end=0;runSave()}run=null;$('rnext').textContent='';if($('player').open)$('player').close();draw();($('start')||document.querySelector('.rate button')||$('all'))?.focus()}
+function closeRun(){clearInterval(tick);stopParty();wake(false);if(run&&!run.over){run.left=leftNow();run.end=0;runSave()}run=null;$('rnext').textContent='';if($('player').open)$('player').close();draw();($('start')||document.querySelector('.rate button')||$('all'))?.focus()}
 // Sounds are made by the browser, no files: a tick for each of the last 3 seconds, rising notes to start, falling to rest, three to finish
 const SKEY='workout-picker-sound',SOUNDS={tick:[[660,0,.09]],go:[[784,0,.13],[1175,.14,.3]],rest:[[587,0,.13],[392,.14,.3]],end:[[784,0,.15],[988,.16,.15],[1319,.32,.45]]};
 let audio,sound=true,ticked=0;try{sound=localStorage.getItem(SKEY)!=='off'}catch{}
@@ -1070,7 +1085,7 @@ function move(by,skipped){
   const all=st.map((x,i)=>x.id===cur.id?i:-1).filter(i=>i>=0);
   if(run.i===all[all.length-1]&&!all.some(i=>run.skip.includes(i)))tickRun(cur.id)}
  const paused=cur.s&&!run.end;run.i+=by;
- if(run.i>=st.length){run.over=true;run.end=0;clearInterval(tick);wake(false);try{localStorage.removeItem(RKEY)}catch{}}
+ if(run.i>=st.length){run.over=true;run.end=0;clearInterval(tick);wake(false);try{localStorage.removeItem(RKEY)}catch{}if(view(run.wk,run.day).got.length)party()}
  else{const n=st[run.i];run.left=n.s||0;run.end=n.s&&!(paused&&by<0)?Date.now()+n.s*1000:0;runSave()}
  drawRun();
 }
@@ -1082,7 +1097,8 @@ function drawRun(){
  const vid=runVideo();$('rvid').hidden=!vid?.x;if(vid?.x){const own=vid===run.st[run.i];$('rvid').href=videos(vid.x);$('rvid').textContent=T().watch(run.end>0,own)}
  const t=T(),c=run.st[run.i];$('rstop').textContent=run.over?'':t.stop;$('rstop').hidden=run.over;$('rsound').hidden=run.over;$('rsound').textContent=t.sound(sound);$('ctl').hidden=false;
  $('rbar').style.width=Math.min(run.i,run.st.length)/run.st.length*100+'%';
- if(run.over){const rec=log[run.wk]?.d[run.day],v=view(run.wk,run.day);$('rpos').textContent='';$('rname').textContent=t.over;$('big').className='';$('big').textContent='✓';$('rhow').textContent=run.skip.length?t.overSkip:t.overHow;
+ if(run.over){const rec=log[run.wk]?.d[run.day],v=view(run.wk,run.day);$('rpos').textContent='';$('rname').textContent=t.over;const yay=v.got.length>0,[a,b]=tally(run.wk);$('big').className=yay?'reps yay':'';$('big').textContent=yay?t.yay:'✓';
+  $('rhow').textContent=(v.full&&v.type!=='R'?t.cheer(a,b)+' ':'')+(run.skip.length?t.overSkip:t.overHow);
   $('rnext').innerHTML='';if(v.full&&v.type!=='R')$('rnext').innerHTML=rateBox(rec);
   $('rback').hidden=$('rskip').hidden=true;$('rmain').textContent=t.finishB;$('rmain').style.gridColumn='1/-1';return}
  $('rback').hidden=$('rskip').hidden=false;$('rmain').style.gridColumn='';
@@ -1097,7 +1113,7 @@ const pauseRun=()=>{if(run&&!run.over&&run.end){run.left=leftNow();run.end=0;run
 $('rvid').addEventListener('click',pauseRun);$('rvid').addEventListener('auxclick',pauseRun);
 $('player').addEventListener('click',wakeSound,true);
 $('rsound').addEventListener('click',()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'on':'off')}catch{}wakeSound();if(sound)audio?.resume().then(()=>play('go')).catch(()=>{});$('rsound').textContent=T().sound(sound)});
-$('rskip').addEventListener('click',()=>move(1,true));$('rback').addEventListener('click',()=>move(-1,false));$('rstop').addEventListener('click',closeRun);
+$('rskip').addEventListener('click',()=>{move(1,true);if(run.over&&$('big').className)playStep()});$('rback').addEventListener('click',()=>move(-1,false));$('rstop').addEventListener('click',closeRun);
 $('rnext').addEventListener('click',e=>{const f=e.target.dataset.rate;if(f){rate(run.wk,run.day,f);drawRun();$('rnext').querySelector(`[data-rate=${f}]`).focus()}});
 $('player').addEventListener('cancel',e=>{e.preventDefault();closeRun()});
 addEventListener('pagehide',()=>{if(run&&!run.over){run.left=leftNow();runSave()}});
