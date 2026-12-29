@@ -79,8 +79,7 @@ import { computed } from "vue";
 import { useLocale } from "../composables/useLocale.js";
 import erpEn from "../assets/erp-dark-en.webp";
 import erpTh from "../assets/erp-dark-th.webp";
-import moveEn from "../assets/move-en.webp";
-import moveTh from "../assets/move-th.webp";
+import move from "../assets/move.webp";
 import kruaWaiEn from "../assets/kruawai-en.webp";
 import kruaWaiTh from "../assets/kruawai-th.webp";
 
@@ -117,7 +116,7 @@ const projects = [
   },
   {
     name: "Move",
-    picture: { en: moveEn, th: moveTh },
+    picture: { en: move, th: move },
     // One URL: the page switches between Thai and English itself.
     site: "https://wmanintu.github.io/portfolio/move/",
     source: "https://github.com/wmanintu/portfolio/tree/master/public/move",
@@ -347,6 +346,8 @@ const localized = computed(() =>
 
   /* Here it also runs off the right edge. */
   .wide .picture {
+    position: relative;
+    min-height: 24rem;
     grid-row: 1 / 3;
     grid-column: 2;
     margin-top: 0;
@@ -354,7 +355,10 @@ const localized = computed(() =>
     padding-top: 0;
   }
 
+  /* The text sets the height of the card, and the picture fills it. */
   .wide img {
+    position: absolute;
+    inset: 0;
     height: 100%;
     aspect-ratio: auto;
     border-radius: calc(var(--round) * 0.6) 0 0 0;
