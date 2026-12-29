@@ -3,7 +3,12 @@
     <h2 id="projects-title" class="title">{{ t.projects.title }}</h2>
 
     <ul class="project-list">
-      <li v-for="project in localized" :key="project.name" class="project">
+      <li
+        v-for="project in localized"
+        :key="project.name"
+        class="project"
+        :class="{ wide: project.picture }"
+      >
         <h3 class="title project-name">
           <a :href="project.site" target="_blank" rel="noopener">
             {{ project.name }}
@@ -72,13 +77,10 @@
 <script setup>
 import { computed } from "vue";
 import { useLocale } from "../composables/useLocale.js";
-import erpEn from "../assets/erp-overview-en.webp";
-import erpTh from "../assets/erp-overview-th.webp";
+import erpEn from "../assets/erp-dark-en.webp";
+import erpTh from "../assets/erp-dark-th.webp";
 import moveEn from "../assets/move-en.webp";
 import moveTh from "../assets/move-th.webp";
-import subEn from "../assets/sub-sandwich-en.webp";
-import subTh from "../assets/sub-sandwich-th.webp";
-import tv from "../assets/thai-tv.webp";
 import kruaWaiEn from "../assets/kruawai-en.webp";
 import kruaWaiTh from "../assets/kruawai-th.webp";
 
@@ -131,7 +133,6 @@ const projects = [
   },
   {
     name: "Inside a Sub",
-    picture: { en: subEn, th: subTh },
     // One URL: the page switches between Thai and English itself.
     site: "https://wmanintu.github.io/portfolio/sub-sandwich/",
     source:
@@ -148,7 +149,6 @@ const projects = [
   },
   {
     name: "Thai TV 90s–2000s",
-    picture: { en: tv, th: tv },
     // One URL: the site switches between Thai and English itself.
     site: "https://wmanintu.github.io/thai-tv/",
     source: "https://github.com/wmanintu/thai-tv",
@@ -280,7 +280,7 @@ const localized = computed(() =>
   text-align: center;
 }
 
-/* Cards. The first one is as wide as the page. */
+/* Cards. Those with a picture are as wide as the page. */
 .project-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -337,7 +337,7 @@ const localized = computed(() =>
 }
 
 @media (min-width: 901px) {
-  .project:first-child {
+  .wide {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -345,8 +345,8 @@ const localized = computed(() =>
     column-gap: clamp(2rem, 4vw, 4rem);
   }
 
-  /* This one also runs off the right edge. */
-  .project:first-child .picture {
+  /* Here it also runs off the right edge. */
+  .wide .picture {
     grid-row: 1 / 3;
     grid-column: 2;
     margin-top: 0;
@@ -354,7 +354,7 @@ const localized = computed(() =>
     padding-top: 0;
   }
 
-  .project:first-child img {
+  .wide img {
     height: 100%;
     aspect-ratio: auto;
     border-radius: calc(var(--round) * 0.6) 0 0 0;
