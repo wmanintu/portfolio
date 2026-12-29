@@ -1,10 +1,10 @@
 <template>
   <section id="projects" class="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="section-title">{{ t.projects.title }}</h2>
+    <h2 id="projects-title" class="title">{{ t.projects.title }}</h2>
 
     <ul class="project-list">
       <li v-for="project in localized" :key="project.name" class="project">
-        <h3 class="project-name">
+        <h3 class="title project-name">
           <a :href="project.site" target="_blank" rel="noopener">
             {{ project.name }}
           </a>
@@ -19,7 +19,7 @@
             {{ project.stack.join(", ") }}
           </p>
 
-          <p class="project-links">
+          <p class="pills">
             <a :href="project.site" target="_blank" rel="noopener">
               {{ t.projects.visit
               }}<span class="visually-hidden">: {{ project.name }}</span>
@@ -44,6 +44,26 @@
             </a>
           </p>
         </div>
+
+        <!-- The name and "Visit site" are links already, so the picture is
+             left out for the keyboard and for screen readers. -->
+        <a
+          v-if="project.picture"
+          class="picture"
+          :href="project.site"
+          target="_blank"
+          rel="noopener"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <img
+            :src="project.picture[locale]"
+            width="1100"
+            height="708"
+            alt=""
+            loading="lazy"
+          />
+        </a>
       </li>
     </ul>
   </section>
@@ -52,12 +72,22 @@
 <script setup>
 import { computed } from "vue";
 import { useLocale } from "../composables/useLocale.js";
+import erpEn from "../assets/erp-overview-en.webp";
+import erpTh from "../assets/erp-overview-th.webp";
+import moveEn from "../assets/move-en.webp";
+import moveTh from "../assets/move-th.webp";
+import subEn from "../assets/sub-sandwich-en.webp";
+import subTh from "../assets/sub-sandwich-th.webp";
+import tv from "../assets/thai-tv.webp";
+import kruaWaiEn from "../assets/kruawai-en.webp";
+import kruaWaiTh from "../assets/kruawai-th.webp";
 
 const { locale, t } = useLocale();
 
 const projects = [
   {
     name: "ERP",
+    picture: { en: erpEn, th: erpTh },
     // The demo sleeps when nobody visits, so the first
     // page can take up to a minute.
     site: "https://erp-demo-8xag.onrender.com/",
@@ -85,6 +115,7 @@ const projects = [
   },
   {
     name: "Move",
+    picture: { en: moveEn, th: moveTh },
     // One URL: the page switches between Thai and English itself.
     site: "https://wmanintu.github.io/portfolio/move/",
     source: "https://github.com/wmanintu/portfolio/tree/master/public/move",
@@ -100,6 +131,7 @@ const projects = [
   },
   {
     name: "Inside a Sub",
+    picture: { en: subEn, th: subTh },
     // One URL: the page switches between Thai and English itself.
     site: "https://wmanintu.github.io/portfolio/sub-sandwich/",
     source:
@@ -116,6 +148,7 @@ const projects = [
   },
   {
     name: "Thai TV 90s–2000s",
+    picture: { en: tv, th: tv },
     // One URL: the site switches between Thai and English itself.
     site: "https://wmanintu.github.io/thai-tv/",
     source: "https://github.com/wmanintu/thai-tv",
@@ -138,6 +171,7 @@ const projects = [
   },
   {
     name: "KruaWai",
+    picture: { en: kruaWaiEn, th: kruaWaiTh },
     // The demo opens in Thai unless the address asks for English.
     site: {
       en: "https://kruawai-demo.manintu-wut.workers.dev/?lang=en",
@@ -239,79 +273,98 @@ const localized = computed(() =>
 
 <style scoped>
 .projects {
-  padding: 0 var(--gutter) clamp(4rem, 9vw, 7rem);
+  padding-top: var(--space);
 }
 
+.projects > .title {
+  text-align: center;
+}
+
+/* Cards. The first one is as wide as the page. */
 .project-list {
-  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .project {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1rem clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
-  border-top: 1px solid var(--rule);
-}
-
-.project:last-child {
-  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--card);
 }
 
 .project-name {
-  font-family: var(--display);
-  font-size: var(--step-3);
-  font-weight: 700;
-  font-variation-settings: "wdth" 140;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.project-name a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.project-name a:hover {
-  color: var(--link);
-}
-
-.project-body {
-  max-width: var(--measure);
+  font-size: var(--step-2);
 }
 
 .summary {
-  font-size: var(--step-1);
-  line-height: 1.4;
+  margin-top: 0.75rem;
+  font-weight: 500;
 }
 
-.detail {
+.detail,
+.stack {
   margin-top: 0.75rem;
   color: var(--muted);
+  font-size: 0.94em;
 }
 
-.stack {
-  margin-top: 1rem;
-  color: var(--muted);
-  font-style: italic;
+.pills {
+  margin-top: 1.4rem;
 }
 
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 1.25rem;
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 500;
-  font-variation-settings: "wdth" 110;
+/* The picture stands on the bottom edge of its card. */
+.picture {
+  display: block;
+  margin-top: auto;
+  margin-bottom: calc(-1 * clamp(1.5rem, 3.2vw, 2.75rem));
+  padding-top: clamp(1.75rem, 3.2vw, 2.75rem);
 }
 
-@media (max-width: 800px) {
-  .project {
-    grid-template-columns: 1fr;
+.picture img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1100 / 708;
+  border-radius: calc(var(--round) * 0.6) calc(var(--round) * 0.6) 0 0;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+@media (min-width: 901px) {
+  .project:first-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  /* This one also runs off the right edge. */
+  .project:first-child .picture {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    margin-top: 0;
+    margin-right: calc(-1 * clamp(1.5rem, 3.2vw, 2.75rem));
+    padding-top: 0;
+  }
+
+  .project:first-child img {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: calc(var(--round) * 0.6) 0 0 0;
+    object-position: 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .project-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

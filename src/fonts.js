@@ -1,13 +1,7 @@
 // Text is shown once its fonts are here, so it does not change shape while
-// somebody reads. Every page needs the Latin fonts; Thai adds two more.
-const LATIN = [
-  ['800 1em "Anybody Variable"', "W"],
-  ['1em "Newsreader Variable"', "W"],
-];
-const THAI = [
-  ['700 1em "Anuphan Variable"', "ก"],
-  ['1em "Noto Serif Thai Variable"', "ก"],
-];
+// somebody reads. Every page needs the Latin letters; Thai adds its own.
+const LATIN = [['1em "Host Grotesk Variable"', "W"]];
+const THAI = [['1em "Anuphan Variable"', "ก"]];
 
 // On a slow connection, words in another font are better than no words.
 const LONGEST_WAIT = 1500;

@@ -57,49 +57,52 @@ const { locale, t, setLocale } = useLocale();
 
 <style scoped>
 .site-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem var(--gutter);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 nav {
   display: flex;
-  gap: 1.75rem;
+  gap: 0.25rem;
+  margin-left: -0.9rem;
 }
 
 nav a {
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 500;
-  font-variation-settings: "wdth" 110;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 
-nav a:hover {
-  text-decoration: underline;
+nav a:hover,
+nav a.router-link-active {
+  background: var(--soft);
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.4rem;
 }
 
 .language {
   display: flex;
   height: 2.75rem;
-  padding: 3px;
-  border: 1px solid var(--rule);
+  padding: 4px;
   border-radius: 999px;
+  background: var(--soft);
 }
 
 .language button {
@@ -109,10 +112,7 @@ nav a:hover {
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font-family: var(--display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  font-variation-settings: "wdth" 110;
+  font: 600 0.9rem var(--font);
   cursor: pointer;
 }
 
@@ -132,69 +132,72 @@ nav a:hover {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--rule);
+  border: 0;
   border-radius: 50%;
-  background: transparent;
+  background: var(--soft);
   color: var(--ink);
   cursor: pointer;
 }
 
 .theme-toggle:hover {
-  border-color: var(--ink);
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 
 .theme-toggle svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.2rem;
+  height: 1.2rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .site-header {
-    gap: 0.5rem;
+    gap: 0.3rem;
+    padding-inline: 1rem 0.9rem;
   }
 
   nav {
-    gap: 0.85rem;
+    gap: 0;
+    margin-left: -0.45rem;
   }
 
   nav a {
-    font-size: 0.9rem;
-    font-variation-settings: "wdth" 88;
+    padding: 0 0.45rem;
+    font-size: 0.82rem;
+    letter-spacing: -0.01em;
   }
 
   .controls {
-    gap: 0.4rem;
+    gap: 0.25rem;
+  }
+
+  .language,
+  .theme-toggle {
+    height: 2.4rem;
+  }
+
+  .theme-toggle {
+    width: 2.4rem;
   }
 
   .language button {
-    min-width: 2.2rem;
-    padding: 0 0.4rem;
+    min-width: 1.85rem;
+    padding: 0 0.25rem;
+    font-size: 0.78rem;
   }
 }
 
-@media (max-width: 400px) {
-  nav {
-    gap: 0.7rem;
-  }
-
+@media (max-width: 350px) {
   nav a {
-    font-size: 0.85rem;
-    font-variation-settings: "wdth" 75;
-  }
-}
-
-@media (max-width: 340px) {
-  nav {
-    gap: 0.5rem;
+    padding: 0 0.3rem;
+    font-size: 0.75rem;
   }
 
-  nav a {
-    font-size: 0.8rem;
+  .language button {
+    min-width: 1.6rem;
   }
 }
 </style>

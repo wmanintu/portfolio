@@ -40,14 +40,10 @@ const blogPages = () => ({
 
 // Tells index.html where the fonts are, so the browser fetches them at once
 // and not only after it has read the styles and the code.
-const LATIN = ["anybody-latin-wdth-normal", "newsreader-latin-opsz-normal"];
+const LATIN = ["host-grotesk-latin-wght-normal"];
 const FONTS = {
   en: LATIN,
-  th: [
-    ...LATIN,
-    "anuphan-thai-wght-normal",
-    "noto-serif-thai-thai-wght-normal",
-  ],
+  th: [...LATIN, "anuphan-thai-wght-normal"],
 };
 const earlyFonts = () => {
   let base;

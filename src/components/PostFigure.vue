@@ -20,16 +20,18 @@ figure {
   margin: 1.75rem 0;
 }
 
+/* A picture stands on the bottom edge of a soft card. */
 img {
   width: 100%;
   height: auto;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
+  padding: clamp(1rem, 4.5%, 3rem) clamp(1rem, 4.5%, 3rem) 0;
+  border-radius: var(--round);
+  background: var(--card);
 }
 
 figcaption {
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.94em;
 }
 </style>

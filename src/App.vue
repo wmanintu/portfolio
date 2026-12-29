@@ -27,17 +27,22 @@ const year = new Date().getFullYear();
   top: -3rem;
   z-index: 20;
   padding: 0.5rem 0.75rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .skip-link:focus {
   top: 0.5rem;
 }
 
+/* Reaches under the round corners of the page above. */
 .site-footer {
-  padding: 2rem var(--gutter) 2.5rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  margin-top: calc(-1 * var(--round));
+  padding: calc(var(--round) + clamp(2rem, 4vw, 3.5rem)) var(--gutter)
+    clamp(2rem, 4vw, 3.5rem);
+  background: var(--footer);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
 }
 </style>
