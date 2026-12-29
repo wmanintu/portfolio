@@ -61,7 +61,11 @@
           tabindex="-1"
           aria-hidden="true"
         >
-          <span class="frame" :style="zoomStyle(project.zoom)">
+          <span
+            class="frame"
+            :class="{ centered: project.centered }"
+            :style="zoomStyle(project.zoom)"
+          >
             <img
               :src="project.picture[locale]"
               width="1100"
@@ -146,7 +150,8 @@ const projects = [
   {
     name: "Inside a Sub",
     picture: { en: subSandwich, th: subSandwich },
-    zoom: { left: 0.1, top: 0.31, width: 0.5 },
+    zoom: { left: 0.169, top: 0, width: 0.661 },
+    centered: true,
     // One URL: the page switches between Thai and English itself.
     site: "https://wmanintu.github.io/portfolio/sub-sandwich/",
     source:
@@ -402,6 +407,11 @@ const localized = computed(() =>
     height: 100%;
     object-fit: cover;
     object-position: 0 0;
+  }
+
+  /* For a picture of one thing rather than of a page. */
+  .centered img {
+    object-position: 50% 0;
   }
 }
 
