@@ -77,8 +77,7 @@
 <script setup>
 import { computed } from "vue";
 import { useLocale } from "../composables/useLocale.js";
-import erpEn from "../assets/erp-dark-en.webp";
-import erpTh from "../assets/erp-dark-th.webp";
+import erp from "../assets/erp-reports.webp";
 import move from "../assets/move.webp";
 import kruaWaiEn from "../assets/kruawai-en.webp";
 import kruaWaiTh from "../assets/kruawai-th.webp";
@@ -88,7 +87,7 @@ const { locale, t } = useLocale();
 const projects = [
   {
     name: "ERP",
-    picture: { en: erpEn, th: erpTh },
+    picture: { en: erp, th: erp },
     // The demo sleeps when nobody visits, so the first
     // page can take up to a minute.
     site: "https://erp-demo-8xag.onrender.com/",
