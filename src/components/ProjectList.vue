@@ -7,7 +7,7 @@
         v-for="project in localized"
         :key="project.name"
         class="project"
-        :class="{ wide: project.picture }"
+        :class="{ wide: project.picture, alone: project.alone }"
       >
         <h3 class="title project-name">
           <a :href="project.site" target="_blank" rel="noopener">
@@ -81,6 +81,7 @@ import { computed } from "vue";
 import { useLocale } from "../composables/useLocale.js";
 import erp from "../assets/erp-reports.webp";
 import move from "../assets/move.webp";
+import preOrder from "../assets/preorder.webp";
 import kruaWaiEn from "../assets/kruawai-en.webp";
 import kruaWaiTh from "../assets/kruawai-th.webp";
 
@@ -229,6 +230,8 @@ const projects = [
   },
   {
     name: "PreOrder",
+    picture: { en: preOrder, th: preOrder },
+    zoom: { left: 0.02, top: 0, width: 0.96 },
     site: "https://preorder-8a6e9.web.app",
     // No public repository, so no "Source code" link.
     summary: {
@@ -271,9 +274,20 @@ const projects = [
   },
 ];
 
+// Projects without a picture stand in pairs. One that is left without a
+// neighbor, before a wide card or at the end, fills its row.
+let inRow = 0;
+const alone = new Set();
+projects.forEach((project, index) => {
+  inRow = project.picture ? 0 : inRow + 1;
+  const next = projects[index + 1];
+  if (inRow % 2 === 1 && (!next || next.picture)) alone.add(project.name);
+});
+
 const localized = computed(() =>
   projects.map((p) => ({
     ...p,
+    alone: alone.has(p.name),
     // A site is one address, or one per language.
     site: typeof p.site === "string" ? p.site : p.site[locale.value],
     summary: p.summary[locale.value],
@@ -304,6 +318,14 @@ const localized = computed(() =>
   overflow: hidden;
   border-radius: var(--round);
   background: var(--card);
+}
+
+.alone {
+  grid-column: 1 / -1;
+}
+
+.alone .project-body {
+  max-width: 44rem;
 }
 
 .project-name {
