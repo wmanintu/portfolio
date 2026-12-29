@@ -84,6 +84,7 @@ import move from "../assets/move.webp";
 import preOrder from "../assets/preorder.webp";
 import kruaWaiEn from "../assets/kruawai-en.webp";
 import kruaWaiTh from "../assets/kruawai-th.webp";
+import subSandwich from "../assets/sub-sandwich.webp";
 
 const { locale, t } = useLocale();
 
@@ -144,6 +145,8 @@ const projects = [
   },
   {
     name: "Inside a Sub",
+    picture: { en: subSandwich, th: subSandwich },
+    zoom: { left: 0.1, top: 0.31, width: 0.5 },
     // One URL: the page switches between Thai and English itself.
     site: "https://wmanintu.github.io/portfolio/sub-sandwich/",
     source:
