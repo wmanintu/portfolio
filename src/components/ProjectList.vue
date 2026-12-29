@@ -242,7 +242,7 @@ const projects = [
       en: "Someone sets up a menu and shares a private invite link. Friends sign in, place their order and watch the list update live. Useful for lunch runs and any group food order.",
       th: "สร้างเมนูแล้วแชร์ลิงก์เชิญแบบส่วนตัว เพื่อน ๆ เข้าสู่ระบบ สั่งอาหาร แล้วดูรายการอัปเดตสด ๆ เหมาะกับการสั่งข้าวเที่ยงและการสั่งอาหารรวมทุกแบบ",
     },
-    stack: ["Vue", "Pinia", "Firebase Auth", "Cloud Firestore", "Bootstrap"],
+    stack: ["Vue", "Pinia", "Firebase Auth", "Cloud Firestore", "Tailwind CSS"],
   },
   {
     name: "Photo Gallery",
