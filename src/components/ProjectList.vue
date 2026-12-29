@@ -275,7 +275,6 @@ const localized = computed(() =>
 }
 
 .projects > .title {
-  text-align: center;
 }
 
 /* Cards. Those with a picture are as wide as the page. */

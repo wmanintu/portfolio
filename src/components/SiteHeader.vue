@@ -1,5 +1,10 @@
 <template>
   <header class="site-header">
+    <RouterLink class="name" :to="{ name: 'home' }">
+      {{ t.name.first }}
+      <span class="nickname">({{ t.name.nickname }})</span>
+      {{ t.name.last }}
+    </RouterLink>
     <nav :aria-label="t.nav.label">
       <a :href="`${home}#projects`">{{ t.nav.projects }}</a>
       <RouterLink :to="{ name: 'blog' }">{{ t.nav.blog }}</RouterLink>
@@ -62,17 +67,33 @@ const { locale, t, setLocale } = useLocale();
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1.25rem;
   padding: 0.75rem var(--gutter);
   background: var(--paper);
   color: var(--ink);
 }
 
+/* The name stands in the left corner, everything else on the right. */
+.name {
+  margin-right: auto;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.name:hover {
+  text-decoration: underline;
+}
+
+.nickname {
+  color: var(--muted);
+}
+
 nav {
   display: flex;
   gap: 0.25rem;
-  margin-left: -0.9rem;
 }
 
 nav a {
@@ -153,51 +174,30 @@ nav a.router-link-active {
   stroke-linejoin: round;
 }
 
-@media (max-width: 560px) {
+/* Not enough room for one line: the menu gets a line of its own. */
+@media (max-width: 760px) {
   .site-header {
-    gap: 0.3rem;
-    padding-inline: 1rem 0.9rem;
+    flex-wrap: wrap;
+    padding-block: 0.6rem 0.4rem;
+  }
+
+  .name {
+    font-size: 1.2rem;
   }
 
   nav {
-    gap: 0;
-    margin-left: -0.45rem;
+    order: 1;
+    width: 100%;
+    margin-left: -0.8rem;
   }
 
   nav a {
-    padding: 0 0.45rem;
-    font-size: 0.82rem;
-    letter-spacing: -0.01em;
-  }
-
-  .controls {
-    gap: 0.25rem;
-  }
-
-  .language,
-  .theme-toggle {
-    height: 2.4rem;
-  }
-
-  .theme-toggle {
-    width: 2.4rem;
+    padding: 0 0.8rem;
   }
 
   .language button {
-    min-width: 1.85rem;
-    padding: 0 0.25rem;
-    font-size: 0.78rem;
-  }
-}
-
-@media (max-width: 350px) {
-  nav a {
-    padding: 0 0.3rem;
-    font-size: 0.75rem;
-  }
-
-  .language button {
-    min-width: 1.6rem;
+    min-width: 2.1rem;
+    padding: 0 0.4rem;
   }
 }
 </style>

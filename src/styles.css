@@ -50,7 +50,7 @@
 }
 
 html {
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 8rem;
 }
 
 body {
@@ -73,7 +73,7 @@ body {
 main {
   position: relative;
   z-index: 1;
-  padding: clamp(6.5rem, 13vw, 10.5rem) var(--gutter) var(--space);
+  padding: clamp(8.75rem, 13vw, 10.5rem) var(--gutter) var(--space);
   border-radius: 0 0 var(--round) var(--round);
   background: var(--paper);
 }
