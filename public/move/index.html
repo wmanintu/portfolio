@@ -89,8 +89,8 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 #party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){#big.yay{animation:yay .7s cubic-bezier(.2,1.6,.4,1) both}}@keyframes yay{from{transform:scale(.4);opacity:0}}
 .sw{display:inline-flex;align-items:center;gap:10px;border-color:transparent}.sw::after{content:"";width:44px;height:24px;flex:none;border:1px solid currentColor;background:linear-gradient(currentColor,currentColor) 3px 50%/16px 16px no-repeat}
-.sw[aria-checked=true]::after{background:linear-gradient(var(--bg),var(--bg)) calc(100% - 3px) 50%/16px 16px no-repeat,currentColor}dialog.flash .sw[aria-checked=true]::after{background:linear-gradient(var(--ink),var(--ink)) calc(100% - 3px) 50%/16px 16px no-repeat,currentColor}#psound{width:100%;justify-content:space-between;padding-inline:0;margin-top:6px}
-#rtop{display:flex;gap:8px;flex:none}
+.sw[aria-checked=true]::after{background:linear-gradient(var(--bg),var(--bg)) calc(100% - 3px) 50%/16px 16px no-repeat,currentColor}dialog.flash .sw[aria-checked=true]::after{background:linear-gradient(var(--ink),var(--ink)) calc(100% - 3px) 50%/16px 16px no-repeat,currentColor}#psound,#pflash{width:100%;justify-content:space-between;padding-inline:0}#psound{margin-top:6px}
+#rset{display:flex;justify-content:space-between;gap:8px;margin-top:8px}#rset .sw{padding-inline:0}
 dialog.flash{background:var(--ink);color:var(--bg)}dialog.flash button,dialog.flash a.btn,dialog.flash #mid p{color:var(--bg)}dialog.flash #rmain,dialog.flash button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}dialog.flash #run i{background:var(--soft)}dialog.flash #run u{background:var(--bg)}
 #bval{width:100%;min-height:96px;font:16px/1.5 "Inter Tight","IBM Plex Sans Thai",Arial,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:0;padding:12px}
 h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.links{display:flex;flex-wrap:wrap;gap:0 20px}.links a,.links button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;color:var(--ink);font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
@@ -193,8 +193,8 @@ li h3 label{cursor:pointer;display:inline}.done h3{text-decoration:line-through}
 <footer><div class="foot"><nav class="links" aria-label="Move"><a href="#mission" data-t="f_mission">Mission</a><a href="#privacy" data-t="f_privacy">Privacy</a><a href="#terms" data-t="f_terms">Terms</a><a href="#credits" data-t="f_credits">Credits</a></nav>
 <p data-t="f_by">Made by Wut Manintu. General fitness guidance, not medical advice.</p></div></footer>
 <dialog id="player" aria-labelledby="rname"><div id="run">
-<div class="top"><span id="rpos"></span><span id="rtop"><button type="button" id="rsound" class="sw" role="switch" data-sound></button><button type="button" id="rstop"></button></span></div>
-<i><u id="rbar"></u></i>
+<div class="top"><span id="rpos"></span><button type="button" id="rstop"></button></div>
+<div><i><u id="rbar"></u></i><div id="rset"><button type="button" id="rsound" class="sw" role="switch" data-set="sound"></button><button type="button" id="rflash" class="sw" role="switch" data-set="flash"></button></div></div>
 <div id="mid"><h2 id="rname" role="status"></h2><div id="big"></div><p id="rhow"></p><a class="btn" id="rvid" target="_blank" rel="noopener" hidden></a><p id="rnext"></p></div>
 <div id="ctl"><button type="button" id="rback"></button><button type="button" id="rmain" class="go"></button><button type="button" id="rskip"></button></div>
 </div><canvas id="party" aria-hidden="true" hidden></canvas></dialog>
@@ -495,7 +495,9 @@ const WALK={n:'Brisk walk',t:''},INDOOR=[{n:'Walk on the spot',t:''},{n:'Side st
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-'),ALL={};[...EX,...CA,WALK,...INDOOR].forEach(x=>ALL[slug(x.n)]=x);
 const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const WEEK={2:{0:'S',3:'S'},3:{0:'S',2:'C',4:'S'},4:{0:'S',1:'C',3:'S',4:'C'},5:{0:'S',1:'C',2:'S',4:'C',5:'S'},6:{0:'S',1:'C',2:'S',3:'C',4:'S',5:'C'}};
-const SKEY='workout-picker-sound';let sound=true;try{sound=localStorage.getItem(SKEY)!=='off'}catch{}
+// Sound and screen flashes in a workout, chosen per device. Flashes start off for people who asked their device for less motion
+const CKEY=k=>'workout-picker-'+k,cues={sound:true,flash:!matchMedia('(prefers-reduced-motion:reduce)').matches};
+for(const k in cues)try{const v=localStorage.getItem(CKEY(k));if(v)cues[k]=v==='on'}catch{}
 let changed=()=>{}; // set by the Google Drive sync below, called after every save
 let S={tools:[],focus:[],level:1,mins:30,freq:3,easy:0,quiet:1,adj:0,swap:{},look:0,open:1,lang:(navigator.language||'').startsWith('th')?'th':'en'},day=(new Date().getDay()+6)%7;
 const FRESH=JSON.parse(JSON.stringify(S)); // the untouched choices, before anything saved is read
@@ -611,7 +613,7 @@ en:{...EN,watch:(p,own)=>(p?'Pause and watch ':'Watch ')+(own?'a video':'the nex
  a_use:w=>`Use ${w} as my goal`,g_low:(a,b)=>`This goal is below the healthy range for your height (${a} to ${b}). Please choose a higher one or talk to a doctor.`,
  g_title:'Tool guide',g_intro:'You do not need any of these. If you want to buy one thing, a resistance band or a pair of dumbbells adds the most exercises.',g_is:'What it is',g_home:'At home instead',g_tip:'Good to know',g_have:'I have this',g_not:'Remove from my tools',g_pic:'See pictures',
  parts:{"legs": "Legs", "thighs": "Thighs", "neck": "Neck", "glutes": "Glutes and hips", "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "back": "Back", "core": "Belly and core"},heart:'Heart and lungs',focusOn:x=>`Focus: ${x}`,howTo:'How to do it',copyName:'Copy name',copyEn:'Copy English name',copiedN:n=>`Copied: ${n}`,backPlan:'Back',video:'Find videos on YouTube',x_what:'What it is',x_how:'How to do it',x_wrong:'Common mistake',x_easy:'Make it easier',x_parts:'Works',x_need:'You need',x_amount:'At your level',x_stop:'Stop if you feel sharp pain. A little muscle effort is fine, joint pain is not.',
- sound:'Sound',sounds:'Workout sounds',start:'Start workout',resume:'Resume workout',stop:'Stop',back:'Back',skip:'Skip',pause:'Pause',go:'Continue',done:'Done',finishB:'Finish',restN:'Rest',ready:'Get ready',swapSide:'Switch sides',nextUp:x=>`Next: ${x}`,round:(a,b)=>`Round ${a} of ${b}`,step:(a,b)=>`Step ${a} of ${b}`,sideN:n=>`side ${n}`,over:'Workout finished',yay:'Well done!',cheer:(a,b)=>a>=b?`You finished every workout this week, ${a} of ${b}.`:`That is workout ${a} of ${b} this week.`,overHow:'Everything you completed is ticked off.',overSkip:'What you completed is ticked off. Skipped exercises are not.',hard:'Hard',easyGo:'Easy',
+ flash:'Flash',flashes:'Screen flashes',sound:'Sound',sounds:'Workout sounds',start:'Start workout',resume:'Resume workout',stop:'Stop',back:'Back',skip:'Skip',pause:'Pause',go:'Continue',done:'Done',finishB:'Finish',restN:'Rest',ready:'Get ready',swapSide:'Switch sides',nextUp:x=>`Next: ${x}`,round:(a,b)=>`Round ${a} of ${b}`,step:(a,b)=>`Step ${a} of ${b}`,sideN:n=>`side ${n}`,over:'Workout finished',yay:'Well done!',cheer:(a,b)=>a>=b?`You finished every workout this week, ${a} of ${b}.`:`That is workout ${a} of ${b} this week.`,overHow:'Everything you completed is ticked off.',overSkip:'What you completed is ticked off. Skipped exercises are not.',hard:'Hard',easyGo:'Easy',
  rateQ:'How was it?',rates:{easy:'Too easy',ok:'Just right',hard:'Too hard'},rated:{easy:'Your next workouts will be a little harder.',ok:'Your next workouts stay at this effort.',hard:'Your next workouts will be a little easier.'},top:'You have reached the top of this level. Try the next level in Filters.',floor:'This is already the gentlest version of this level. Try a lower level or fewer minutes in Filters.',
  swapOut:x=>`To fit your time, left out: ${x}.`,swapIn:x=>`There is now time for: ${x}.`,swapR:n=>`To fit your time, this workout is now ${n} rounds.`,
  bBad:'That does not look like a full backup. Copy the whole text and paste it again.',bDone:(a,b)=>`Restored ${a} ${a===1?'weight':'weights'} and ${b} ${b===1?'week':'weeks'} of ticks.`,
@@ -633,7 +635,7 @@ en:{...EN,watch:(p,own)=>(p?'Pause and watch ':'Watch ')+(own?'a video':'the nex
  restWalk:(m,q)=>q?`Rest from training, and do ${m} minutes of brisk walking, outside or softly on the spot indoors. Split it up if that is easier.`:`Rest from training, and take a brisk ${m}-minute walk. Split it into shorter walks if that is easier.`,restFree:'Rest from training. An easy walk is fine if you feel like it.',
  total:(f,m,v)=>`<b>Your week:</b> ${f} workouts make ${m} minutes. `+(v?`Health guidelines suggest at least 150 minutes of activity a week, so walk ${v} minutes on each rest day to get there.`:'That meets the 150 minutes of activity a week that health guidelines suggest.'),
  noisy:x=>`Too noisy, so left out while quiet is on: ${x.toLowerCase()}.`,plan:'Weekly workout plan',copied:'Copied.',manual:'Select the text below and copy it.'},
-th:{sound:'เสียง',sounds:'เสียงระหว่างออกกำลังกาย',d_synced:'ซิงค์แล้ว',d_more:'ซิงค์ มีข้อมูลที่ยังไม่ได้ซิงค์',d_pend:'มีข้อมูลที่ยังไม่ได้ซิงค์',d_how:'การซิงค์จะดึงข้อมูลจากอุปกรณ์อื่นมารวมกับเครื่องนี้ แล้วบันทึกผลลัพธ์ ไม่ได้เขียนทับทั้งหมด',watch:(p,own)=>(p?'พักแล้วดูวิดีโอ':'ดูวิดีโอ')+(own?'ท่านี้':'ท่าถัดไป'),d_sync:'ซิงค์',d_title:'บันทึกและซิงค์กับ Google Drive',d_intro:'เก็บข้อมูลเป็นไฟล์ใน Google Drive ของคุณเองและใช้ได้หลายอุปกรณ์ ฟรี และจะใช้หรือไม่ก็ได้',d_once:'Google ต้องให้ตั้งค่าครั้งแรก ใช้เวลาประมาณ 10 นาที ทำบนคอมพิวเตอร์จะง่ายที่สุด ทำเพียงครั้งเดียว ส่วนอุปกรณ์อื่นให้วาง Client ID เดียวกัน',d_id:'<b>Client ID ของคุณ</b>',d_go:'เชื่อมต่อ Google Drive',d_now:'ซิงค์ตอนนี้',d_copy:'คัดลอก Client ID',d_off:'ยกเลิกการเชื่อมต่อ',d_tap:'ขณะเปิดแอปอยู่ ข้อมูลที่เปลี่ยนจะบันทึกลง Drive เองประมาณหนึ่งชั่วโมง หลังจากนั้น หรือเมื่อเปิดแอปใหม่ ให้แตะซิงค์ที่ด้านบน',
+th:{flash:'กะพริบ',flashes:'หน้าจอกะพริบ',sound:'เสียง',sounds:'เสียงระหว่างออกกำลังกาย',d_synced:'ซิงค์แล้ว',d_more:'ซิงค์ มีข้อมูลที่ยังไม่ได้ซิงค์',d_pend:'มีข้อมูลที่ยังไม่ได้ซิงค์',d_how:'การซิงค์จะดึงข้อมูลจากอุปกรณ์อื่นมารวมกับเครื่องนี้ แล้วบันทึกผลลัพธ์ ไม่ได้เขียนทับทั้งหมด',watch:(p,own)=>(p?'พักแล้วดูวิดีโอ':'ดูวิดีโอ')+(own?'ท่านี้':'ท่าถัดไป'),d_sync:'ซิงค์',d_title:'บันทึกและซิงค์กับ Google Drive',d_intro:'เก็บข้อมูลเป็นไฟล์ใน Google Drive ของคุณเองและใช้ได้หลายอุปกรณ์ ฟรี และจะใช้หรือไม่ก็ได้',d_once:'Google ต้องให้ตั้งค่าครั้งแรก ใช้เวลาประมาณ 10 นาที ทำบนคอมพิวเตอร์จะง่ายที่สุด ทำเพียงครั้งเดียว ส่วนอุปกรณ์อื่นให้วาง Client ID เดียวกัน',d_id:'<b>Client ID ของคุณ</b>',d_go:'เชื่อมต่อ Google Drive',d_now:'ซิงค์ตอนนี้',d_copy:'คัดลอก Client ID',d_off:'ยกเลิกการเชื่อมต่อ',d_tap:'ขณะเปิดแอปอยู่ ข้อมูลที่เปลี่ยนจะบันทึกลง Drive เองประมาณหนึ่งชั่วโมง หลังจากนั้น หรือเมื่อเปิดแอปใหม่ ให้แตะซิงค์ที่ด้านบน',
  d_steps:o=>[`เปิด ${ext('https://console.cloud.google.com/projectcreate','Google Cloud')} ลงชื่อเข้าใช้แล้วสร้างโปรเจกต์ ตั้งชื่ออะไรก็ได้ เช่น Move`,`เปิดหน้า ${ext('https://console.cloud.google.com/apis/library/drive.googleapis.com','Google Drive API')} ดูว่าเลือกโปรเจกต์ของคุณไว้ด้านบน แล้วกด <b>Enable</b> (เปิดใช้)`,`เปิด ${ext('https://console.cloud.google.com/auth/overview','Google Auth platform')} แล้วกด <b>Get started</b> (เริ่มต้น) ใส่ชื่อแอปและอีเมลของคุณ และเลือกผู้ใช้แบบ <b>External</b> (ภายนอก)`,`เปิด <b>Audience</b> แล้วกด <b>Publish app</b> (เผยแพร่แอป) เพื่อให้การลงชื่อเข้าใช้ทำงานต่อเนื่อง ไม่ได้เป็นการแชร์ข้อมูลของคุณ`,`เปิด <b>Clients</b> กด <b>Create client</b> แล้วเลือก <b>Web application</b> ในช่อง <b>Authorized JavaScript origins</b> ให้เพิ่มที่อยู่นี้<br><b>${o}</b><br><button type="button" id="dorg">คัดลอกที่อยู่</button>`,`กด <b>Create</b> คัดลอก <b>Client ID</b> มาวางด้านล่าง ไม่ต้องใช้ Client secret จึงไม่ควรนำมาวางที่นี่`],
  d_bad:'ไม่ใช่ Client ID ที่ถูกต้อง ต้องลงท้ายด้วย .apps.googleusercontent.com',d_load:'ติดต่อ Google ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',d_block:'เบราว์เซอร์บล็อกหน้าต่างของ Google อนุญาตป๊อปอัปสำหรับหน้านี้แล้วลองอีกครั้ง',d_closed:'หน้าต่างของ Google ปิดก่อนเสร็จ ถ้ามีข้อผิดพลาดแสดงอยู่ ให้ตรวจสอบ Client ID และที่อยู่ในข้อ 5 ว่าตรงกันทุกตัวอักษร การตั้งค่าใหม่อาจใช้เวลาสองสามนาที',d_perm:'แอปไม่ได้รับสิทธิ์บันทึกไฟล์ ลองอีกครั้งและอนุญาตการเข้าถึง Google Drive',d_api:'โปรเจกต์ของคุณยังไม่ได้เปิดใช้ Google Drive API ทำข้อ 2 รอสองสามนาทีแล้วลองอีกครั้ง',d_file:'อ่านไฟล์ของแอปใน Drive ไม่ได้ จึงไม่ได้เปลี่ยนแปลงอะไร เปลี่ยนชื่อไฟล์หรือย้ายไปถังขยะใน Drive แล้วซิงค์อีกครั้งเพื่อสร้างไฟล์ใหม่',d_new:'ไฟล์ใน Drive บันทึกจากแอปเวอร์ชันใหม่กว่า รีเฟรชหน้านี้แล้วซิงค์อีกครั้ง',d_fail:'Google Drive ตอบกลับไม่ถูกต้อง ข้อมูลยังอยู่ในเบราว์เซอร์นี้ ลองใหม่ภายหลัง',d_store:'เบราว์เซอร์นี้ไม่ให้หน้านี้บันทึกข้อมูล จึงซิงค์ไม่ได้',
  d_closed1:'หน้าต่างของ Google ปิดก่อนเสร็จ ลองอีกครั้ง แล้วกดอนุญาตหรือดำเนินการต่อเมื่อ Google ถาม',d_busy:'กำลังซิงค์…',d_ok:x=>`ซิงค์แล้วเมื่อ ${x} ไฟล์ชื่อ Move data.json อยู่ใน Google Drive ของคุณ`,d_wait:x=>x?`ซิงค์ล่าสุดเมื่อ ${x} แตะซิงค์ตอนนี้เพื่อซิงค์อีกครั้ง`:'ยังไม่ได้ซิงค์ แตะซิงค์ตอนนี้',d_done:'ซิงค์กับ Google Drive แล้ว',d_bye:'ยกเลิกการเชื่อมต่อแล้ว ข้อมูลยังอยู่ในเบราว์เซอร์นี้ และไฟล์ยังอยู่ใน Drive ของคุณ',
@@ -802,7 +804,7 @@ function draw(){
  const can=shown===cur&&v.rs.length&&!v.full;
  $('plan').innerHTML=`<div class="top"><h2>${t.days[day]}${day===now?` (${t.today})`:''}: ${v.head}</h2>${v.rs.length>1?`<button type="button" id="all">${v.full?t.none_:t.all}</button>`:''}</div>${v.full?`<p class="lead"><b>${t.doneDay}</b></p>`:v.lead?`<p class="lead">${v.lead}</p>`:''}`
  +(rec&&shown===cur&&!same(rec.c,S)?`<div class="row"><p>${t.frozen}</p><button type="button" id="redo">${t.redo}</button></div>`:'')
- +(can?`<button type="button" id="start" class="go">${savedRun()?t.resume:t.start}</button><button type="button" id="psound" class="sw" role="switch" data-sound aria-checked="${sound}">${t.sounds}</button>`:'')
+ +(can?`<button type="button" id="start" class="go">${savedRun()?t.resume:t.start}</button><button type="button" id="psound" class="sw" role="switch" data-set="sound" aria-checked="${cues.sound}">${t.sounds}</button><button type="button" id="pflash" class="sw" role="switch" data-set="flash" aria-checked="${cues.flash}">${t.flashes}</button>`:'')
  +(v.full&&v.type!=='R'&&shown===cur?rateBox(rec):'')
  +`<ol>${v.rs.map(r=>{const on=v.got.includes(r.id);return`<li${on?' class="done"':''}><input type="checkbox" class="ck" id="ck-${r.id}" data-id="${r.id}" aria-label="${r.n}"${on?' checked':''}><div class="n">${r.a}${r.b?` <small>${r.b}</small>`:''}</div><div class="t"><h3>${r.x?`<a href="#ex-${r.x}">${r.n}</a>`:r.n}</h3><p>${r.h}${r.u?` <b>${r.u}${dot}</b>`:''}</p>${r.x?`<div class="links"><a href="#ex-${r.x}" aria-label="${t.howTo}: ${r.n}">${t.howTo}</a><button type="button" data-copy="${r.n}" aria-label="${t.copyName}: ${r.n}">${t.copyName}</button></div>`:''}</div>${r.k?`<button type="button" id="swap-${r.k}" data-k="${r.k}" aria-label="${t.swap} ${r.n}">${t.swap}</button>`:''}</li>`}).join('')}</ol>`;
  $('fail').hidden=!fail;
@@ -1073,17 +1075,17 @@ function closeRun(){clearInterval(tick);stopParty();clearTimeout(fl);$('player')
 const SOUNDS={tick:[[660,0,.09]],go:[[784,0,.13],[1175,.14,.3]],rest:[[587,0,.13],[392,.14,.3]],end:[[784,0,.15],[988,.16,.15],[1319,.32,.45]]};
 let audio,ticked=0;
 // Browsers allow sound only after a tap, and phones can stop it when another app plays, so every tap in the workout wakes it
-function wakeSound(){if(!sound)return;try{audio||=new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume().catch(()=>{})}catch{}}
-function play(name){if(!sound||audio?.state!=='running')return;
+function wakeSound(){if(!cues.sound)return;try{audio||=new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume().catch(()=>{})}catch{}}
+function play(name){if(!cues.sound||audio?.state!=='running')return;
  for(const[hz,at,len]of SOUNDS[name]){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.type='triangle';o.frequency.value=hz;
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len+.02)}}
-// The screen flashes with every sound, also when the sound is off: short for a tick, longer for a new step.
+// The screen flashes with every sound, unless flashes are switched off: short for a tick, longer for a new step.
 // Never more than one flash a second or so, which keeps it well under the 3 a second that can trigger seizures.
 const playStep=()=>{flash();play(run.over?'end':run.st[run.i].id?'go':'rest')};
 function beat(){if(!run||run.over||!run.end)return;const n=leftNow();$('big').textContent=clock(n);
  if(n>0&&n<=3&&n!==ticked){play('tick');flash(130)}ticked=n;
  if(n<=0){move(1,false);playStep()}}
-let fl=0;function flash(ms=450){$('player').classList.add('flash');clearTimeout(fl);fl=setTimeout(()=>$('player').classList.remove('flash'),ms)}
+let fl=0;function flash(ms=450){if(!cues.flash)return;$('player').classList.add('flash');clearTimeout(fl);fl=setTimeout(()=>$('player').classList.remove('flash'),ms)}
 function move(by,skipped){
  const st=run.st,cur=st[run.i];
  if(by>0&&cur.id){run.skip=run.skip.filter(x=>x!==run.i);if(skipped)run.skip.push(run.i);
@@ -1100,7 +1102,7 @@ function tickRun(id){const a=shown,b=day;shown=run.wk;day=run.day;readLog();cons
 const runVideo=()=>{const c=run.st[run.i];return run.over||c.id&&!c.x?null:c.x?c:run.st.slice(run.i+1).find(x=>x.id)};
 function drawRun(){
  const vid=runVideo();$('rvid').hidden=!vid?.x;if(vid?.x){const own=vid===run.st[run.i];$('rvid').href=videos(vid.x);$('rvid').textContent=T().watch(run.end>0,own)}
- const t=T(),c=run.st[run.i];$('rstop').textContent=run.over?'':t.stop;$('rstop').hidden=run.over;$('rsound').hidden=run.over;$('rsound').textContent=t.sound;$('rsound').setAttribute('aria-checked',sound);$('ctl').hidden=false;
+ const t=T(),c=run.st[run.i];$('rstop').textContent=run.over?'':t.stop;$('rstop').hidden=run.over;$('rset').hidden=run.over;for(const k in cues){$('r'+k).textContent=t[k];$('r'+k).setAttribute('aria-checked',cues[k])}$('ctl').hidden=false;
  $('rbar').style.width=Math.min(run.i,run.st.length)/run.st.length*100+'%';
  if(run.over){const rec=log[run.wk]?.d[run.day],v=view(run.wk,run.day);$('rpos').textContent='';$('rname').textContent=t.over;const yay=v.got.length>0,[a,b]=tally(run.wk);$('big').className=yay?'reps yay':'';$('big').textContent=yay?t.yay:'✓';
   $('rhow').textContent=(v.full&&v.type!=='R'?t.cheer(a,b)+' ':'')+(run.skip.length?t.overSkip:t.overHow);
@@ -1117,9 +1119,10 @@ $('rmain').addEventListener('click',()=>{if(run.over)return closeRun();const c=r
 const pauseRun=()=>{if(run&&!run.over&&run.end){run.left=leftNow();run.end=0;runSave();drawRun()}};
 $('rvid').addEventListener('click',pauseRun);$('rvid').addEventListener('auxclick',pauseRun);
 $('player').addEventListener('click',wakeSound,true);
-document.addEventListener('click',e=>{if(!e.target.closest('[data-sound]'))return;sound=!sound;try{localStorage.setItem(SKEY,sound?'on':'off')}catch{}
- document.querySelectorAll('[data-sound]').forEach(b=>b.setAttribute('aria-checked',sound));
- if(sound){wakeSound();audio?.resume().then(()=>play('go')).catch(()=>{})}});
+document.addEventListener('click',e=>{const k=e.target.closest('[data-set]')?.dataset.set;if(!k)return;cues[k]=!cues[k];try{localStorage.setItem(CKEY(k),cues[k]?'on':'off')}catch{}
+ document.querySelectorAll(`[data-set=${k}]`).forEach(b=>b.setAttribute('aria-checked',cues[k]));
+ if(k==='flash')return flash(300);
+ if(cues.sound){wakeSound();audio?.resume().then(()=>play('go')).catch(()=>{})}});
 $('rskip').addEventListener('click',()=>{move(1,true);if(run.over&&$('big').className)playStep()});$('rback').addEventListener('click',()=>move(-1,false));$('rstop').addEventListener('click',closeRun);
 $('rnext').addEventListener('click',e=>{const f=e.target.dataset.rate;if(f){rate(run.wk,run.day,f);drawRun();$('rnext').querySelector(`[data-rate=${f}]`).focus()}});
 $('player').addEventListener('cancel',e=>{e.preventDefault();closeRun()});
