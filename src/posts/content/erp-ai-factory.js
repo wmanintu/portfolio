@@ -1,19 +1,18 @@
 // The blocks a section can hold are described in src/views/BlogPost.vue.
 // The figures were read from the ERP repository on 26 December 2026, at
 // version 0.6.0. Stations: `by` is "ai", "me" or "machine", named in `who`.
-import overviewEn from "../../assets/erp-overview-en.webp";
-import overviewTh from "../../assets/erp-overview-th.webp";
+import reports from "../../assets/erp-reports.webp";
 
 export default {
   en: {
     lede: "Claude is co-author of 46 of the 47 commits in my ERP app. This is the process around that code: what the AI does, what machines check, and what only I decide.",
     cover: {
-      image: overviewEn,
-      width: 1600,
-      height: 1000,
-      alt: "The ERP demo's overview page for a manager, with a list of what to do first: approvals waiting, late orders, overdue invoices and items running low.",
+      image: reports,
+      width: 1420,
+      height: 962,
+      alt: "The ERP demo's Reports page: sales this month, what the items cost, and a list of expenses down to the profit that is left.",
       caption:
-        "What a manager sees first in the demo. The company and all its figures are made up.",
+        "The sales report in the demo. The company and all its figures are made up.",
     },
     sections: [
       {
@@ -154,11 +153,11 @@ export default {
   th: {
     lede: "Claude เป็นผู้ร่วมเขียน 46 จาก 47 คอมมิตในแอป ERP ของผม บทความนี้เล่าถึงกระบวนการรอบโค้ดเหล่านั้น ว่า AI ทำอะไร ระบบอัตโนมัติตรวจอะไร และเรื่องใดที่ผมต้องตัดสินใจเอง",
     cover: {
-      image: overviewTh,
-      width: 1600,
-      height: 1000,
-      alt: "หน้าภาพรวมของเดโม ERP ในมุมมองผู้จัดการ แสดงรายการที่ควรทำก่อน เช่น คำขอที่รออนุมัติ คำสั่งขายที่ส่งช้า ใบแจ้งหนี้เกินกำหนด และสินค้าใกล้หมด",
-      caption: "สิ่งแรกที่ผู้จัดการเห็นในเดโม บริษัทและตัวเลขทั้งหมดเป็นข้อมูลสมมติ",
+      image: reports,
+      width: 1420,
+      height: 962,
+      alt: "หน้ารายงานของเดโม ERP แสดงยอดขายเดือนนี้ ต้นทุนสินค้า และรายการค่าใช้จ่ายไปจนถึงกำไรที่เหลือ",
+      caption: "รายงานการขายในเดโม บริษัทและตัวเลขทั้งหมดเป็นข้อมูลสมมติ",
     },
     sections: [
       {
