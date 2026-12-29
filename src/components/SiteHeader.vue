@@ -1,9 +1,8 @@
 <template>
   <header class="site-header">
     <RouterLink class="name" :to="{ name: 'home' }">
-      {{ t.name.first }}
+      {{ t.name.first }} {{ t.name.last }}
       <span class="nickname">({{ t.name.nickname }})</span>
-      {{ t.name.last }}
     </RouterLink>
     <nav :aria-label="t.nav.label">
       <a :href="`${home}#projects`">{{ t.nav.projects }}</a>

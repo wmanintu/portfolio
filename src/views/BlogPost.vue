@@ -5,7 +5,7 @@
         <h1 class="title large">{{ post[locale].title }}</h1>
         <p class="lede">{{ content.lede }}</p>
         <p class="published">
-          {{ t.name.first }} ({{ t.name.nickname }}) {{ t.name.last }},
+          {{ t.name.first }} {{ t.name.last }} ({{ t.name.nickname }}),
           <time :datetime="post.date">{{ formatDate(post.date, locale) }}</time>
         </p>
       </header>
