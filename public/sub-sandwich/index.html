@@ -50,6 +50,11 @@ svg#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;c
 .nav{position:absolute;left:var(--pad);bottom:52px;z-index:3;display:flex;gap:8px}.nav[hidden]{display:none}
 .nav .ico{background:var(--sky)}.nav .ico:hover{background:var(--on-sky)}
 .ico:disabled,.nav .ico:disabled{opacity:.4;cursor:default;background:var(--sky);color:var(--on-sky)}
+.view{position:absolute;left:var(--pad);top:14px;z-index:3;display:flex;gap:8px}
+.view button{font-size:13px;line-height:1.2;min-height:44px;padding:0 16px;border-radius:100px;border:1px solid var(--on-sky);background:var(--sky);color:var(--on-sky)}
+.view button:hover{background:var(--on-sky);color:var(--sky)}
+:lang(th) .view button{font-size:15px}
+#stage.nolab #labs,#stage.nolab #lines{visibility:hidden}
 #hint{position:absolute;left:var(--pad);bottom:16px;margin:0;color:var(--on-sky);background:var(--sky);font-size:14px;pointer-events:none}
 aside{background:var(--card);border:1px solid var(--line);box-shadow:8px 8px 0 var(--line);margin:0 calc(var(--pad) + 8px) 32px 0;padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
 h3,.nut h4{font:500 14px/1.4 var(--m);text-transform:uppercase;margin:0}
@@ -117,6 +122,7 @@ button.b[hidden]{display:none}
  #info{order:-1}
  #ttl{font-size:32px}
  #hint{left:16px;right:16px;bottom:8px;font-size:13px;background:none}
+ .view{left:16px;top:12px}
  .nav{left:16px;bottom:36px}
  .lab{font-size:12px;padding:5px 7px;box-shadow:2px 2px 0 var(--line)}
  .lab.on{font-size:13px}
@@ -142,6 +148,7 @@ button.b[hidden]{display:none}
 <main id="stage">
  <svg id="lines" aria-hidden="true"></svg>
  <div id="labs"></div>
+ <div class="view"><button id="ex">Collapse</button><button id="lb">Hide labels</button></div>
  <div class="nav" id="nav" hidden>
   <button class="ico" id="up" aria-label="Layer above"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="ico" id="dn" aria-label="Layer below"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -166,7 +173,6 @@ button.b[hidden]{display:none}
   <h3 id="listh">Layers, top to bottom</h3>
   <ol id="list"></ol>
  </div>
- <div class="row" style="margin-top:0"><button class="b" id="ex">Stack it up</button></div>
 </aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -268,8 +274,8 @@ const STY={
 };
 
 const UI={
- en:{h1:'Inside a sub',sub:n=>`${n} layers, built from the bottom up`,hint:'Drag to turn and tilt · click a layer to see it up close',touch:'Swipe to turn and tilt · tap a layer',fhint:'Scroll up or down to move between layers',ftouch:'Swipe up or down to move between layers',dark:'Switch to dark mode',light:'Switch to light mode',kick:'The whole sandwich',start:'Start at the bottom',prev:'Layer below',next:'Layer above',back:'Whole sandwich',list:'Layers, top to bottom',stack:'Stack it up',spread:'Spread the layers',style:'Sandwich style',of:(n,t)=>`Layer ${n} of ${t}, counting from the bottom`},
- th:{h1:'เปิดไส้แซนด์วิช',sub:n=>`${n} ชั้น เรียงจากล่างขึ้นบน`,hint:'ลากเพื่อหมุนและเอียง · คลิกชั้นเพื่อดูใกล้ ๆ',touch:'ปัดเพื่อหมุนและเอียง · แตะชั้นเพื่อดูใกล้ ๆ',fhint:'เลื่อนขึ้นลงเพื่อเปลี่ยนชั้น',ftouch:'ปัดขึ้นลงเพื่อเปลี่ยนชั้น',dark:'เปลี่ยนเป็นโหมดมืด',light:'เปลี่ยนเป็นโหมดสว่าง',kick:'แซนด์วิชทั้งชิ้น',start:'เริ่มจากชั้นล่างสุด',prev:'ชั้นล่าง',next:'ชั้นบน',back:'ดูทั้งชิ้น',list:'ชั้นต่าง ๆ จากบนลงล่าง',stack:'ประกบเข้าด้วยกัน',spread:'แยกชั้นออก',style:'สไตล์แซนด์วิช',of:(n,t)=>`ชั้นที่ ${n} จาก ${t} นับจากล่าง`}
+ en:{h1:'Inside a sub',sub:n=>`${n} layers, built from the bottom up`,hint:'Drag to turn and tilt · click a layer to see it up close',touch:'Swipe to turn and tilt · tap a layer',fhint:'Scroll up or down to move between layers',ftouch:'Swipe up or down to move between layers',dark:'Switch to dark mode',light:'Switch to light mode',kick:'The whole sandwich',start:'Start at the bottom',prev:'Layer below',next:'Layer above',back:'Whole sandwich',list:'Layers, top to bottom',stack:'Collapse',spread:'Expand',hideL:'Hide labels',showL:'Show labels',style:'Sandwich style',of:(n,t)=>`Layer ${n} of ${t}, counting from the bottom`},
+ th:{h1:'เปิดไส้แซนด์วิช',sub:n=>`${n} ชั้น เรียงจากล่างขึ้นบน`,hint:'ลากเพื่อหมุนและเอียง · คลิกชั้นเพื่อดูใกล้ ๆ',touch:'ปัดเพื่อหมุนและเอียง · แตะชั้นเพื่อดูใกล้ ๆ',fhint:'เลื่อนขึ้นลงเพื่อเปลี่ยนชั้น',ftouch:'ปัดขึ้นลงเพื่อเปลี่ยนชั้น',dark:'เปลี่ยนเป็นโหมดมืด',light:'เปลี่ยนเป็นโหมดสว่าง',kick:'แซนด์วิชทั้งชิ้น',start:'เริ่มจากชั้นล่างสุด',prev:'ชั้นล่าง',next:'ชั้นบน',back:'ดูทั้งชิ้น',list:'ชั้นต่าง ๆ จากบนลงล่าง',stack:'รวมชั้น',spread:'แยกชั้น',hideL:'ซ่อนป้ายชื่อ',showL:'แสดงป้ายชื่อ',style:'สไตล์แซนด์วิช',of:(n,t)=>`ชั้นที่ ${n} จาก ${t} นับจากล่าง`}
 };
 // estimated nutrition per layer for a 6-inch sub: [grams, kcal, protein g, carbs g, fat g, sodium mg]
 // typical portions, from general food-composition values; not any restaurant's official figures
@@ -473,8 +479,8 @@ function build(key){
 let saved={};try{saved=JSON.parse(localStorage.getItem('sub-prefs')||'{}')}catch(e){}
 const st=Object.assign({sel:-1,ex:true,lang:'en',sty:'classic'},saved,window.claude?.hot?.data||{});
 if(!STY[st.sty])st.sty='classic';if(!UI[st.lang])st.lang='en';st.sel=-1;
-window.claude?.hot?.snapshot?.(()=>({ex:st.ex,lang:st.lang,sty:st.sty,theme:st.theme}));
-const remember=()=>{try{localStorage.setItem('sub-prefs',JSON.stringify({lang:st.lang,sty:st.sty,ex:st.ex,theme:st.theme}))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>({ex:st.ex,lang:st.lang,sty:st.sty,nolab:st.nolab,theme:st.theme}));
+const remember=()=>{try{localStorage.setItem('sub-prefs',JSON.stringify({lang:st.lang,sty:st.sty,ex:st.ex,nolab:st.nolab,theme:st.theme}))}catch(e){}};
 const coarse=matchMedia('(pointer: coarse)').matches,root=document.documentElement,sysDark=matchMedia('(prefers-color-scheme: dark)');
 const SUN='M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1.2 3h-2.4L12 2zm0 20-1.2-3h2.4L12 22zM2 12l3-1.2v2.4L2 12zm20 0-3 1.2v-2.4l3 1.2zM4.9 4.9l3 1.3-1.7 1.7-1.3-3zm14.2 14.2-3-1.3 1.7-1.7 1.3 3zM4.9 19.1l1.3-3 1.7 1.7-3 1.3zM19.1 4.9l-1.3 3-1.7-1.7 3-1.3z';
 const MOON='M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z';
@@ -506,8 +512,8 @@ function show(){
  $('h1').textContent=u.h1;const [ww,wh,wd]=WM[li];$('wm').setAttribute('viewBox',`0 0 ${ww} ${wh}`);$('wm').firstElementChild.setAttribute('d',wd);$('sub').textContent=`${sty[1]} · ${u.sub(N)}`;$('hint').textContent=s<0?(coarse?u.touch:u.hint):(coarse?u.ftouch:u.fhint);stage.classList.toggle('focus',s>=0);$('nav').hidden=s<0;$('up').disabled=s===N-1;$('dn').disabled=s===0;$('up').setAttribute('aria-label',u.next);$('dn').setAttribute('aria-label',u.prev);paintTheme();$('listh').textContent=u.list;$('styh').textContent=u.style;
  $('prev').textContent=u.prev;$('back').textContent=u.back;
  $('prev').hidden=$('back').hidden=s<0;
- $('ex').hidden=s>=0;
- $('ex').textContent=st.ex?u.stack:u.spread;
+ $('ex').textContent=st.ex||s>=0?u.stack:u.spread;
+ $('lb').textContent=st.nolab?u.showL:u.hideL;stage.classList.toggle('nolab',!!st.nolab);
  if(s<0){
   $('kick').textContent=u.kick;$('ttl').textContent=sty[1];$('tag').textContent=sty[2];$('txt').textContent=sty[3];
   $('next').textContent=u.start;$('next').disabled=false;
@@ -544,7 +550,9 @@ styBtns.forEach(b=>b.onclick=()=>{if(b.dataset.s!==st.sty)setStyle(b.dataset.s)}
 $('next').onclick=()=>focus(st.sel<0?0:Math.min(N-1,st.sel+1));
 $('prev').onclick=()=>focus(Math.max(0,st.sel-1));
 $('back').onclick=()=>focus(-1);
-$('ex').onclick=()=>{st.ex=!st.ex;remember();show()};
+// up close the layers are always apart, so there the button closes the sandwich and goes back to all of it
+$('ex').onclick=()=>{const close=st.ex||st.sel>=0;st.ex=!close;remember();focus(-1)};
+$('lb').onclick=()=>{st.nolab=!st.nolab;remember();show()};
 addEventListener('keydown',e=>{
  if(e.target.closest&&e.target.closest('input,textarea'))return;
  if(e.key==='Escape')focus(-1);
@@ -612,10 +620,10 @@ function frame(now){
  // turn the roll more toward the viewer on narrow screens so it is shorter on screen
  const ryT=s<0?yaw+sway+(narrow?-.6:0):(narrow?-.55:0);
  sandRy=lerp(sandRy,ryT,k);sand.rotation.y=sandRy;
- // fit the camera so the roll fills the space left of the label column
- const lab=labW+(narrow?34:56),free=Math.max(80,W-lab),tf=2*Math.tan(cam.fov*Math.PI/360);
+ // fit the camera so the roll fills the space left of the label column, or all of it when the labels are hidden
+ const lab=st.nolab?0:labW+(narrow?34:56),free=Math.max(80,W-lab),tf=2*Math.tan(cam.fov*Math.PI/360);
  const projW=8.8*Math.abs(Math.cos(ryT))+2.9*Math.abs(Math.sin(ryT));
- const dW=projW*W/(free*tf*asp)*1.06;
+ const dW=projW*W/(free*tf*asp)*(st.nolab?1.2:1.06);
  let d;
  const pitch=basePitch()+clampTilt(tilt);dir.set(0,Math.sin(pitch),Math.cos(pitch));
  under.intensity=lerp(under.intensity,Math.min(1,Math.max(0,.15-Math.sin(pitch))*1.6),k);
