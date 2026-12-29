@@ -233,7 +233,7 @@ const projects = [
     picture: { en: preOrder, th: preOrder },
     zoom: { left: 0.02, top: 0, width: 0.96 },
     site: "https://preorder-8a6e9.web.app",
-    // No public repository, so no "Source code" link.
+    source: "https://github.com/wmanintu/preorder",
     summary: {
       en: "A real-time food pre-order board for friends and co-workers. Everyone sees what the others have ordered as it happens, so group orders don't end up with duplicates.",
       th: "กระดานสั่งอาหารล่วงหน้าแบบเรียลไทม์สำหรับเพื่อนและเพื่อนร่วมงาน ทุกคนเห็นทันทีว่าคนอื่นสั่งอะไรไปแล้ว การสั่งรวมจึงไม่ซ้ำกัน",
