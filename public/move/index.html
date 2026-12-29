@@ -89,7 +89,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 #party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){#big.yay{animation:yay .7s cubic-bezier(.2,1.6,.4,1) both}}@keyframes yay{from{transform:scale(.4);opacity:0}}
 #rtop{display:flex;gap:8px;flex:none}
-dialog.flash{background:var(--ink);color:var(--bg)}
+dialog.flash{background:var(--ink);color:var(--bg)}dialog.flash button,dialog.flash a.btn,dialog.flash #mid p{color:var(--bg)}dialog.flash #rmain,dialog.flash button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}dialog.flash #run i{background:var(--soft)}dialog.flash #run u{background:var(--bg)}
 #bval{width:100%;min-height:96px;font:16px/1.5 "Inter Tight","IBM Plex Sans Thai",Arial,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:0;padding:12px}
 h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.links{display:flex;flex-wrap:wrap;gap:0 20px}.links a,.links button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;color:var(--ink);font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;font-weight:500}a.btn:hover{border-color:var(--ink)}
@@ -1065,7 +1065,7 @@ function openRun(){
  wakeSound();ticked=0;$('player').showModal();if(run.st[run.i].s)run.end=Date.now()+run.left*1000;
  clearInterval(tick);tick=setInterval(beat,200);wake(true);runSave();drawRun();$('rmain').focus();
 }
-function closeRun(){clearInterval(tick);stopParty();wake(false);if(run&&!run.over){run.left=leftNow();run.end=0;runSave()}run=null;$('rnext').textContent='';if($('player').open)$('player').close();draw();($('start')||document.querySelector('.rate button')||$('all'))?.focus()}
+function closeRun(){clearInterval(tick);stopParty();clearTimeout(fl);$('player').classList.remove('flash');wake(false);if(run&&!run.over){run.left=leftNow();run.end=0;runSave()}run=null;$('rnext').textContent='';if($('player').open)$('player').close();draw();($('start')||document.querySelector('.rate button')||$('all'))?.focus()}
 // Sounds are made by the browser, no files: a tick for each of the last 3 seconds, rising notes to start, falling to rest, three to finish
 const SKEY='workout-picker-sound',SOUNDS={tick:[[660,0,.09]],go:[[784,0,.13],[1175,.14,.3]],rest:[[587,0,.13],[392,.14,.3]],end:[[784,0,.15],[988,.16,.15],[1319,.32,.45]]};
 let audio,sound=true,ticked=0;try{sound=localStorage.getItem(SKEY)!=='off'}catch{}
@@ -1074,11 +1074,13 @@ function wakeSound(){if(!sound)return;try{audio||=new (window.AudioContext||wind
 function play(name){if(!sound||audio?.state!=='running')return;
  for(const[hz,at,len]of SOUNDS[name]){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.type='triangle';o.frequency.value=hz;
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len+.02)}}
-const playStep=()=>play(run.over?'end':run.st[run.i].id?'go':'rest');
+// The screen flashes with every sound, also when the sound is off: short for a tick, longer for a new step.
+// Never more than one flash a second or so, which keeps it well under the 3 a second that can trigger seizures.
+const playStep=()=>{flash();play(run.over?'end':run.st[run.i].id?'go':'rest')};
 function beat(){if(!run||run.over||!run.end)return;const n=leftNow();$('big').textContent=clock(n);
- if(n>0&&n<=3&&n!==ticked)play('tick');ticked=n;
- if(n<=0){flash();move(1,false);playStep()}}
-let fl=0;function flash(){$('player').classList.add('flash');clearTimeout(fl);fl=setTimeout(()=>$('player').classList.remove('flash'),450)}
+ if(n>0&&n<=3&&n!==ticked){play('tick');flash(130)}ticked=n;
+ if(n<=0){move(1,false);playStep()}}
+let fl=0;function flash(ms=450){$('player').classList.add('flash');clearTimeout(fl);fl=setTimeout(()=>$('player').classList.remove('flash'),ms)}
 function move(by,skipped){
  const st=run.st,cur=st[run.i];
  if(by>0&&cur.id){run.skip=run.skip.filter(x=>x!==run.i);if(skipped)run.skip.push(run.i);
