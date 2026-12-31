@@ -139,7 +139,7 @@ picture img {
   }
 
   .role {
-    font-size: clamp(2.4rem, 0.9rem + 8vw, 4rem);
+    font-size: clamp(2.1rem, 0.35rem + 10vw, 4rem);
   }
 
   :lang(th) .role {

@@ -207,7 +207,16 @@ nav a.router-link-active {
   }
 
   .name {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+  }
+
+  .controls {
+    gap: 0.25rem;
+  }
+
+  .language button {
+    min-width: 1.8rem;
+    padding: 0 0.25rem;
   }
 }
 </style>
