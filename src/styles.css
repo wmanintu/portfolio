@@ -63,12 +63,15 @@ body {
   font-size: var(--step-0);
   font-weight: 440;
   line-height: 1.5;
+  /* Host Grotesk is spaced wide at this size. */
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
 }
 
 /* Thai vowels and tone marks need more room between lines. */
 :lang(th) body {
   line-height: 1.65;
+  letter-spacing: normal;
 }
 
 /* The page is a sheet with round corners on top of the dark footer. */
@@ -116,25 +119,26 @@ img {
 
 /* ---------- Shared pieces ---------- */
 
-/* Bold and tight: the name of a page, a section or a project. */
+/* The name of a page, a section or a project. Slightly tight, but the
+   letters never touch: "ti" is the first pair that does. */
 .title {
   font-size: var(--step-3);
   font-weight: 650;
   line-height: 1.09;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .title.large {
   font-size: var(--step-4);
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 :lang(th) .title,
 :lang(th) .title.large {
   line-height: 1.35;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .title a {

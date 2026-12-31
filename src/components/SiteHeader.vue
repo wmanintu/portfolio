@@ -77,7 +77,7 @@ const { locale, t, setLocale } = useLocale();
   margin-right: auto;
   font-size: 1.35rem;
   font-weight: 650;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -197,6 +197,17 @@ nav a.router-link-active {
   .language button {
     min-width: 2.1rem;
     padding: 0 0.4rem;
+  }
+}
+
+/* Keeps the name and the buttons on one line on the smallest phones. */
+@media (max-width: 350px) {
+  .site-header {
+    column-gap: 0.5rem;
+  }
+
+  .name {
+    font-size: 1.1rem;
   }
 }
 </style>

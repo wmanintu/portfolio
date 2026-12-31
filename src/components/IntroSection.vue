@@ -79,11 +79,12 @@ const { t } = useLocale();
   max-width: 11ch;
   font-size: clamp(3rem, 1.1rem + 8vw, 8rem);
   line-height: 0.98;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 :lang(th) .role {
   max-width: none;
+  letter-spacing: normal;
   font-size: clamp(2.5rem, 1.1rem + 5.6vw, 6rem);
   line-height: 1.3;
 }
